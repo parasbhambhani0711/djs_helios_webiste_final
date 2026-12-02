@@ -5,6 +5,9 @@ This project uses the Next.js App Router with source files organized under `src/
 ```text
 .
 ├── docs/                           # Project documentation
+│   ├── AGENTS.md                   # Next.js agent rules
+│   ├── CLAUDE.md                   # References AGENTS.md
+│   ├── README.md                   # Project overview & quick start
 │   ├── SETUP.md                    # Local setup, environment variables, and scripts
 │   └── STRUCTURE.md                # Repository layout overview
 ├── public/                         # Static assets served from /
@@ -34,13 +37,10 @@ This project uses the Next.js App Router with source files organized under `src/
 │       └── teamData.ts
 ├── .env.example                    # Template for required environment variables
 ├── .gitignore
-├── AGENTS.md                       # Next.js agent rules (auto-maintained by next dev)
-├── CLAUDE.md                       # References AGENTS.md
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
 ├── postcss.config.mjs
-├── README.md
 ├── tailwind.config.ts
 └── tsconfig.json                   # Path alias @/* -> ./src/*
 ```

@@ -13,5 +13,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Documentation
 
-- [Setup & Environment Variables](docs/SETUP.md)
-- [Repository Structure](docs/STRUCTURE.md)
+- [Setup & Environment Variables](SETUP.md)
+- [Repository Structure](STRUCTURE.md)
+- [Next.js Agent Rules](AGENTS.md)
