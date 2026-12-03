@@ -5,69 +5,96 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import SubpageHeader from "../components/SubpageHeader";
 
-const CORE_2025_26 = [
-  { name: "Nehal Govekar", role: "Team Captain", division: "Mechanical · 4th Year MECH" },
-  { name: "Kartik Panchal", role: "Vice Captain", division: "Automation · 4th Year EXTC" },
-  { name: "Manav Makwana", role: "Electronics Head", division: "Automation · 4th Year MECH" },
-  { name: "Kaustubh Hire", role: "Mechanical & Design", division: "Marketing & Creatives · 3rd Year MECH" },
+const SOLO_PORTRAITS = [
+  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=480&q=80",
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=480&q=80",
+  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=480&q=80",
+  "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=480&q=80",
+  "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=480&q=80",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=480&q=80",
 ];
 
-const SQUAD_2025_26 = [
-  { name: "Nehal Govekar", branch: "MECH", year: "4th Year", role: "Team Captain" },
-  { name: "Kartik Panchal", branch: "EXTC", year: "4th Year", role: "Vice Captain" },
-  { name: "Manav Makwana", branch: "MECH", year: "4th Year", role: "Electronics Head" },
-  { name: "Kaushtubh Hire", branch: "MECH", year: "3rd Year", role: "Mechanical & Marketing" },
-  { name: "Dhriti Ruparelia", branch: "COMPS", year: "3rd Year", role: "Team Member" },
-  { name: "Sameeksha Khadpe", branch: "MECH", year: "2nd Year", role: "Team Member" },
-  { name: "Shubham Bhise", branch: "MECH", year: "2nd Year", role: "Team Member" },
-  { name: "Siya Rozani", branch: "AIDS", year: "2nd Year", role: "Team Member" },
-  { name: "Palak Soni", branch: "AIDS", year: "2nd Year", role: "Team Member" },
-  { name: "Ved Singh", branch: "MECH", year: "2nd Year", role: "Team Member" },
-  { name: "Janvi Shah", branch: "AIDS", year: "2nd Year", role: "Team Member" },
+const CURRENT_SQUAD = [
+  {
+    name: "Ved Singh",
+    role: "Team Captain",
+    division: "Leadership & Mechanical Engineering",
+    photo: SOLO_PORTRAITS[0],
+  },
+  {
+    name: "Kavyal Vegad",
+    role: "Vice Captain",
+    division: "Leadership & Operations",
+    photo: SOLO_PORTRAITS[1],
+  },
+  {
+    name: "Siya Rozani",
+    role: "Electronics Head",
+    division: "Electronics, Solar & Artificial Intelligence",
+    photo: SOLO_PORTRAITS[2],
+  },
+  {
+    name: "Sameeksha Khadpe",
+    role: "Mechanical Head",
+    division: "Mechanical Engineering & Chassis",
+    photo: SOLO_PORTRAITS[3],
+  },
+  {
+    name: "Person X",
+    role: "Team Manager",
+    division: "Management, Sponsorships & Logistics",
+    photo: SOLO_PORTRAITS[4],
+  },
+  {
+    name: "Shubham Bhise",
+    role: "Team Member",
+    division: "Mechanical Engineering",
+    photo: SOLO_PORTRAITS[5],
+  },
 ];
 
 const PAST_COHORTS = [
   {
-    season: "AY 2024–25",
-    achievement: "Helios 2.5 Campaign · SEVC & BSVC Preparation",
-    groupPhoto: "/hall-of-fame/timeline/2024&2025.jpg",
+    season: "Academic Year 2024–2025",
+    achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design)",
+    groupPhoto: "/gallery/proof-1.jpeg",
     members: [
-      { name: "Rupesh Bag", branch: "MECH · 4th Year" },
-      { name: "Manjiri Kale", branch: "EXTC · 4th Year" },
-      { name: "Mayank Gupta", branch: "MECH · 4th Year" },
-      { name: "Pradyun More", branch: "MECH · 4th Year" },
-      { name: "Jay Jethva", branch: "MECH · 4th Year" },
-      { name: "Nehal Govekar", branch: "MECH · 3rd Year" },
-      { name: "Kartik Panchal", branch: "EXTC · 3rd Year" },
+      { name: "Rupesh Bag", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 4th Year" },
+      { name: "Mayank Gupta", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Pradyun More", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Jay Jethva", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Nehal Govekar", detail: "Mechanical Engineering · 3rd Year" },
+      { name: "Kartik Panchal", detail: "Electronics & Telecommunication · 3rd Year" },
     ],
   },
   {
-    season: "AY 2023–24",
-    achievement: "Design & Fabrication Cohort",
+    season: "Academic Year 2023–2024",
+    achievement: "Vehicle Design & Fabrication Cohort",
     groupPhoto: "/hall-of-fame/timeline/2019.jpg",
     members: [
-      { name: "Yash Sharma", branch: "MECH · 3rd Year" },
-      { name: "Rishab Panchal", branch: "MECH · 3rd Year" },
-      { name: "Manjiri Kale", branch: "EXTC · 3rd Year" },
-      { name: "Virti Shah", branch: "IT · 3rd Year" },
-      { name: "Riya Parekh", branch: "ICB · 3rd Year" },
-      { name: "Manav Sanghvi", branch: "MECH · 2nd Year" },
-      { name: "Chitresh Purohit", branch: "MECH · 3rd Year" },
+      { name: "Yash Sharma", detail: "Mechanical Engineering · 3rd Year" },
+      { name: "Rishab Panchal", detail: "Mechanical Engineering · 3rd Year" },
+      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 3rd Year" },
+      { name: "Virti Shah", detail: "Information Technology · 3rd Year" },
+      { name: "Riya Parekh", detail: "Computer Science (ICB) · 3rd Year" },
+      { name: "Manav Sanghvi", detail: "Mechanical Engineering · 2nd Year" },
+      { name: "Chitresh Purohit", detail: "Mechanical Engineering · 3rd Year" },
     ],
   },
   {
-    season: "AY 2022–23",
-    achievement: "5th Overall at BSVC · 8th at ESVC 3000 · Go Green Future Award",
+    season: "Academic Year 2022–2023",
+    achievement: "Electric Solar Vehicle Championship 3000 · 8th Overall & Go Green Future Award",
     groupPhoto: "/hall-of-fame/timeline/2018.png",
     members: [
-      { name: "Hitharth Gandhi", branch: "MECH · 4th Year" },
-      { name: "Chinmay Dalal", branch: "MECH · 4th Year" },
-      { name: "Rugved Mahulkar", branch: "MECH · 4th Year" },
-      { name: "Nipun Menon", branch: "EXTC · 3rd Year" },
-      { name: "Riya Parekh", branch: "CSE(ICB) · 2nd Year" },
-      { name: "Manjiri Kale", branch: "EXTC · 2nd Year" },
-      { name: "Virti Shah", branch: "IT · 2nd Year" },
-      { name: "Yash Sharma", branch: "MECH · 2nd Year" },
+      { name: "Hitharth Gandhi", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Chinmay Dalal", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Rugved Mahulkar", detail: "Mechanical Engineering · 4th Year" },
+      { name: "Nipun Menon", detail: "Electronics & Telecommunication · 3rd Year" },
+      { name: "Riya Parekh", detail: "Computer Science (ICB) · 2nd Year" },
+      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 2nd Year" },
+      { name: "Virti Shah", detail: "Information Technology · 2nd Year" },
+      { name: "Yash Sharma", detail: "Mechanical Engineering · 2nd Year" },
     ],
   },
 ];
@@ -85,9 +112,9 @@ function TeamPageInner() {
   return (
     <div className="min-h-screen bg-[#070B12] text-[#9BA9BE]">
       <SubpageHeader
-        label="Team & Official Rosters"
+        label="Team & Past Squads"
         title="The students building DJS Helios."
-        description="Official AY 2025–26 squad and verified past cohorts (AY 2022–23 through 2024–25) under SAE Chairperson Dr. K. N. Vijaykumar and Faculty Advisor Prof. Bronin Cyriac."
+        description="Led under Faculty Advisor Dr. Bronin Cyriac at Dwarkadas J. Sanghvi College of Engineering, Mumbai."
       />
 
       <section className="w-full border-b border-[#1C2A42] bg-[#070B12]">
@@ -101,7 +128,7 @@ function TeamPageInner() {
                 : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
             }`}
           >
-            AY 2025–26 Squad (Current)
+            Current Team
           </button>
           <button
             type="button"
@@ -112,95 +139,56 @@ function TeamPageInner() {
                 : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
             }`}
           >
-            Past Cohorts (2022–25)
+            Past Squads (2022–2025)
           </button>
         </div>
       </section>
 
       {activeTab === "current" ? (
-        <>
-          <section className="w-full border-b border-[#1C2A42] bg-[#070B12]">
-            <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 space-y-16">
-              <div>
-                <span className="label-caps text-[#24C98D] block mb-3">
-                  Helios 26 · Core Leadership
-                </span>
-                <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-8">
-                  Team Core
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                  {CORE_2025_26.map((m) => (
-                    <div
-                      key={m.name}
-                      className="p-6 rounded-[6px] bg-[#101929] border border-[#1C2A42] text-left"
-                    >
-                      <span className="label-caps text-[#F5B82E] block mb-2">
-                        {m.role}
-                      </span>
-                      <h3 className="text-[20px] font-bold text-[#F8FAFC]">
-                        {m.name}
-                      </h3>
-                      <p className="mt-1 text-[13px] text-[#9BA9BE]">
-                        {m.division}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h2 className="font-display text-[30px] font-bold text-[#F8FAFC] mb-6">
-                  Full Official Roster (AY 2025–26)
-                </h2>
-                <div className="overflow-x-auto border-y border-[#1C2A42]">
-                  <table className="w-full text-left border-collapse text-[15px]">
-                    <thead>
-                      <tr className="border-b border-[#1C2A42] text-[12px] uppercase tracking-[0.14em] text-[#64748B]">
-                        <th className="py-4 pr-6">Name</th>
-                        <th className="py-4 px-6">Branch</th>
-                        <th className="py-4 px-6">Academic Year</th>
-                        <th className="py-4 pl-6">Position</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#1C2A42]">
-                      {SQUAD_2025_26.map((row) => (
-                        <tr key={row.name}>
-                          <td className="py-4 pr-6 font-medium text-[#F8FAFC]">
-                            {row.name}
-                          </td>
-                          <td className="py-4 px-6">{row.branch}</td>
-                          <td className="py-4 px-6">{row.year}</td>
-                          <td className="py-4 pl-6 text-[#24C98D]">{row.role}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="w-full bg-[#0B121E]">
-            <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 text-left">
-              <span className="label-caps text-[#F5B82E] block mb-3">
-                Squad Photograph
-              </span>
-              <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-8">
-                Seniors &amp; Juniors Together
+        <section className="w-full bg-[#070B12]">
+          <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 space-y-16">
+            <div className="p-7 rounded-[6px] bg-[#101929] border border-[#1C2A42] text-left">
+              <span className="label-caps text-[#24C98D]">Faculty Advisor</span>
+              <h2 className="mt-2 font-display text-[26px] font-bold text-[#F8FAFC]">
+                Dr. Bronin Cyriac
               </h2>
-              <div className="relative aspect-[16/9] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42]">
-                <Image
-                  src="/gallery/proof-1.jpeg"
-                  alt="DJS Helios full student squad"
-                  fill
-                  sizes="100vw"
-                  quality={82}
-                  className="object-cover"
-                />
+              <p className="mt-1 text-[15px] text-[#9BA9BE]">
+                Department of Mechanical Engineering · Dwarkadas J. Sanghvi College of Engineering
+              </p>
+            </div>
+
+            <div>
+              <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-10 text-left">
+                Current Team
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {CURRENT_SQUAD.map((member) => (
+                  <div key={member.name} className="text-left group">
+                    <div className="relative aspect-[4/5] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42] mb-4">
+                      <Image
+                        src={member.photo}
+                        alt={member.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        quality={82}
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    </div>
+                    <span className="label-caps text-[#24C98D] block">
+                      {member.role}
+                    </span>
+                    <h3 className="mt-1 text-[20px] font-bold text-[#F8FAFC]">
+                      {member.name}
+                    </h3>
+                    <p className="text-[14px] text-[#9BA9BE] mt-0.5">
+                      {member.division}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
-          </section>
-        </>
+          </div>
+        </section>
       ) : (
         <section className="w-full bg-[#070B12]">
           <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 divide-y divide-[#1C2A42]">
@@ -216,7 +204,7 @@ function TeamPageInner() {
                       alt={cohort.season}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      quality={80}
+                      quality={82}
                       className="object-cover"
                     />
                   </div>
@@ -240,7 +228,7 @@ function TeamPageInner() {
                           {person.name}
                         </span>
                         <span className="text-[#64748B] text-[14px]">
-                          {person.branch}
+                          {person.detail}
                         </span>
                       </div>
                     ))}

@@ -57,14 +57,11 @@ const TIER_ROWS = [
 ];
 
 const PARTNERS = [
-  { name: "Waaree", logo: "/sponsors/appreciation/WAREEEEEEEEEEEE.png" },
-  { name: "Victron Energy", logo: "/sponsors/appreciation/VICTRON ENERGY FINAL.png" },
-  { name: "SolidWorks", logo: "/sponsors/appreciation/SOLIDWORKS.png" },
-  { name: "NN Control", logo: "/sponsors/appreciation/NN CONTROL.png" },
-  { name: "GOAT Autocare", logo: "/sponsors/appreciation/GOAT AUTOCARE.png" },
-  { name: "Forbro", logo: "/sponsors/appreciation/FORBRO.png" },
-  { name: "Stokes Club", logo: "/sponsors/appreciation/STOKES CLUB.png" },
-  { name: "VMTC", logo: "/sponsors/appreciation/VMTC.png" },
+  { name: "ANSYS", logo: "/sponsors/ansys.png" },
+  { name: "SolidWorks", logo: "/sponsors/solidworks.png" },
+  { name: "Waaree", logo: "/sponsors/waaree-logo.png" },
+  { name: "Autocare", logo: "/sponsors/autocare.png" },
+  { name: "NN Control", logo: "/sponsors/nncontrol.png" },
 ];
 
 const FAQS = [

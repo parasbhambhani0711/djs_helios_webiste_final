@@ -105,9 +105,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-6 lg:px-16 pb-8 flex items-center justify-between">
+      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-6 lg:px-16 pb-8 flex flex-wrap items-center justify-between gap-4">
         <p className="label-caps text-[#64748B]">
-          Student-run · Non-profit · Est. 2015, Mumbai
+          Student-run · Non-profit · Est. 2015 · Mumbai (19.11°N, 72.84°E)
         </p>
         <span className="hidden sm:inline-block label-caps text-[#24C98D]">
           Go Green · Go Solar
