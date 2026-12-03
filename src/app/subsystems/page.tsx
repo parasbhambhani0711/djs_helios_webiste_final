@@ -25,9 +25,9 @@ export default function SubsystemsPage() {
             <a
               key={div.id}
               href={`#${div.id}`}
-              className="text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-400 hover:text-[#FACC15] transition-colors"
+              className="text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-400 hover:text-[#F2B84B] transition-colors"
             >
-              <span className="text-[#FACC15] mr-1.5">{div.number}</span>
+              <span className="text-[#F2B84B] mr-1.5">{div.number}</span>
               {div.title}
             </a>
           ))}
@@ -43,7 +43,7 @@ export default function SubsystemsPage() {
               className="py-16 first:pt-0 last:pb-0 scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
             >
               <div className="lg:col-span-5 text-left">
-                <span className="section-eyebrow text-[#FACC15] block mb-2">
+                <span className="section-eyebrow text-[#F2B84B] block mb-2">
                   Division {division.number}
                 </span>
                 <h2 className="font-display text-[32px] font-bold text-white leading-tight">
@@ -63,7 +63,7 @@ export default function SubsystemsPage() {
                       className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-zinc-200"
                     >
                       <Check
-                        className="h-4 w-4 text-[#FACC15] shrink-0 mt-1"
+                        className="h-4 w-4 text-[#F2B84B] shrink-0 mt-1"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -100,7 +100,7 @@ export default function SubsystemsPage() {
           </div>
           <Link
             href="/cars"
-            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
+            className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
           >
             Explore Solar Editions
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -45,7 +45,7 @@ function TeamPageInner() {
             onClick={() => setActiveTab("current")}
             className={`py-4 text-[12px] font-bold uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "current"
-                ? "border-[#FACC15] text-[#FACC15]"
+                ? "border-[#F2B84B] text-[#F2B84B]"
                 : "border-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -60,7 +60,7 @@ function TeamPageInner() {
             onClick={() => setActiveTab("past")}
             className={`py-4 text-[12px] font-bold uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "past"
-                ? "border-[#FACC15] text-[#FACC15]"
+                ? "border-[#F2B84B] text-[#F2B84B]"
                 : "border-transparent text-zinc-400 hover:text-white"
             }`}
           >
@@ -79,8 +79,8 @@ function TeamPageInner() {
           <div className="max-w-[1160px] mx-auto px-5 sm:px-7 space-y-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-white/15 pb-14">
               <div className="lg:col-span-5 text-left space-y-5">
-                <div className="border-l-2 border-[#FACC15] pl-6">
-                  <span className="section-eyebrow text-[#FACC15]">
+                <div className="border-l-2 border-[#F2B84B] pl-6">
+                  <span className="section-eyebrow text-[#F2B84B]">
                     {SITE_META.facultyAdvisor.role}
                   </span>
                   <h2 className="mt-1.5 font-display text-[28px] font-bold text-white">
@@ -122,14 +122,14 @@ function TeamPageInner() {
                     </span>
                     <div
                       aria-hidden="true"
-                      className="h-36 w-36 rounded-full border-2 border-[#FACC15]/80 bg-zinc-950 flex flex-col items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.1)]"
+                      className="h-36 w-36 rounded-full border-2 border-[#F2B84B]/80 bg-zinc-950 flex flex-col items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.1)]"
                     >
-                      <span className="font-display italic text-[34px] font-bold text-white leading-none">
+                      <span className="font-display text-[34px] font-bold text-white leading-none">
                         {member.initials}
                       </span>
                     </div>
 
-                    <span className="mt-5 section-eyebrow text-[#FACC15]">
+                    <span className="mt-5 section-eyebrow text-[#F2B84B]">
                       {member.role}
                     </span>
                     <h3 className="mt-1 font-display text-[22px] font-bold text-white">
@@ -173,12 +173,12 @@ function TeamPageInner() {
                 </div>
 
                 <div className="lg:col-span-6 text-left">
-                  <span className="section-eyebrow text-[#FACC15] block mb-2">
+                  <span className="section-eyebrow text-[#F2B84B] block mb-2">
                     {cohort.season}
                   </span>
                   <h3 className="font-display text-[26px] font-bold text-white leading-snug inline-flex items-start gap-2">
                     <Award
-                      className="h-5 w-5 text-[#FACC15] shrink-0 mt-1"
+                      className="h-5 w-5 text-[#F2B84B] shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <span>{cohort.achievement}</span>

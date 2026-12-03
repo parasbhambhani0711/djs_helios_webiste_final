@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Sun } from "lucide-react";
 
 const HERO_MEDIA = [
   {
@@ -70,45 +70,36 @@ export default function Hero() {
         />
       )}
 
-      {/* Directional Motorsport Scrim */}
+      {/* Calm Editorial Scrim (Readable Left -> Open Solar Track Video Right) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/88 via-black/48 to-black/12"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/88 via-black/48 to-black/15"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black"
       />
 
-      {/* Top-Right Halftone + Speed-Tick Chevron Accent */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-5 sm:right-10 flex items-center gap-2 opacity-90"
-      >
-        <span className="h-6 w-20 halftone-dots" />
-        <span className="h-4 w-20 speed-ticks" />
-        <span className="h-4 w-8 bg-[#FACC15] slant-photo" />
-      </div>
-
-      {/* Constant Left-Aligned Editorial Hero Text Throughout Slides */}
+      {/* Upright Solar Atelier Copy (Distinct from MotoStudent/Speedsters Italics) */}
       <div className="relative z-10 max-w-[1160px] w-full mx-auto px-5 sm:px-7 text-left">
-        <div className="max-w-[600px]">
-          <p className="section-eyebrow italic text-[#FACC15] mb-3 animate-rise">
-            Dwarkadas J. Sanghvi College of Engineering · Mumbai
-          </p>
+        <div className="max-w-[610px]">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2B84B] mb-4 animate-rise">
+            <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Solar Electric Vehicle Team · Est. 2015</span>
+          </div>
 
           <h1
-            className="display-xl italic uppercase text-[clamp(3.1rem,7vw,6.2rem)] leading-[0.94] text-white animate-rise"
+            className="display-xl uppercase text-[clamp(3.1rem,7.2vw,6.3rem)] leading-[0.94] text-white animate-rise"
             style={{
               textShadow: "0 12px 42px rgba(0,0,0,0.8)",
               animationDelay: "60ms",
             }}
           >
-            DJS <span className="text-[#FACC15]">Helios</span>
+            DJS <span className="text-[#F2B84B]">Helios</span>
           </h1>
 
           <p
-            className="mt-4 font-display italic text-[clamp(1.2rem,2.3vw,1.72rem)] font-bold leading-snug text-white animate-rise"
+            className="mt-4 font-display text-[clamp(1.2rem,2.3vw,1.72rem)] font-semibold leading-snug text-zinc-100 animate-rise"
             style={{
               textShadow: "0 6px 24px rgba(0,0,0,0.7)",
               animationDelay: "130ms",
@@ -118,15 +109,15 @@ export default function Hero() {
           </p>
 
           <p
-            className="mt-4 max-w-[46ch] text-[15px] sm:text-[16px] leading-relaxed text-zinc-200 animate-rise"
+            className="mt-4 max-w-[46ch] text-[15px] sm:text-[16px] leading-relaxed text-zinc-300 animate-rise"
             style={{
               textShadow: "0 4px 16px rgba(0,0,0,0.8)",
               animationDelay: "200ms",
             }}
           >
-            India&apos;s student-driven Solar Electric Vehicle committee—turning
-            photovoltaic engineering and undergraduate talent into national
-            championship hardware.
+            India&apos;s student-driven Solar Electric Vehicle committee at
+            Dwarkadas J. Sanghvi College of Engineering—turning clean solar
+            energy into endurance championship hardware.
           </p>
 
           <div
@@ -135,7 +126,7 @@ export default function Hero() {
           >
             <Link
               href="/partners"
-              className="btn-chamfer inline-flex items-center gap-2.5 bg-[#FACC15] hover:bg-[#EAB308] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-black transition-colors"
+              className="inline-flex items-center gap-2.5 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-black transition-colors"
             >
               Partner With Us
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -144,12 +135,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom Controls: Slide Progress Bars + < > Media Switcher */}
+      {/* Architectural Media Switcher */}
       <div className="absolute bottom-7 left-0 right-0 z-10 max-w-[1160px] mx-auto px-5 sm:px-7 flex items-center justify-between gap-4">
         <a
           href="#about-us"
           aria-label="Scroll down to About Us"
-          className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-[#FACC15] transition-colors"
+          className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-[#F2B84B] transition-colors"
         >
           <span>Scroll</span>
           <ChevronDown className="h-3.5 w-3.5 animate-bounce" aria-hidden="true" />
@@ -162,9 +153,9 @@ export default function Hero() {
               type="button"
               aria-label={`Show hero background ${idx + 1}: ${m.label}`}
               onClick={() => setMediaIdx(idx)}
-              className={`h-1 transition-all cursor-pointer ${
+              className={`h-[2px] transition-all cursor-pointer ${
                 idx === mediaIdx
-                  ? "w-10 bg-white"
+                  ? "w-10 bg-[#F2B84B]"
                   : "w-5 bg-white/35 hover:bg-white/60"
               }`}
             />
@@ -176,7 +167,7 @@ export default function Hero() {
             type="button"
             onClick={prevSlide}
             aria-label="Previous hero video or photo"
-            className="btn-chamfer flex h-10 w-10 items-center justify-center bg-[#FACC15] hover:bg-[#EAB308] text-black transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center border border-white/30 bg-black/50 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -184,7 +175,7 @@ export default function Hero() {
             type="button"
             onClick={nextSlide}
             aria-label="Next hero video or photo"
-            className="btn-chamfer flex h-10 w-10 items-center justify-center bg-[#FACC15] hover:bg-[#EAB308] text-black transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center border border-white/30 bg-black/50 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

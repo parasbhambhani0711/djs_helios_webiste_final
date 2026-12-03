@@ -53,11 +53,11 @@ export default function CountUpStat({
 
   return (
     <div ref={ref} className="px-0 lg:px-7 first:pl-0 last:pr-0 py-6 lg:py-2 text-left">
-      <div className="font-display italic text-[50px] sm:text-[60px] font-bold leading-none text-white tabular-nums">
+      <div className="font-display text-[50px] sm:text-[60px] font-bold leading-none text-white tabular-nums">
         {renderedValue}
-        {suffix && <span className="text-[#FACC15]">{suffix}</span>}
+        {suffix && <span className="text-[#F2B84B]">{suffix}</span>}
       </div>
-      <h3 className="mt-3 font-display text-[17px] font-semibold text-[#FACC15]">
+      <h3 className="mt-3 font-display text-[17px] font-semibold text-[#F2B84B]">
         {label}
       </h3>
       <p className="mt-1.5 text-[14px] leading-[1.6] text-zinc-400">

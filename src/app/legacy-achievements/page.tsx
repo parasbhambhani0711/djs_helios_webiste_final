@@ -70,7 +70,7 @@ export default function LegacyAchievementsPage() {
               className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-3 text-left">
-                <span className="font-display text-[32px] font-bold text-[#FACC15] leading-none block">
+                <span className="font-display text-[32px] font-bold text-[#F2B84B] leading-none block">
                   {item.edition}
                 </span>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-zinc-400 mt-2 block">
@@ -80,7 +80,7 @@ export default function LegacyAchievementsPage() {
 
               <div className="lg:col-span-6 text-left">
                 <p className="inline-flex items-center gap-2 text-[17px] font-bold text-white">
-                  <Award className="h-4 w-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                  <Award className="h-4 w-4 shrink-0 text-[#F2B84B]" aria-hidden="true" />
                   {item.highlight}
                 </p>
                 <p className="mt-2.5 text-[15px] leading-[1.7] text-zinc-300">
@@ -109,7 +109,7 @@ export default function LegacyAchievementsPage() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
+              <span className="section-eyebrow text-[#F2B84B] block mb-2">
                 Trophies &amp; Scrutineering
               </span>
               <h2 className="font-display text-[30px] font-bold text-white">
@@ -118,7 +118,7 @@ export default function LegacyAchievementsPage() {
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1"
+              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1"
             >
               Open Complete Year-Wise Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -149,7 +149,7 @@ export default function LegacyAchievementsPage() {
       {/* Press & Media Highlights */}
       <section className="w-full py-20">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <span className="section-eyebrow text-[#FACC15] block mb-2 text-left">
+          <span className="section-eyebrow text-[#F2B84B] block mb-2 text-left">
             Media Recognition
           </span>
           <h2 className="font-display text-[30px] font-bold text-white mb-10 text-left">
@@ -169,7 +169,7 @@ export default function LegacyAchievementsPage() {
                   />
                 </div>
                 <figcaption className="pt-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15] block">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] block">
                     {clip.year} · {clip.outlet}
                   </span>
                   <p className="mt-1 text-[13px] font-semibold text-white leading-snug">

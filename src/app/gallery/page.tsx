@@ -103,8 +103,8 @@ export default function GalleryPage() {
                   }}
                   className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#FACC15] text-black"
-                      : "bg-black text-zinc-300 border border-white/20 hover:border-[#FACC15] hover:text-white"
+                      ? "bg-[#F2B84B] text-black"
+                      : "bg-black text-zinc-300 border border-white/20 hover:border-[#F2B84B] hover:text-white"
                   }`}
                 >
                   {group.shortLabel}
@@ -128,7 +128,7 @@ export default function GalleryPage() {
               <div key={group.key} className="space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5">
                   <div className="text-left">
-                    <span className="section-eyebrow text-[#FACC15] block mb-1">
+                    <span className="section-eyebrow text-[#F2B84B] block mb-1">
                       Academic Season
                     </span>
                     <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
@@ -138,7 +138,7 @@ export default function GalleryPage() {
                       {group.description}
                     </p>
                   </div>
-                  <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FACC15] shrink-0">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] shrink-0">
                     {seasonItems.length}{" "}
                     {seasonItems.length === 1 ? "Entry" : "Entries"}
                   </span>
@@ -172,7 +172,7 @@ export default function GalleryPage() {
                               aria-label={item.title}
                               className="h-full w-full object-cover"
                             />
-                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-black/85 border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-black/85 border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                               <Film className="h-3.5 w-3.5" aria-hidden="true" />
                               Video
                             </span>
@@ -192,7 +192,7 @@ export default function GalleryPage() {
                         )}
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center bg-black/85 border border-white/20 text-white group-hover:bg-[#FACC15] group-hover:text-black transition-colors"
+                          className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center bg-black/85 border border-white/20 text-white group-hover:bg-[#F2B84B] group-hover:text-black transition-colors"
                         >
                           <Expand className="h-4 w-4" />
                         </span>
@@ -200,7 +200,7 @@ export default function GalleryPage() {
 
                       <div className="pt-4">
                         <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                             {item.category}
                           </span>
                           <span className="text-[12px] font-medium text-zinc-500">
@@ -238,7 +238,7 @@ export default function GalleryPage() {
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
               <div className="text-left">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                   {activeItem.yearLabel} · {activeItem.category}
                 </span>
                 <h2
@@ -253,7 +253,7 @@ export default function GalleryPage() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close media viewer"
-                className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] hover:text-[#FACC15] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#F2B84B] hover:text-[#F2B84B] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -294,7 +294,7 @@ export default function GalleryPage() {
                     )
                   }
                   aria-label="Previous gallery item"
-                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#F2B84B] cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -307,7 +307,7 @@ export default function GalleryPage() {
                     setActiveIndex((activeIndex + 1) % visibleItems.length)
                   }
                   aria-label="Next gallery item"
-                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#F2B84B] cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

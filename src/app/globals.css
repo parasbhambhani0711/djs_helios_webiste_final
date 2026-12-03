@@ -2,10 +2,10 @@
 
 :root {
   --helios-bg: #000000;
-  --helios-surface: #0a0a0a;
+  --helios-surface: #080808;
   --helios-border: rgba(255, 255, 255, 0.12);
-  --helios-gold: #facc15;
-  --helios-gold-hover: #eab308;
+  --helios-gold: #f2b84b;
+  --helios-gold-hover: #dfa232;
   --helios-text: #ffffff;
   --helios-muted: #a1a1aa;
   color-scheme: dark;
@@ -18,60 +18,29 @@
   .display-xl {
     font-family: var(--font-chakra-petch), system-ui, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.02;
   }
   .section-eyebrow {
     font-family: var(--font-chakra-petch), system-ui, sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-  }
-  /* Motorsport chamfered sharp corners (PDKART-inspired) */
-  .btn-chamfer {
-    clip-path: polygon(
-      10px 0,
-      100% 0,
-      100% calc(100% - 10px),
-      calc(100% - 10px) 100%,
-      0 100%,
-      0 10px
-    );
-  }
-  .frame-chamfer {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 14px),
-      calc(100% - 14px) 100%,
-      0 100%
-    );
-  }
-  .slant-photo {
-    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
-  }
-  .speed-ticks {
-    background-image: repeating-linear-gradient(
-      -55deg,
-      rgba(250, 204, 21, 0.85) 0px,
-      rgba(250, 204, 21, 0.85) 6px,
-      transparent 6px,
-      transparent 13px
-    );
-  }
-  .halftone-dots {
-    background-image: radial-gradient(
-      rgba(250, 204, 21, 0.55) 1.35px,
-      transparent 1.35px
-    );
-    background-size: 7px 7px;
   }
   .ambient-solar-glow {
     background: radial-gradient(
-      ellipse 70% 60% at 50% 50%,
-      rgba(250, 204, 21, 0.09) 0%,
-      transparent 72%
+      ellipse 72% 55% at 50% 45%,
+      rgba(242, 184, 75, 0.08) 0%,
+      transparent 74%
+    );
+  }
+  .solar-horizon-line {
+    background: linear-gradient(
+      90deg,
+      rgba(242, 184, 75, 0) 0%,
+      rgba(242, 184, 75, 0.85) 50%,
+      rgba(242, 184, 75, 0) 100%
     );
   }
 }
@@ -94,14 +63,14 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.052) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.052) 1px, transparent 1px);
   background-size: 64px 64px;
   background-attachment: fixed;
 }
 
 ::selection {
-  background-color: #facc15;
+  background-color: #f2b84b;
   color: #000000;
 }
 
@@ -110,7 +79,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #facc15;
+  outline: 2px solid #f2b84b;
   outline-offset: 3px;
 }
 
@@ -120,11 +89,11 @@ textarea:focus-visible {
   left: 16px;
   z-index: 120;
   background-color: #000000;
-  color: #facc15;
+  color: #f2b84b;
   padding: 10px 18px;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 2px solid #facc15;
+  border: 2px solid #f2b84b;
   transition: top 0.15s ease;
 }
 
@@ -162,14 +131,7 @@ textarea:focus-visible {
   animation: marquee-scroll 14s linear infinite;
 }
 
-.animate-marquee-gallery {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 48s linear infinite;
-}
-
-.animate-marquee-slow:hover,
-.animate-marquee-gallery:hover {
+.animate-marquee-slow:hover {
   animation-play-state: paused;
 }
 
@@ -177,8 +139,7 @@ textarea:focus-visible {
   .animate-rise {
     animation: none;
   }
-  .animate-marquee-slow,
-  .animate-marquee-gallery {
+  .animate-marquee-slow {
     animation: none;
   }
 }
@@ -193,5 +154,5 @@ textarea:focus-visible {
   background: #27272a;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #facc15;
+  background: #f2b84b;
 }

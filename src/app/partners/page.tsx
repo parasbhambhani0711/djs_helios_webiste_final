@@ -107,7 +107,7 @@ export default function PartnersPage() {
       <section className="w-full border-b border-white/15">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
           <div className="pb-14 border-b border-white/15">
-            <span className="section-eyebrow text-[#FACC15] block mb-8 text-left">
+            <span className="section-eyebrow text-[#F2B84B] block mb-8 text-left">
               Our Sponsors
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-12 gap-x-8">
@@ -125,7 +125,7 @@ export default function PartnersPage() {
                       className="max-h-20 w-auto object-contain"
                     />
                   </div>
-                  <span className="font-display italic text-[17px] font-bold uppercase tracking-[0.12em] text-white">
+                  <span className="font-display text-[17px] font-bold uppercase tracking-[0.12em] text-white">
                     {p.name}
                   </span>
                 </div>
@@ -137,9 +137,9 @@ export default function PartnersPage() {
             {WHY_PARTNER.map((w, idx) => (
               <div
                 key={w.title}
-                className="border-l-2 border-[#FACC15] pl-6 text-left"
+                className="border-l-2 border-[#F2B84B] pl-6 text-left"
               >
-                <span className="section-eyebrow text-[#FACC15]">
+                <span className="section-eyebrow text-[#F2B84B]">
                   0{idx + 1}
                 </span>
                 <h2 className="mt-2 font-display text-[22px] font-bold text-white">
@@ -158,7 +158,7 @@ export default function PartnersPage() {
       <section id="inquiry" className="w-full py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 text-left">
-            <span className="section-eyebrow text-[#FACC15] block mb-2">
+            <span className="section-eyebrow text-[#F2B84B] block mb-2">
               Questions
             </span>
             <h2 className="font-display text-[30px] font-bold text-white mb-8">
@@ -177,7 +177,7 @@ export default function PartnersPage() {
           </div>
 
           <div className="lg:col-span-7 text-left">
-            <span className="section-eyebrow text-[#FACC15] block mb-2">
+            <span className="section-eyebrow text-[#F2B84B] block mb-2">
               Start a Conversation
             </span>
             <h2 className="font-display text-[30px] font-bold text-white mb-6">
@@ -190,7 +190,7 @@ export default function PartnersPage() {
                     htmlFor="partner-name"
                     className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Full name <span className="text-[#FACC15]">*</span>
+                    Full name <span className="text-[#F2B84B]">*</span>
                   </label>
                   <input
                     id="partner-name"
@@ -203,7 +203,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
@@ -222,7 +222,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, organization: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function PartnersPage() {
                     htmlFor="partner-email"
                     className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Work email <span className="text-[#FACC15]">*</span>
+                    Work email <span className="text-[#F2B84B]">*</span>
                   </label>
                   <input
                     id="partner-email"
@@ -245,7 +245,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
@@ -264,7 +264,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value })
                   }
-                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#FACC15] text-white text-[15px]"
+                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#F2B84B] text-white text-[15px]"
                 >
                   <option value="Title Partner">Financial Sponsorship</option>
                   <option value="Technical Partner">
@@ -297,7 +297,7 @@ export default function PartnersPage() {
                   htmlFor="partner-message"
                   className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
-                  Message <span className="text-[#FACC15]">*</span>
+                  Message <span className="text-[#F2B84B]">*</span>
                 </label>
                 <textarea
                   id="partner-message"
@@ -310,14 +310,14 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send Partnership Inquiry"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -325,7 +325,7 @@ export default function PartnersPage() {
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
-                  <p className="text-[14px] font-medium text-[#FACC15]">
+                  <p className="text-[14px] font-medium text-[#F2B84B]">
                     Thank you. Our team will reply within 2–3 working days.
                   </p>
                 )}

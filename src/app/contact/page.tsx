@@ -65,14 +65,14 @@ export default function ContactPage() {
       <section className="w-full py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Workshop Details */}
-          <div className="lg:col-span-5 text-left space-y-10 border-l-2 border-[#FACC15] pl-6">
+          <div className="lg:col-span-5 text-left space-y-10 border-l-2 border-[#F2B84B] pl-6">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 block mb-1.5">
                 Official Email
               </span>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="font-display text-[22px] font-bold text-white hover:text-[#FACC15] transition-colors"
+                className="font-display text-[22px] font-bold text-white hover:text-[#F2B84B] transition-colors"
               >
                 {SITE_META.email}
               </a>
@@ -98,7 +98,7 @@ export default function ContactPage() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-200 hover:text-[#FACC15] border-b border-white/25 hover:border-[#FACC15] pb-0.5 transition-colors"
+                    className="text-zinc-200 hover:text-[#F2B84B] border-b border-white/25 hover:border-[#F2B84B] pb-0.5 transition-colors"
                   >
                     {s.name}
                   </a>
@@ -124,7 +124,7 @@ export default function ContactPage() {
                     htmlFor="contact-name"
                     className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Name <span className="text-[#FACC15]">*</span>
+                    Name <span className="text-[#F2B84B]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -135,7 +135,7 @@ export default function ContactPage() {
                     placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
@@ -143,7 +143,7 @@ export default function ContactPage() {
                     htmlFor="contact-email"
                     className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Email <span className="text-[#FACC15]">*</span>
+                    Email <span className="text-[#F2B84B]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -155,7 +155,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                   id="contact-category"
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#FACC15] text-white text-[15px]"
+                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#F2B84B] text-white text-[15px]"
                 >
                   <option value="Sponsor / Corporate">
                     Sponsorship / Corporate Support
@@ -191,7 +191,7 @@ export default function ContactPage() {
                   htmlFor="contact-message"
                   className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
-                  Message <span className="text-[#FACC15]">*</span>
+                  Message <span className="text-[#F2B84B]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -204,14 +204,14 @@ export default function ContactPage() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px] resize-y"
+                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px] resize-y"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send Note"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -219,7 +219,7 @@ export default function ContactPage() {
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
-                  <p className="text-[14px] font-medium text-[#FACC15]">
+                  <p className="text-[14px] font-medium text-[#F2B84B]">
                     Message sent. We will respond within 2–3 working days.
                   </p>
                 )}

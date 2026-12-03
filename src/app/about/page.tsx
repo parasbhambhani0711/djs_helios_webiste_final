@@ -44,19 +44,19 @@ export default function AboutPage() {
             >
               <div className="lg:col-span-4 lg:sticky lg:top-28 text-left">
                 <div className="flex items-center gap-2.5 font-display text-[13px] font-bold tracking-[0.14em] mb-3">
-                  <span className="text-[#FACC15]">0{idx + 1}</span>
+                  <span className="text-[#F2B84B]">0{idx + 1}</span>
                   <span className="h-px w-10 bg-white/25 relative overflow-hidden">
                     <span
-                      className="absolute inset-y-0 left-0 bg-[#FACC15]"
+                      className="absolute inset-y-0 left-0 bg-[#F2B84B]"
                       style={{ width: `${((idx + 1) / STORY_CHAPTERS.length) * 100}%` }}
                     />
                   </span>
                   <span className="text-zinc-500">0{STORY_CHAPTERS.length}</span>
                 </div>
-                <span className="section-eyebrow text-[#FACC15] block mb-2">
+                <span className="section-eyebrow text-[#F2B84B] block mb-2">
                   {chapter.era}
                 </span>
-                <h2 className="font-display italic uppercase text-[28px] sm:text-[32px] font-bold text-white leading-tight">
+                <h2 className="font-display uppercase text-[28px] sm:text-[32px] font-bold text-white leading-tight">
                   {chapter.title}
                 </h2>
               </div>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5 text-left space-y-5">
-            <span className="section-eyebrow text-[#FACC15] block">
+            <span className="section-eyebrow text-[#F2B84B] block">
               Workshop &amp; SEVC 2027 Roadmap
             </span>
             <h2 className="font-display text-[28px] sm:text-[32px] font-bold text-white leading-snug">
@@ -110,7 +110,7 @@ export default function AboutPage() {
             <div className="pt-2">
               <Link
                 href="/cars"
-                className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Explore All Car Editions
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -125,7 +125,7 @@ export default function AboutPage() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 text-left">
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
+              <span className="section-eyebrow text-[#F2B84B] block mb-2">
                 Principles
               </span>
               <h2 className="display-xl text-[clamp(1.9rem,3.4vw,2.6rem)] text-white">
@@ -139,7 +139,7 @@ export default function AboutPage() {
                   key={p.title}
                   className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 text-left"
                 >
-                  <span className="sm:col-span-2 section-eyebrow text-[#FACC15]">
+                  <span className="sm:col-span-2 section-eyebrow text-[#F2B84B]">
                     0{idx + 1}
                   </span>
                   <div className="sm:col-span-10">

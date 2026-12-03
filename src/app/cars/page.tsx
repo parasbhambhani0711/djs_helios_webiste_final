@@ -29,10 +29,10 @@ export default function CarsPage() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow italic text-[#FACC15] block mb-1">
+              <span className="section-eyebrow italic text-[#F2B84B] block mb-1">
                 {activeEdition.seasonTag} · {activeEdition.competition}
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,4vw,3.2rem)] text-white">
+              <h2 className="display-xl uppercase text-[clamp(2rem,4vw,3.2rem)] text-white">
                 {activeEdition.edition}
               </h2>
             </div>
@@ -42,18 +42,18 @@ export default function CarsPage() {
                 type="button"
                 onClick={() => setActiveIdx(prevIdx)}
                 aria-label="Previous vehicle edition"
-                className="btn-chamfer flex h-11 w-11 items-center justify-center border border-white/25 hover:border-[#FACC15] text-white hover:text-[#FACC15] transition-colors cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center border border-white/25 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
-              <span className="font-display text-[14px] font-bold tracking-[0.14em] text-[#FACC15] min-w-[54px] text-center">
+              <span className="font-display text-[14px] font-bold tracking-[0.14em] text-[#F2B84B] min-w-[54px] text-center">
                 {activeIdx + 1} / {EDITIONS.length}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveIdx(nextIdx)}
                 aria-label="Next vehicle edition"
-                className="btn-chamfer flex h-11 w-11 items-center justify-center border border-white/25 hover:border-[#FACC15] text-white hover:text-[#FACC15] transition-colors cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center border border-white/25 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -61,7 +61,7 @@ export default function CarsPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-zinc-950 frame-chamfer border-b-2 border-[#FACC15]">
+            <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b-2 border-[#F2B84B]">
               <Image
                 src={activeEdition.photo}
                 alt={activeEdition.photoAlt}
@@ -72,7 +72,7 @@ export default function CarsPage() {
             </div>
 
             <div className="lg:col-span-5 text-left">
-              <p className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#FACC15]">
+              <p className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#F2B84B]">
                 <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {activeEdition.highlight}
               </p>
@@ -86,7 +86,7 @@ export default function CarsPage() {
                     className="flex items-start gap-2.5 text-[14px] text-zinc-200"
                   >
                     <Check
-                      className="h-4 w-4 text-[#FACC15] shrink-0 mt-0.5"
+                      className="h-4 w-4 text-[#F2B84B] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{pt}</span>
@@ -105,7 +105,7 @@ export default function CarsPage() {
             <span className="section-eyebrow italic text-zinc-400 block mb-1">
               Complete Fleet
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(1.9rem,3.6vw,2.8rem)] text-white">
+            <h2 className="display-xl uppercase text-[clamp(1.9rem,3.6vw,2.8rem)] text-white">
               All Solar Editions (2017–2026)
             </h2>
           </div>
@@ -117,10 +117,10 @@ export default function CarsPage() {
                 className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
                 <div className="lg:col-span-3 text-left">
-                  <span className="section-eyebrow text-[#FACC15] block">
+                  <span className="section-eyebrow text-[#F2B84B] block">
                     0{idx + 1} · {item.seasonTag}
                   </span>
-                  <h3 className="font-display italic text-[28px] font-bold text-white mt-1">
+                  <h3 className="font-display text-[28px] font-bold text-white mt-1">
                     {item.edition}
                   </h3>
                   <p className="text-[12px] uppercase tracking-[0.1em] text-zinc-400 mt-1">
@@ -129,7 +129,7 @@ export default function CarsPage() {
                 </div>
 
                 <div className="lg:col-span-5 text-left">
-                  <p className="font-semibold text-[#FACC15] text-[15px]">
+                  <p className="font-semibold text-[#F2B84B] text-[15px]">
                     {item.highlight}
                   </p>
                   <p className="mt-3 text-[15px] leading-[1.7] text-zinc-300">
@@ -138,7 +138,7 @@ export default function CarsPage() {
                 </div>
 
                 <div className="lg:col-span-4">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 slant-photo">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 ">
                     <Image
                       src={item.photo}
                       alt={item.photoAlt}
@@ -156,12 +156,12 @@ export default function CarsPage() {
 
       {/* Next Target: SEVC 2027 */}
       <section className="w-full py-20">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-l-2 border-[#FACC15] pl-6">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 flex flex-col lg:flex-row lg:items-center justify-between gap-8 border-l-2 border-[#F2B84B] pl-6">
           <div className="text-left max-w-2xl">
-            <span className="section-eyebrow text-[#FACC15] block mb-2">
+            <span className="section-eyebrow text-[#F2B84B] block mb-2">
               In Active Development
             </span>
-            <h2 className="font-display italic uppercase text-[26px] font-bold text-white">
+            <h2 className="font-display uppercase text-[26px] font-bold text-white">
               {VISION_2027.targetEvent}
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-zinc-300">
@@ -170,7 +170,7 @@ export default function CarsPage() {
           </div>
           <Link
             href="/partners"
-            className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start lg:self-center"
+            className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start lg:self-center"
           >
             Sponsor Next Build
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

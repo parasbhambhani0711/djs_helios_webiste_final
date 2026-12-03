@@ -48,7 +48,7 @@ export default function StickyNav() {
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           scrolled || pathname !== "/"
             ? "bg-black/90 backdrop-blur-md border-b border-white/10"
-            : "bg-gradient-to-b from-black/75 to-transparent"
+            : "bg-gradient-to-b from-black/70 to-transparent"
         }`}
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
@@ -60,21 +60,21 @@ export default function StickyNav() {
             <Image
               src="/helios-icon.png"
               alt="DJS Helios solar car emblem"
-              width={48}
-              height={46}
+              width={44}
+              height={42}
               priority
-              className="h-11 w-11 object-contain"
+              className="h-10 w-10 object-contain"
             />
-            <span className="font-display italic font-bold uppercase text-[20px] sm:text-[22px] tracking-[0.04em] leading-none">
+            <span className="font-display font-bold uppercase text-[19px] sm:text-[21px] tracking-[0.06em] leading-none">
               <span className="text-white">DJS</span>{" "}
-              <span className="text-[#FACC15]">Helios</span>
+              <span className="text-[#F2B84B]">Helios</span>
             </span>
           </Link>
 
           <div className="flex items-center gap-3">
             <Link
               href="/partners"
-              className="btn-chamfer hidden sm:inline-flex items-center justify-center bg-[#FACC15] hover:bg-[#EAB308] px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+              className="hidden sm:inline-flex items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors"
             >
               Partner With Us
             </Link>
@@ -87,9 +87,9 @@ export default function StickyNav() {
               aria-expanded={drawerOpen}
               aria-controls="side-navigation-drawer"
               aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="btn-chamfer inline-flex items-center gap-2 border border-white/25 bg-black/80 hover:border-[#FACC15] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 border border-white/25 bg-black/75 hover:border-[#F2B84B] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
             >
-              <Menu className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
+              <Menu className="h-4 w-4 text-[#F2B84B]" aria-hidden="true" />
               <span className="hidden xs:inline">Menu</span>
             </button>
           </div>
@@ -113,13 +113,13 @@ export default function StickyNav() {
                   <Image
                     src="/helios-icon.png"
                     alt="DJS Helios"
-                    width={40}
-                    height={38}
+                    width={38}
+                    height={36}
                     className="h-9 w-9 object-contain"
                   />
-                  <span className="font-display italic font-bold uppercase text-[18px] tracking-[0.04em]">
+                  <span className="font-display font-bold uppercase text-[18px] tracking-[0.06em]">
                     <span className="text-white">DJS</span>{" "}
-                    <span className="text-[#FACC15]">Helios</span>
+                    <span className="text-[#F2B84B]">Helios</span>
                   </span>
                 </div>
                 <button
@@ -127,7 +127,7 @@ export default function StickyNav() {
                   type="button"
                   onClick={() => setOpenedPath(null)}
                   aria-label="Close navigation menu"
-                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] hover:text-[#FACC15] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#F2B84B] hover:text-[#F2B84B] cursor-pointer"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -143,7 +143,7 @@ export default function StickyNav() {
                       aria-current={active ? "page" : undefined}
                       className={`flex items-center justify-between px-4 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                         active
-                          ? "bg-[#FACC15]/10 text-[#FACC15] border-l-2 border-[#FACC15]"
+                          ? "bg-[#F2B84B]/10 text-[#F2B84B] border-l-2 border-[#F2B84B]"
                           : "text-zinc-300 hover:bg-white/5 hover:text-white"
                       }`}
                     >
@@ -161,7 +161,7 @@ export default function StickyNav() {
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-3 text-left">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#FACC15] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#F2B84B] font-semibold">
                 Road to SEVC 2027
               </p>
               <p className="text-[13px] text-zinc-400 leading-relaxed">
@@ -169,7 +169,7 @@ export default function StickyNav() {
               </p>
               <Link
                 href="/partners"
-                className="inline-flex w-full justify-center bg-[#FACC15] hover:bg-[#EAB308] px-5 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="inline-flex w-full justify-center bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Partner With Us
               </Link>

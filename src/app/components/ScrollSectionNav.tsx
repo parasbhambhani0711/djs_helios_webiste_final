@@ -84,11 +84,11 @@ export default function ScrollSectionNav({
         className="relative w-[1.5px] bg-white/15 self-stretch my-1.5"
       >
         <div
-          className="absolute top-0 left-0 right-0 bg-[#FACC15] transition-all duration-300"
+          className="absolute top-0 left-0 right-0 bg-[#F2B84B] transition-all duration-300"
           style={{ height: `${progressPct}%` }}
         />
         <div
-          className="absolute -left-[2.5px] h-1.5 w-1.5 rounded-full bg-[#FACC15] transition-all duration-300"
+          className="absolute -left-[2.5px] h-1.5 w-1.5 rounded-full bg-[#F2B84B] transition-all duration-300"
           style={{ top: `calc(${progressPct}% - 3px)` }}
         />
       </div>

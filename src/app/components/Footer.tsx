@@ -23,13 +23,13 @@ export default function Footer() {
               <Image
                 src="/helios-icon.png"
                 alt="DJS Helios solar car emblem"
-                width={44}
-                height={42}
+                width={42}
+                height={40}
                 className="h-10 w-10 object-contain"
               />
-              <span className="font-display italic font-bold uppercase text-[19px] tracking-[0.04em]">
+              <span className="font-display font-bold uppercase text-[19px] tracking-[0.06em]">
                 <span className="text-white">DJS</span>{" "}
-                <span className="text-[#FACC15]">Helios</span>
+                <span className="text-[#F2B84B]">Helios</span>
               </span>
             </Link>
             <p className="text-[14px] leading-relaxed text-zinc-400 max-w-md">
@@ -40,15 +40,13 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="section-eyebrow text-[#FACC15] mb-4">
-              Navigation
-            </h2>
+            <h2 className="section-eyebrow text-[#F2B84B] mb-4">Navigation</h2>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
               {FOOTER_ROUTES.map((route) => (
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="text-zinc-300 hover:text-[#FACC15] transition-colors"
+                    className="text-zinc-300 hover:text-[#F2B84B] transition-colors"
                   >
                     {route.label}
                   </Link>
@@ -58,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-4">
-            <h2 className="section-eyebrow text-[#FACC15]">
+            <h2 className="section-eyebrow text-[#F2B84B]">
               Workshop &amp; Contact
             </h2>
             <p className="text-[14px] leading-relaxed text-zinc-400">
@@ -67,7 +65,7 @@ export default function Footer() {
             <p>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[14px] font-semibold text-white hover:text-[#FACC15] transition-colors"
+                className="text-[14px] font-semibold text-white hover:text-[#F2B84B] transition-colors"
               >
                 {SITE_META.email}
               </a>
@@ -80,7 +78,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`DJS Helios on ${s.name} (opens in new tab)`}
-                  className="text-[13px] font-medium text-zinc-300 hover:text-[#FACC15] transition-colors"
+                  className="text-[13px] font-medium text-zinc-300 hover:text-[#F2B84B] transition-colors"
                 >
                   {s.name}
                 </a>

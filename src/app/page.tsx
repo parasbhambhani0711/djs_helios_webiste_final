@@ -46,10 +46,10 @@ export default function Home() {
     <div className="w-full flex flex-col text-white">
       <ScrollSectionNav sections={SCROLL_SECTIONS} />
 
-      {/* 1. CENTERED/ASYMMETRIC HERO WITH CONSTANT TEXT & HIGH-RES MEDIA SWITCHER */}
+      {/* 1. ASYMMETRIC SOLAR VIDEO HERO */}
       <Hero />
 
-      {/* 2. ABOUT US — STAGGERED SLANTED TEAM PHOTOS SHIFTED RIGHT */}
+      {/* 2. ABOUT US — STAGGERED TILTED TEAM PHOTOS SHIFTED RIGHT */}
       <section
         id="about-us"
         className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
@@ -62,11 +62,11 @@ export default function Home() {
             transition={{ duration: 0.6, ease: EASE }}
             className="lg:col-span-5 text-left"
           >
-            <span className="section-eyebrow italic text-zinc-400 block mb-1">
+            <span className="section-eyebrow text-zinc-400 block mb-1.5">
               About Us
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
-              Mumbai&apos;s <span className="text-[#FACC15]">Solar Racing</span>{" "}
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
+              Mumbai&apos;s <span className="text-[#F2B84B]">Solar Racing</span>{" "}
               Pioneers.
             </h2>
             <p className="mt-5 text-[16px] leading-[1.75] text-zinc-300">
@@ -84,7 +84,7 @@ export default function Home() {
             <div className="mt-8">
               <Link
                 href="/about"
-                className="btn-chamfer inline-flex items-center gap-2 border border-[#FACC15] px-7 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] hover:bg-[#FACC15] hover:text-black transition-colors"
+                className="inline-flex items-center gap-2 border border-[#F2B84B] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-colors"
               >
                 View Full Story
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function Home() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[3/4] translate-y-6 rotate-2 overflow-hidden bg-zinc-950 border border-[#FACC15]/70 shadow-[0_24px_50px_rgba(0,0,0,0.85)] z-10">
+              <div className="relative aspect-[3/4] translate-y-6 rotate-2 overflow-hidden bg-zinc-950 border border-[#F2B84B]/70 shadow-[0_24px_50px_rgba(0,0,0,0.85)] z-10">
                 <Image
                   src="/archive/champions-2018-trophies.jpg"
                   alt="DJS Helios 2018 championship squad holding overall trophies and solar car"
@@ -127,7 +127,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. OUR FLEET — EQUAL HEIGHT & WIDTH BOXES + HIGH-QUALITY IMAGES */}
+      {/* 3. OUR FLEET — EQUAL HEIGHT & WIDTH EDITORIAL FRAMES */}
       <section
         id="our-cars"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -135,17 +135,17 @@ export default function Home() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow italic text-zinc-400 block mb-1">
+              <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Our Fleet
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-                Solar Editions
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Solar <span className="text-[#F2B84B]">Editions</span>
               </h2>
             </div>
 
             <Link
               href="/cars"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1 transition-colors shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
             >
               View All Past Cars
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -160,7 +160,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-                className="group h-full flex flex-col justify-between text-left border border-white/15 bg-black/60 hover:border-[#FACC15] transition-colors"
+                className="group h-full flex flex-col justify-between text-left border border-white/15 bg-black/75 hover:border-[#F2B84B] transition-colors"
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
@@ -172,30 +172,34 @@ export default function Home() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="bg-[#FACC15] text-black px-4 py-2 flex items-center justify-between gap-2">
-                    <span className="font-display italic font-bold text-[14px] uppercase tracking-[0.04em]">
+                  <div className="h-[1px] w-full solar-horizon-line" aria-hidden="true" />
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
+                        {car.seasonTag}
+                      </span>
+                      <span className="text-[11px] font-medium text-zinc-500">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-[20px] font-bold text-white">
                       {car.edition}
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.1em]">
-                      {car.seasonTag}
-                    </span>
-                  </div>
-                  <div className="p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 line-clamp-1">
+                    </h3>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 line-clamp-1">
                       {car.competition}
                     </p>
-                    <p className="mt-2 text-[14px] leading-[1.55] text-zinc-400 line-clamp-3">
+                    <p className="mt-2.5 text-[14px] leading-[1.6] text-zinc-300 line-clamp-3">
                       {car.summary}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-4 pb-4 pt-2">
+                <div className="px-5 pb-5 pt-2 border-t border-white/10">
                   <Link
                     href="/cars"
-                    className="inline-flex items-center gap-1.5 font-display italic text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] group-hover:translate-x-1 transition-transform"
+                    className="inline-flex items-center gap-1.5 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] group-hover:translate-x-1 transition-transform"
                   >
-                    <span aria-hidden="true">&gt;&gt;&gt;</span> Edition Details
+                    Edition Details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </motion.article>
@@ -215,23 +219,20 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.55, ease: EASE }}
-            className="border-l-2 border-[#FACC15] pl-6 sm:pl-10 max-w-4xl text-left"
+            className="border-l border-[#F2B84B] pl-6 sm:pl-10 max-w-4xl text-left"
           >
-            <span className="section-eyebrow italic text-zinc-400 block mb-2">
+            <span className="section-eyebrow text-zinc-400 block mb-2">
               {VISION_2027.eyebrow}
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,4vw,3.3rem)] text-white">
+            <h2 className="display-xl uppercase text-[clamp(2rem,4vw,3.3rem)] text-white">
               {VISION_2027.headline}
             </h2>
             <p className="mt-5 text-[17px] leading-[1.75] text-zinc-300 max-w-[64ch]">
               {VISION_2027.summary}
             </p>
-            <div className="mt-5 flex items-center gap-3">
-              <span className="inline-block h-2 w-10 speed-ticks" aria-hidden="true" />
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#FACC15]">
-                Active Target · {VISION_2027.targetEvent}
-              </p>
-            </div>
+            <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#F2B84B]">
+              Active Campaign · {VISION_2027.targetEvent}
+            </p>
           </motion.div>
         </div>
       </section>
@@ -243,11 +244,11 @@ export default function Home() {
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="text-left mb-12">
-            <span className="section-eyebrow italic text-zinc-400 block mb-1">
+            <span className="section-eyebrow text-zinc-400 block mb-1.5">
               Team Metrics
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-              By The Numbers
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              By The <span className="text-[#F2B84B]">Numbers</span>
             </h2>
           </div>
 
@@ -268,7 +269,7 @@ export default function Home() {
       {/* 6. OUR ACHIEVEMENTS — UP-SCROLLING FRAMED MILESTONES */}
       <AchievementsScrollSection />
 
-      {/* 7. GALLERY — FULL-WIDTH TALL 1+2 SHOWCASE WITH AMBIENT SOLAR LIGHTING */}
+      {/* 7. GALLERY — FULL-WIDTH TALL 1+2 SHOWCASE WITH AMBIENT SOLAR GLOW */}
       <section
         id="gallery"
         className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
@@ -281,46 +282,35 @@ export default function Home() {
         <div className="relative max-w-[1400px] mx-auto px-4 sm:px-8">
           <div className="max-w-[1160px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="text-left">
-              <span className="section-eyebrow italic text-zinc-400 block mb-1">
+              <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Visual Archive
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-                Gallery
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Solar <span className="text-[#F2B84B]">Gallery</span>
               </h2>
             </div>
 
             <Link
               href="/gallery"
-              className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
             >
               View Year-Wise Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-5 left-0 z-10"
-            >
-              <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
-              <span className="h-4 w-16 speed-ticks" />
-              <span className="h-5 w-16 halftone-dots" />
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -bottom-5 right-0 z-10"
-            >
-              <span className="h-5 w-16 halftone-dots" />
-              <span className="h-4 w-20 speed-ticks" />
-              <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
-            </div>
+          {/* Crisp Architectural Perimeter Bracket Frame (Zero Speedsters/Karting Slashes) */}
+          <div className="relative p-3 sm:p-4 border border-white/15 bg-black/50">
+            <span aria-hidden="true" className="hidden sm:block absolute -top-2 -left-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
+            <span aria-hidden="true" className="hidden sm:block absolute -top-2 -right-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
+            <span aria-hidden="true" className="hidden sm:block absolute -bottom-2 -left-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
+            <span aria-hidden="true" className="hidden sm:block absolute -bottom-2 -right-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch shadow-[0_28px_90px_rgba(0,0,0,0.85)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
               <Link
                 href="/gallery"
                 aria-label="Open full year-wise gallery"
-                className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[600px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[600px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
               >
                 <Image
                   src={HOME_GALLERY_SHOWCASE[0].src}
@@ -335,7 +325,7 @@ export default function Home() {
                 <Link
                   href="/gallery"
                   aria-label="Open track runs in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[1].src}
@@ -348,7 +338,7 @@ export default function Home() {
                 <Link
                   href="/gallery"
                   aria-label="Open SEVC gallery archive"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[2].src}
@@ -372,17 +362,17 @@ export default function Home() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow italic text-zinc-400 block mb-1">
+              <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Engineering Departments
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-                Six Vehicle Divisions
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Six Vehicle <span className="text-[#F2B84B]">Divisions</span>
               </h2>
             </div>
 
             <Link
               href="/subsystems"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1 transition-colors shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
             >
               Explore All Subsystems
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -392,7 +382,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {DIVISIONS.map((div) => (
               <article key={div.id} className="group text-left">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 mb-4 frame-chamfer border-b-2 border-white/15 group-hover:border-[#FACC15] transition-colors">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 mb-4 border-b border-white/15 group-hover:border-[#F2B84B] transition-colors">
                   <Image
                     src={div.image}
                     alt={div.imageAlt}
@@ -401,7 +391,7 @@ export default function Home() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <span className="section-eyebrow text-[#FACC15]">
+                <span className="section-eyebrow text-[#F2B84B]">
                   Division {div.number}
                 </span>
                 <h3 className="mt-1 font-display text-[20px] font-bold text-white">
@@ -416,7 +406,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. CURRENT TEAM (CLEAN CIRCLES · NO EXTRA LINES BELOW NAME) */}
+      {/* 9. CURRENT TEAM (CIRCLES · NO EXTRA LINES BELOW NAME) */}
       <section
         id="team"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -424,24 +414,24 @@ export default function Home() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow italic text-zinc-400 block mb-1">
+              <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Leadership &amp; Leads
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-                Current <span className="text-[#FACC15]">Team</span>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Current <span className="text-[#F2B84B]">Team</span>
               </h2>
             </div>
 
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/team"
-                className="btn-chamfer inline-flex items-center gap-2 border border-white/30 hover:border-[#FACC15] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#FACC15] transition-colors"
+                className="inline-flex items-center gap-2 border border-white/30 hover:border-[#F2B84B] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
               >
                 Full Team &amp; Advisor
               </Link>
               <Link
                 href="/team?tab=past"
-                className="btn-chamfer inline-flex items-center gap-2 border border-[#FACC15] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] hover:bg-[#FACC15] hover:text-black transition-colors"
+                className="inline-flex items-center gap-2 border border-[#F2B84B] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-colors"
               >
                 Previous Teams (2022–25)
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -454,23 +444,23 @@ export default function Home() {
               <Link
                 key={member.name}
                 href="/team"
-                className="group relative flex flex-col items-center text-center border-t border-white/15 pt-4 hover:border-[#FACC15] transition-colors"
+                className="group relative flex flex-col items-center text-center border-t border-white/15 pt-4 hover:border-[#F2B84B] transition-colors"
               >
-                <div className="w-full flex items-center justify-between text-[12px] font-display italic font-bold text-[#FACC15] mb-3">
+                <div className="w-full flex items-center justify-between text-[12px] font-display font-bold text-[#F2B84B] mb-3">
                   <span>0{idx + 1}</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#FACC15] transition-colors"
+                    className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#F2B84B] transition-colors"
                     aria-hidden="true"
                   />
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-2 border-[#FACC15]/70 group-hover:border-[#FACC15] bg-zinc-950 flex items-center justify-center font-display italic text-[28px] font-bold text-white transition-colors"
+                  className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-2 border-[#F2B84B]/70 group-hover:border-[#F2B84B] bg-zinc-950 flex items-center justify-center font-display text-[28px] font-bold text-white transition-colors"
                 >
                   {member.initials}
                 </div>
-                <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                   {member.role}
                 </span>
                 <h3 className="mt-1 font-display text-[17px] font-bold text-white">
@@ -489,17 +479,17 @@ export default function Home() {
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="text-left">
-            <span className="section-eyebrow italic text-zinc-400 block mb-1">
+            <span className="section-eyebrow text-zinc-400 block mb-1.5">
               Our Partners &amp; Sponsors
             </span>
-            <h2 className="font-display italic uppercase text-[32px] sm:text-[42px] font-bold text-white">
-              Backed By <span className="text-[#FACC15]">Industry Leaders</span>
+            <h2 className="font-display uppercase text-[32px] sm:text-[42px] font-bold text-white">
+              Backed By <span className="text-[#F2B84B]">Industry Leaders</span>
             </h2>
           </div>
 
           <Link
             href="/partners"
-            className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1 transition-colors shrink-0 self-start sm:self-end"
+            className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
           >
             Become a Partner
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -525,7 +515,7 @@ export default function Home() {
                     className="max-h-20 sm:max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
-                <span className="font-display italic text-[18px] sm:text-[22px] font-bold uppercase tracking-[0.12em] text-white group-hover:text-[#FACC15] transition-colors whitespace-nowrap">
+                <span className="font-display text-[18px] sm:text-[22px] font-bold uppercase tracking-[0.12em] text-white group-hover:text-[#F2B84B] transition-colors whitespace-nowrap">
                   {sponsor.name}
                 </span>
               </div>
@@ -538,12 +528,12 @@ export default function Home() {
       <section id="connect" className="w-full py-24 lg:py-32">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8 text-left">
-            <span className="section-eyebrow italic text-zinc-400 block mb-2">
+            <span className="section-eyebrow text-zinc-400 block mb-2">
               Connect With Us
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2.3rem,5vw,4.1rem)] text-white max-w-3xl">
+            <h2 className="display-xl uppercase text-[clamp(2.3rem,5vw,4.1rem)] text-white max-w-3xl">
               Join The Drive Toward{" "}
-              <span className="text-[#FACC15]">Solar Mobility.</span>
+              <span className="text-[#F2B84B]">Solar Mobility.</span>
             </h2>
             <p className="mt-5 text-[16px] leading-[1.75] text-zinc-300 max-w-[56ch]">
               Whether you are an industry sponsor backing our SEVC 2027 build,
@@ -554,14 +544,14 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/partners"
-                className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Partner With Us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="btn-chamfer inline-flex items-center gap-2 border border-white/35 hover:border-[#FACC15] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#FACC15] transition-colors"
+                className="inline-flex items-center gap-2 border border-white/35 hover:border-[#F2B84B] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
               >
                 Contact Workshop
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -576,9 +566,9 @@ export default function Home() {
               </span>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="inline-flex items-center gap-2 text-[17px] font-semibold text-white hover:text-[#FACC15] transition-colors"
+                className="inline-flex items-center gap-2 text-[17px] font-semibold text-white hover:text-[#F2B84B] transition-colors"
               >
-                <Mail className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#F2B84B]" aria-hidden="true" />
                 {SITE_META.email}
               </a>
             </div>
