@@ -129,22 +129,22 @@ export default function PartnersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#0B121E]">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Partnerships"
         title="Put your name on a solar electric car that races."
-        description={`DJS Helios is a student-run, non-profit solar electric vehicle team at ${SITE_META.college}. Partner support translates directly into vehicle hardware, testing, and national competition entries.`}
+        description={`DJS Helios is a student-run, non-profit solar electric vehicle team at ${SITE_META.college}. Partner support translates directly into vehicle hardware, testing, and our road to SEVC 2027.`}
       />
 
       {/* Sponsors & Value */}
-      <section className="w-full border-b border-[#0B121E]/10 bg-[#F7F6F2]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28">
-          <div className="pb-14 border-b border-[#0B121E]/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <section className="w-full border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
+          <div className="pb-14 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="text-left max-w-md">
-              <span className="section-eyebrow text-[#047857] block mb-2">
+              <span className="section-eyebrow text-[#34D399] block mb-2">
                 Industry Partners
               </span>
-              <p className="text-[16px] text-[#0B121E]">
+              <p className="text-[16px] text-slate-200">
                 Supported by leaders in simulation, mechanical design, solar
                 energy, automotive care, and industrial controls.
               </p>
@@ -153,7 +153,7 @@ export default function PartnersPage() {
               {PARTNERS.map((p) => (
                 <div
                   key={p.name}
-                  className="h-16 px-5 rounded-xl bg-white border border-[#0B121E]/10 flex items-center justify-center shadow-sm"
+                  className="h-16 px-5 rounded-xl bg-white flex items-center justify-center shadow-sm"
                 >
                   <Image
                     src={p.logo}
@@ -171,15 +171,15 @@ export default function PartnersPage() {
             {WHY_PARTNER.map((w, idx) => (
               <div
                 key={w.title}
-                className="p-8 rounded-2xl bg-white border border-[#0B121E]/10 text-left shadow-sm"
+                className="p-8 rounded-2xl bg-[#0C121E] border border-white/10 text-left"
               >
-                <span className="section-eyebrow text-[#B45309]">
+                <span className="section-eyebrow text-[#FBBF24]">
                   0{idx + 1}
                 </span>
-                <h2 className="mt-2 font-display text-[22px] font-bold text-[#0B121E]">
+                <h2 className="mt-2 font-display text-[22px] font-bold text-white">
                   {w.title}
                 </h2>
-                <p className="mt-2 text-[15px] leading-[1.7] text-[#475569]">
+                <p className="mt-2 text-[15px] leading-[1.7] text-slate-300">
                   {w.desc}
                 </p>
               </div>
@@ -189,14 +189,14 @@ export default function PartnersPage() {
       </section>
 
       {/* Partnership Tiers Table */}
-      <section className="w-full border-b border-[#0B121E]/10 bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28">
+      <section className="w-full border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow text-[#B45309] block mb-2">
+              <span className="section-eyebrow text-[#FBBF24] block mb-2">
                 Deliverables
               </span>
-              <h2 className="display-xl text-[32px] text-[#0B121E]">
+              <h2 className="display-xl text-[32px] text-white">
                 Partnership Tiers
               </h2>
             </div>
@@ -204,20 +204,20 @@ export default function PartnersPage() {
               href={SITE_META.brochurePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#070B12] hover:bg-[#0E1624] px-6 py-3 text-[13px] font-semibold text-white transition-colors shrink-0"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-6 py-3 text-[13px] font-bold text-[#06090F] transition-colors shrink-0"
             >
-              <FileDown className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
+              <FileDown className="h-4 w-4" aria-hidden="true" />
               Download Sponsorship Brochure (PDF)
             </a>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#0B121E]/15 bg-[#F7F6F2]">
+          <div className="overflow-x-auto rounded-2xl border border-white/15 bg-[#0C121E]">
             <table className="w-full text-left border-collapse text-[15px]">
               <caption className="sr-only">
                 Comparison of Title, Gold, and Technical partnership deliverables
               </caption>
               <thead>
-                <tr className="border-b border-[#0B121E]/15 bg-[#070B12] text-white text-[12px] font-semibold uppercase tracking-[0.12em]">
+                <tr className="border-b border-white/15 bg-[#06090F] text-white text-[12px] font-semibold uppercase tracking-[0.12em]">
                   <th scope="col" className="py-4 px-6">
                     Deliverable
                   </th>
@@ -232,20 +232,20 @@ export default function PartnersPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#0B121E]/10">
+              <tbody className="divide-y divide-white/10">
                 {TIER_ROWS.map((r) => (
                   <tr key={r.feature} className="align-top">
                     <th
                       scope="row"
-                      className="py-4 px-6 font-semibold text-[#0B121E]"
+                      className="py-4 px-6 font-semibold text-white"
                     >
                       {r.feature}
                     </th>
-                    <td className="py-4 px-6 font-medium text-[#0B121E]">
+                    <td className="py-4 px-6 font-medium text-slate-200">
                       {r.title}
                     </td>
-                    <td className="py-4 px-6 text-[#475569]">{r.gold}</td>
-                    <td className="py-4 px-6 text-[#475569]">{r.technical}</td>
+                    <td className="py-4 px-6 text-slate-300">{r.gold}</td>
+                    <td className="py-4 px-6 text-slate-300">{r.technical}</td>
                   </tr>
                 ))}
               </tbody>
@@ -255,22 +255,20 @@ export default function PartnersPage() {
       </section>
 
       {/* FAQ & Accessible Inquiry Form */}
-      <section id="inquiry" className="w-full bg-[#F7F6F2]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+      <section id="inquiry" className="w-full py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 text-left">
-            <span className="section-eyebrow text-[#047857] block mb-2">
+            <span className="section-eyebrow text-[#34D399] block mb-2">
               Questions
             </span>
-            <h2 className="font-display text-[30px] font-bold text-[#0B121E] mb-8">
+            <h2 className="font-display text-[30px] font-bold text-white mb-8">
               Frequently Asked Questions
             </h2>
-            <div className="divide-y divide-[#0B121E]/15 border-t border-[#0B121E]/15">
+            <div className="divide-y divide-white/10 border-t border-white/10">
               {FAQS.map((f) => (
                 <div key={f.q} className="py-6">
-                  <h3 className="text-[16px] font-bold text-[#0B121E]">
-                    {f.q}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-[#475569]">
+                  <h3 className="text-[16px] font-bold text-white">{f.q}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.65] text-slate-300">
                     {f.a}
                   </p>
                 </div>
@@ -278,11 +276,11 @@ export default function PartnersPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-white border border-[#0B121E]/10 text-left shadow-sm">
-            <span className="section-eyebrow text-[#B45309] block mb-2">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#0C121E] border border-white/15 text-left shadow-xl">
+            <span className="section-eyebrow text-[#FBBF24] block mb-2">
               Start a Conversation
             </span>
-            <h2 className="font-display text-[30px] font-bold text-[#0B121E] mb-6">
+            <h2 className="font-display text-[30px] font-bold text-white mb-6">
               Partnership Inquiry
             </h2>
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -290,9 +288,9 @@ export default function PartnersPage() {
                 <div>
                   <label
                     htmlFor="partner-name"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
-                    Full name <span className="text-[#B45309]">*</span>
+                    Full name <span className="text-[#FBBF24]">*</span>
                   </label>
                   <input
                     id="partner-name"
@@ -305,13 +303,13 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="partner-org"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
                     Company or organization
                   </label>
@@ -324,7 +322,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, organization: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
               </div>
@@ -333,9 +331,9 @@ export default function PartnersPage() {
                 <div>
                   <label
                     htmlFor="partner-email"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
-                    Work email <span className="text-[#B45309]">*</span>
+                    Work email <span className="text-[#FBBF24]">*</span>
                   </label>
                   <input
                     id="partner-email"
@@ -347,13 +345,13 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="partner-phone"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
                     Phone number (optional)
                   </label>
@@ -366,7 +364,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
               </div>
@@ -374,7 +372,7 @@ export default function PartnersPage() {
               <div>
                 <label
                   htmlFor="partner-tier"
-                  className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                  className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                 >
                   Partnership category
                 </label>
@@ -384,7 +382,7 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white text-[15px]"
                 >
                   <option value="Title Partner">Title Partner</option>
                   <option value="Gold Partner">Gold Partner</option>
@@ -397,9 +395,9 @@ export default function PartnersPage() {
               <div>
                 <label
                   htmlFor="partner-message"
-                  className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                  className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                 >
-                  Message <span className="text-[#B45309]">*</span>
+                  Message <span className="text-[#FBBF24]">*</span>
                 </label>
                 <textarea
                   id="partner-message"
@@ -412,14 +410,14 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[#070B12] font-semibold text-[14px] transition-colors cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[#06090F] font-bold text-[14px] transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send Partnership Inquiry"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -427,12 +425,12 @@ export default function PartnersPage() {
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
-                  <p className="text-[14px] font-medium text-[#047857]">
+                  <p className="text-[14px] font-medium text-[#34D399]">
                     Thank you. Our team will reply within 2–3 working days.
                   </p>
                 )}
                 {status === "error" && (
-                  <p className="text-[14px] font-medium text-red-700">
+                  <p className="text-[14px] font-medium text-red-400">
                     {errorMessage}
                   </p>
                 )}

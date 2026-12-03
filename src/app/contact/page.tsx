@@ -55,39 +55,39 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#0B121E]">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Contact"
         title="Get in touch with DJS Helios."
         description={`Reach out to our student solar electric vehicle workshop at ${SITE_META.college}, ${SITE_META.city}.`}
       />
 
-      <section className="w-full bg-[#F7F6F2]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+      <section className="w-full py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 text-left space-y-10">
             <div>
-              <span className="section-eyebrow text-[#B45309] block mb-2">
+              <span className="section-eyebrow text-[#FBBF24] block mb-2">
                 Official Email
               </span>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[19px] font-bold text-[#0B121E] hover:text-[#B45309] transition-colors"
+                className="text-[19px] font-bold text-white hover:text-[#FBBF24] transition-colors"
               >
                 {SITE_META.email}
               </a>
             </div>
 
-            <div className="pt-8 border-t border-[#0B121E]/15">
-              <span className="section-eyebrow text-[#B45309] block mb-2">
+            <div className="pt-8 border-t border-white/10">
+              <span className="section-eyebrow text-[#FBBF24] block mb-2">
                 Workshop Address
               </span>
-              <p className="text-[15px] leading-[1.75] text-[#475569]">
+              <p className="text-[15px] leading-[1.75] text-slate-300">
                 DJS Helios, {SITE_META.address}
               </p>
             </div>
 
-            <div className="pt-8 border-t border-[#0B121E]/15">
-              <span className="section-eyebrow text-[#047857] block mb-3">
+            <div className="pt-8 border-t border-white/10">
+              <span className="section-eyebrow text-[#34D399] block mb-3">
                 Social Channels
               </span>
               <div className="flex flex-wrap gap-6 text-[15px] font-semibold">
@@ -97,7 +97,7 @@ export default function ContactPage() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0B121E] hover:text-[#B45309] transition-colors"
+                    className="text-slate-200 hover:text-[#FBBF24] transition-colors"
                   >
                     {s.name}
                   </a>
@@ -106,11 +106,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-white border border-[#0B121E]/10 text-left shadow-sm">
-            <span className="section-eyebrow text-[#B45309] block mb-2">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#0C121E] border border-white/15 text-left shadow-xl">
+            <span className="section-eyebrow text-[#FBBF24] block mb-2">
               Direct Message
             </span>
-            <h2 className="font-display text-[30px] font-bold text-[#0B121E] mb-6">
+            <h2 className="font-display text-[30px] font-bold text-white mb-6">
               Send a message
             </h2>
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -118,9 +118,9 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
-                    Your name <span className="text-[#B45309]">*</span>
+                    Your name <span className="text-[#FBBF24]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -131,15 +131,15 @@ export default function ContactPage() {
                     placeholder="Full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                    className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                   >
-                    Email address <span className="text-[#B45309]">*</span>
+                    Email address <span className="text-[#FBBF24]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -151,7 +151,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                   />
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-category"
-                  className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                  className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                 >
                   Inquiry category
                 </label>
@@ -167,7 +167,7 @@ export default function ContactPage() {
                   id="contact-category"
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white text-[15px]"
                 >
                   <option value="Sponsor / Corporate">
                     Sponsor / Corporate
@@ -185,9 +185,9 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[13px] font-semibold text-[#0B121E] mb-1.5"
+                  className="block text-[13px] font-semibold text-slate-200 mb-1.5"
                 >
-                  Message <span className="text-[#B45309]">*</span>
+                  Message <span className="text-[#FBBF24]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -200,14 +200,14 @@ export default function ContactPage() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-[#F7F6F2] border border-[#0B121E]/20 text-[#0B121E] text-[15px]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#06090F] border border-white/20 text-white placeholder:text-slate-500 text-[15px]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[#070B12] font-semibold text-[14px] transition-colors cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[#06090F] font-bold text-[14px] transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send Message"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -215,12 +215,12 @@ export default function ContactPage() {
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
-                  <p className="text-[14px] font-medium text-[#047857]">
+                  <p className="text-[14px] font-medium text-[#34D399]">
                     Message received. Our team will get back to you soon.
                   </p>
                 )}
                 {status === "error" && (
-                  <p className="text-[14px] font-medium text-red-700">
+                  <p className="text-[14px] font-medium text-red-400">
                     {errorMessage}
                   </p>
                 )}

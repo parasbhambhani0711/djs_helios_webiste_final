@@ -2,9 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Award, ArrowRight } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
-import { EDITIONS, KEY_HIGHLIGHTS, PRESS_CLIPPINGS } from "@/data/helios";
+import CountUpStat from "../components/CountUpStat";
+import { COUNT_UP_STATS, EDITIONS, PRESS_CLIPPINGS } from "@/data/helios";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const AWARD_PHOTOS = [
   {
@@ -31,61 +35,61 @@ const AWARD_PHOTOS = [
 
 export default function LegacyAchievementsPage() {
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#0B121E]">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Results & Heritage"
-        title="Every result earned on track and in front of judges."
+        title="Every achievement earned on track and in front of judges."
         description="From completing every dynamic round on national debut in 2017 to holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles simultaneously in 2018."
       />
 
-      {/* Highlights Band */}
-      <section className="w-full bg-[#0E1624] text-white border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {KEY_HIGHLIGHTS.map((stat) => (
-            <div
+      {/* Count-Up Milestones */}
+      <section className="w-full border-b border-white/10 py-16">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {COUNT_UP_STATS.map((stat) => (
+            <CountUpStat
               key={stat.label}
-              className="rounded-2xl bg-[#070B12] border border-white/10 p-6 text-left"
-            >
-              <div className="font-display text-[38px] font-bold text-[#FBBF24] leading-none">
-                {stat.value}
-              </div>
-              <p className="mt-3 text-[14px] leading-[1.6] text-slate-300">
-                {stat.label}
-              </p>
-            </div>
+              target={stat.target}
+              suffix={stat.suffix}
+              label={stat.label}
+              detail={stat.detail}
+            />
           ))}
         </div>
       </section>
 
       {/* Season-by-Season Record */}
-      <section className="w-full border-b border-[#0B121E]/10 bg-[#F7F6F2]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 divide-y divide-[#0B121E]/10">
-          {EDITIONS.map((item) => (
-            <article
+      <section className="w-full border-b border-white/10 py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 divide-y divide-white/10">
+          {EDITIONS.map((item, idx) => (
+            <motion.article
               key={item.edition}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
               className="py-14 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-3 text-left">
-                <span className="font-display text-[34px] font-bold text-[#0B121E] leading-none block">
+                <span className="font-display text-[32px] font-bold text-[#FBBF24] leading-none block">
                   {item.edition}
                 </span>
-                <span className="text-[13px] font-semibold text-[#B45309] mt-2 block">
+                <span className="text-[13px] font-semibold text-slate-300 mt-2 block">
                   {item.competition}
                 </span>
               </div>
 
               <div className="lg:col-span-5 text-left">
-                <p className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#047857]">
-                  <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <p className="inline-flex items-center gap-2 text-[16px] font-bold text-[#34D399]">
+                  <Award className="h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
                   {item.highlight}
                 </p>
-                <p className="mt-2.5 text-[15px] leading-[1.7] text-[#475569]">
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-slate-300">
                   {item.summary}
                 </p>
               </div>
 
               <div className="lg:col-span-4">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#070B12] border border-[#0B121E]/10">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0C121E] border border-white/15">
                   <Image
                     src={item.photo}
                     alt={item.photoAlt}
@@ -95,26 +99,26 @@ export default function LegacyAchievementsPage() {
                   />
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </section>
 
       {/* Trophy & Inspection Documentation */}
-      <section className="w-full bg-white border-b border-[#0B121E]/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20">
+      <section className="w-full border-b border-white/10 py-20">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow text-[#B45309] block mb-2">
+              <span className="section-eyebrow text-[#FBBF24] block mb-2">
                 Trophies &amp; Scrutineering
               </span>
-              <h2 className="font-display text-[30px] font-bold text-[#0B121E]">
+              <h2 className="font-display text-[30px] font-bold text-white">
                 Proof from the paddock
               </h2>
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#B45309] hover:underline"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#FBBF24] hover:underline"
             >
               Open Complete Year-Wise Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -125,9 +129,9 @@ export default function LegacyAchievementsPage() {
             {AWARD_PHOTOS.map((photo) => (
               <figure
                 key={photo.src}
-                className="rounded-2xl overflow-hidden bg-[#F7F6F2] border border-[#0B121E]/10 text-left"
+                className="rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 text-left"
               >
-                <div className="relative aspect-[4/3] bg-[#070B12]">
+                <div className="relative aspect-[4/3] bg-[#06090F]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -136,7 +140,7 @@ export default function LegacyAchievementsPage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="p-4 text-[14px] font-semibold text-[#0B121E]">
+                <figcaption className="p-4 text-[14px] font-semibold text-white">
                   {photo.title}
                 </figcaption>
               </figure>
@@ -146,12 +150,12 @@ export default function LegacyAchievementsPage() {
       </section>
 
       {/* Press & Media Highlights */}
-      <section className="w-full bg-[#F7F6F2] py-20">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7">
-          <span className="section-eyebrow text-[#047857] block mb-2 text-left">
+      <section className="w-full py-20">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+          <span className="section-eyebrow text-[#34D399] block mb-2 text-left">
             Media Recognition
           </span>
-          <h2 className="font-display text-[30px] font-bold text-[#0B121E] mb-10 text-left">
+          <h2 className="font-display text-[30px] font-bold text-white mb-10 text-left">
             Press coverage across seasons
           </h2>
 
@@ -159,9 +163,9 @@ export default function LegacyAchievementsPage() {
             {PRESS_CLIPPINGS.map((clip) => (
               <figure
                 key={clip.image}
-                className="rounded-2xl overflow-hidden bg-white border border-[#0B121E]/10 text-left flex flex-col"
+                className="rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 text-left flex flex-col"
               >
-                <div className="relative aspect-[4/3] bg-[#070B12]">
+                <div className="relative aspect-[4/3] bg-[#06090F]">
                   <Image
                     src={clip.image}
                     alt={clip.alt}
@@ -171,10 +175,10 @@ export default function LegacyAchievementsPage() {
                   />
                 </div>
                 <figcaption className="p-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B45309] block">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FBBF24] block">
                     {clip.year} · {clip.outlet}
                   </span>
-                  <p className="mt-1 text-[13px] font-semibold text-[#0B121E] leading-snug">
+                  <p className="mt-1 text-[13px] font-semibold text-white leading-snug">
                     {clip.title}
                   </p>
                 </figcaption>

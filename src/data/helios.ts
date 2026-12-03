@@ -91,6 +91,86 @@ export const SOLAR_ARCHITECTURE = [
   },
 ] as const;
 
+export const COUNT_UP_STATS = [
+  {
+    target: 2,
+    suffix: "",
+    label: "National Titles Held Simultaneously",
+    detail: "Overall champions at both ESVC and IASC in 2018",
+  },
+  {
+    target: 11,
+    suffix: "+",
+    label: "Years Building Solar Cars",
+    detail: "Continuously engineering solar electric vehicles since 2015",
+  },
+  {
+    target: 45,
+    suffix: "+",
+    label: "Active Student Engineers",
+    detail: "Working across six specialized vehicle engineering divisions",
+  },
+  {
+    target: 5,
+    suffix: "+",
+    label: "National Competition Campaigns",
+    detail: "Validated on endurance tracks across India since 2017",
+  },
+] as const;
+
+export const VISION_2027 = {
+  eyebrow: "Vision & Future Roadmap",
+  headline: "Built for Tomorrow's Grid. Preparing for SEVC 2027.",
+  summary:
+    "Our mission goes beyond finishing endurance laps—DJS Helios exists to prove that lightweight, student-built solar electric mobility can perform reliably under real Indian driving conditions while training clean-energy engineers at Dwarkadas J. Sanghvi College of Engineering.",
+  targetEvent: "Solar Electric Vehicle Championship (SEVC) 2027",
+  pillars: [
+    {
+      title: "Next-Generation Chassis & Aero",
+      detail: "Refining chromoly spaceframe stiffness-to-weight and solar canopy aerodynamics for the 2027 competition regulations.",
+    },
+    {
+      title: "High-Efficiency Solar & Pack Integration",
+      detail: "Advancing monocrystalline array encapsulation, Maximum Power Point Tracking, and active thermal monitoring.",
+    },
+    {
+      title: "Industry-Ready Clean Mobility Talent",
+      detail: "Equipping 45+ undergraduates with hands-on electric vehicle testing, telemetry, and manufacturing discipline.",
+    },
+  ],
+} as const;
+
+export const STORY_CHAPTERS = [
+  {
+    era: "2015 – 2017",
+    title: "Mumbai's First Student-Built Solar Car",
+    body: "Founded in 2015 at Dwarkadas J. Sanghvi College of Engineering, a small cohort of undergraduates set out to solve a challenge no team in Mumbai had attempted: designing and fabricating a solar-powered electric race car completely from scratch. On national debut at the Electric Solar Vehicle Championship 2017 against 137 teams, DJS Helios cleared every technical audit and dynamic test round, bringing home the Go Green Award and finishing runner-up in People's Choice.",
+    photo: "/hall-of-fame/timeline/2017.jpg",
+    photoAlt: "DJS Helios inaugural 2017 solar electric vehicle prototype",
+  },
+  {
+    era: "2018 – 2019",
+    title: "Dual National Champions Across India",
+    body: "Building directly on track learnings from the debut season, the 2018 edition captured overall All India Rank 1 titles at both the Electric Solar Vehicle Championship and the Indo-Asian Solar Challenge simultaneously—sweeping Acceleration, Hill Climb, Design, Endurance, and Business Plan. In 2019, returning as defending champions against a 120-team grid, the team defended 1st place in Business Plan & Cost Report and took 2nd in Acceleration.",
+    photo: "/hall-of-fame/timeline/2018.png",
+    photoAlt: "DJS Helios 2018 dual national championship solar car",
+  },
+  {
+    era: "2022 – 2025",
+    title: "Return to Endurance & Coimbatore Podiums",
+    body: "Following the pandemic hiatus, DJS Helios returned at Electric Solar Vehicle Championship 3000 with upgraded solar encapsulation to win the Go Green – Future Award and 4th in Design prelims. In October 2024 at Bharat Solar Vehicle Challenge Season 1 in Coimbatore, the team placed 5th overall among 12 national contenders while winning 3rd All India in Cost Evaluation and 4th All India in Design Evaluation.",
+    photo: "/gallery/proof-1.jpeg",
+    photoAlt: "DJS Helios 2024–2025 squad alongside their solar electric vehicle",
+  },
+  {
+    era: "2026 – 2027",
+    title: "What Is Going On Now: Road to SEVC 2027",
+    body: "Inside our campus workshop today, six engineering divisions—Mechanical & Chassis, Suspension, Steering & Brakes, Powertrain, Electronics & Solar, Automation & Strategy, and Marketing & Management—are iterating on weight reduction, modular battery cooling, and reliable solar-electric strategy as we prepare full-scale development for SEVC 2027.",
+    photo: "/departments/chassis.png",
+    photoAlt: "DJS Helios students welding and assembling the spaceframe chassis in workshop",
+  },
+] as const;
+
 export const KEY_HIGHLIGHTS = [
   {
     value: "2",

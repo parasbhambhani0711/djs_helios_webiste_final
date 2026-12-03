@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Chakra_Petch, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import StickyNav from "./components/StickyNav";
 import Footer from "./components/Footer";
@@ -7,14 +7,14 @@ import ScrollProgress from "./components/ScrollProgress";
 import ScrollToTopOnRoute from "./components/ScrollToTopOnRoute";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const chakraPetch = Chakra_Petch({
+  variable: "--font-chakra-petch",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description:
     "DJS Helios is the official student-run Solar Electric Vehicle team of Dwarkadas J. Sanghvi College of Engineering, Mumbai. Designing, building, and racing clean solar cars since 2015.",
   icons: {
-    icon: "/helios-logo.jpg",
+    icon: "/helios-icon.png",
   },
   openGraph: {
     title: "DJS Helios — Solar Electric Vehicle Committee",
@@ -50,9 +50,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
+      className={`${chakraPetch.variable} ${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative bg-[#F7F6F2] text-[#0B121E]">
+      <body className="min-h-full flex flex-col relative bg-[#06090F] text-slate-50">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
@@ -60,7 +60,11 @@ export default function RootLayout({
           <ScrollToTopOnRoute />
           <ScrollProgress />
           <StickyNav />
-          <main id="main-content" tabIndex={-1} className="flex-1 w-full flex flex-col focus:outline-none">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 w-full flex flex-col focus:outline-none"
+          >
             {children}
           </main>
           <Footer />

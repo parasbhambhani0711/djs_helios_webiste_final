@@ -1,40 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --helios-carbon: #070b12;
-  --helios-carbon-soft: #0e1624;
-  --helios-surface-light: #f7f6f2;
-  --helios-card-light: #ffffff;
-  --helios-border-light: rgba(11, 18, 30, 0.11);
-  --helios-ink: #0b121e;
-  --helios-ink-muted: #475569;
+  --helios-bg: #06090f;
+  --helios-surface: #0c121e;
+  --helios-surface-elevated: #111a2b;
+  --helios-border: rgba(255, 255, 255, 0.1);
   --helios-gold: #f59e0b;
-  --helios-gold-text: #b45309;
+  --helios-gold-bright: #fbbf24;
   --helios-emerald: #10b981;
-  --helios-emerald-text: #047857;
-  color-scheme: light dark;
+  --helios-emerald-bright: #34d399;
+  --helios-text: #f8fafc;
+  --helios-muted: #cbd5e1;
+  color-scheme: dark;
 }
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-chakra-petch), system-ui, sans-serif;
   }
   .display-xl {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-chakra-petch), system-ui, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.02;
   }
   .section-eyebrow {
-    font-size: 0.75rem;
+    font-family: var(--font-chakra-petch), system-ui, sans-serif;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--helios-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,35 +45,39 @@ html {
 }
 
 body {
-  background-color: var(--helios-surface-light);
-  color: var(--helios-ink);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--helios-bg);
+  color: var(--helios-text);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 158, 11, 0.07), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  background-attachment: fixed;
 }
 
 ::selection {
   background-color: var(--helios-gold);
-  color: #070b12;
+  color: #06090f;
 }
 
-/* High-contrast accessible focus ring */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--helios-gold);
+  outline: 3px solid var(--helios-gold-bright);
   outline-offset: 2px;
 }
 
-/* Skip to main content link for keyboard & screen reader users */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 100;
-  background-color: #070b12;
+  z-index: 120;
+  background-color: #06090f;
   color: #fbbf24;
   padding: 10px 18px;
   border-radius: 9999px;
@@ -84,14 +89,6 @@ textarea:focus-visible {
 
 .skip-link:focus {
   top: 16px;
-}
-
-/* Subtle photovoltaic grid pattern for dark solar-engineering surfaces */
-.solar-cell-grid {
-  background-image:
-    linear-gradient(to right, rgba(251, 191, 36, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(251, 191, 36, 0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
 }
 
 @keyframes rise-fade {
@@ -119,10 +116,10 @@ textarea:focus-visible {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b12;
+  background: #06090f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #273244;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

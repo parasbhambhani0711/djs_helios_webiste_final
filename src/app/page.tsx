@@ -3,399 +3,342 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sun, Award, Users } from "lucide-react";
+import { ArrowRight, Award, Compass, Sparkles } from "lucide-react";
 import Hero from "./components/Hero";
+import CountUpStat from "./components/CountUpStat";
 import {
-  SOLAR_ARCHITECTURE,
-  KEY_HIGHLIGHTS,
-  DIVISIONS,
+  COUNT_UP_STATS,
   EDITIONS,
-  CURRENT_SQUAD,
-  PARTNERS,
+  VISION_2027,
   SITE_META,
 } from "@/data/helios";
-import { GALLERY_YEAR_GROUPS } from "@/data/gallery";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const ABOUT_COLLAGE = [
+  {
+    src: "/gallery/proof-1.jpeg",
+    alt: "DJS Helios students beside their solar electric vehicle",
+  },
+  {
+    src: "/departments/chassis.png",
+    alt: "Chromoly spaceframe assembly inside the DJS Helios workshop",
+  },
+  {
+    src: "/gallery/proof-3.jpeg",
+    alt: "Solar car pit lane inspection before track endurance trials",
+  },
+  {
+    src: "/hall-of-fame/timeline/2018.png",
+    alt: "DJS Helios championship solar car on the competition grid",
+  },
+];
+
 export default function Home() {
+  const featuredCars = EDITIONS.slice(0, 4);
+
   return (
     <div className="w-full flex flex-col">
-      {/* 1. SOLAR EV HERO */}
+      {/* 1. CENTERED HERO WITH RACE/CAR VIDEO BACKGROUND */}
       <Hero />
 
-      {/* 2. VISION & SOLAR POWERTRAIN ARCHITECTURE (DARK SOLAR SURFACE) */}
-      <section className="w-full bg-[#0E1624] text-white border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5 text-left">
-              <span className="section-eyebrow text-[#FBBF24] block mb-3">
-                Solar Mobility Mission
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,3.6vw,3rem)] text-white">
-                Clean sunlight into real track distance.
-              </h2>
-              <p className="mt-5 text-[16px] leading-[1.75] text-slate-300">
-                Formed in 2015 at {SITE_META.college}, DJS Helios brings
-                undergraduates from Mechanical, Electronics, Information
-                Technology, and Computer Engineering together to build one
-                road-ready solar electric vehicle every competition cycle.
-              </p>
+      {/* 2. ABOUT US + SIDE PHOTOS + VIEW FULL STORY */}
+      <section
+        id="about-us"
+        className="w-full py-24 lg:py-28 border-b border-white/10"
+      >
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="lg:col-span-5 text-left"
+          >
+            <span className="section-eyebrow text-[#FBBF24] block mb-3">
+              About Us
+            </span>
+            <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              Mumbai&apos;s student pioneers of solar electric racing.
+            </h2>
+            <p className="mt-5 text-[16px] leading-[1.75] text-slate-300">
+              Founded in {SITE_META.founded} at {SITE_META.college}, DJS Helios
+              became the first student committee in {SITE_META.city} to design,
+              manufacture, and race a solar-powered electric vehicle from a
+              clean sheet.
+            </p>
+            <p className="mt-4 text-[16px] leading-[1.75] text-slate-300">
+              From sweeping overall titles in 2018 to national Cost and Design
+              podiums in Coimbatore, every bolt, circuit board, and solar cell
+              string is built in our campus workshop by undergraduates.
+            </p>
+
+            <div className="mt-8">
               <Link
                 href="/about"
-                className="mt-7 inline-flex items-center gap-2 text-[14px] font-semibold text-[#FBBF24] hover:underline"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/60 bg-[#F59E0B]/10 hover:bg-[#F59E0B] px-6 py-3 text-[14px] font-bold text-[#FBBF24] hover:text-[#06090F] transition-colors"
               >
-                About DJS Helios
+                View Full Story
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
+          </motion.div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {SOLAR_ARCHITECTURE.map((stage, idx) => (
-                <motion.div
-                  key={stage.label}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-                  className="rounded-2xl bg-[#070B12] border border-white/10 p-6 flex flex-col justify-between text-left"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#34D399]">
-                        0{idx + 1} · {stage.label}
-                      </span>
-                      <Sun className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-display text-[19px] font-bold text-white leading-snug">
-                      {stage.value}
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-[14px] leading-[1.65] text-slate-300">
-                    {stage.detail}
-                  </p>
-                </motion.div>
-              ))}
+          {/* Nicely Fitted 4-Photo Side Collage */}
+          <div className="lg:col-span-7 grid grid-cols-2 gap-4">
+            <div className="space-y-4">
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#0C121E]">
+                <Image
+                  src={ABOUT_COLLAGE[0].src}
+                  alt={ABOUT_COLLAGE[0].alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0C121E]">
+                <Image
+                  src={ABOUT_COLLAGE[1].src}
+                  alt={ABOUT_COLLAGE[1].alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-6 sm:pt-8">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#0C121E]">
+                <Image
+                  src={ABOUT_COLLAGE[2].src}
+                  alt={ABOUT_COLLAGE[2].alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#0C121E]">
+                <Image
+                  src={ABOUT_COLLAGE[3].src}
+                  alt={ABOUT_COLLAGE[3].alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 28vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. COMPETITION TRACK RECORD & NUMBERS (WARM DAYLIGHT STONE) */}
-      <section className="w-full bg-[#F7F6F2] text-[#0B121E] border-b border-[#0B121E]/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-[#B45309] block mb-3">
-                Proven On Track
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,4vw,3.1rem)] text-[#0B121E]">
-                A decade of national solar vehicle results.
-              </h2>
-            </div>
-            <Link
-              href="/legacy-achievements"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#B45309] hover:underline shrink-0"
-            >
-              Full Competition Record
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+      {/* 3. OUR CARS — VERTICAL CARDS SIDE BY SIDE + VIEW ALL PAST CARS */}
+      <section className="w-full py-24 lg:py-28 border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+          <div className="text-left max-w-2xl mb-12">
+            <span className="section-eyebrow text-[#34D399] block mb-3">
+              Our Cars
+            </span>
+            <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              Solar editions built to compete season after season.
+            </h2>
           </div>
 
-          {/* 4 Meaningful Numbers */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-            {KEY_HIGHLIGHTS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl bg-white border border-[#0B121E]/10 p-6 text-left shadow-sm"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredCars.map((car, idx) => (
+              <motion.article
+                key={car.edition}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
+                className="group rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 hover:border-[#F59E0B]/50 transition-colors flex flex-col"
               >
-                <div className="font-display text-[42px] font-bold leading-none text-[#0B121E]">
-                  {stat.value}
+                {/* Vertical / Portrait Car Stack Image */}
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#06090F]">
+                  <Image
+                    src={car.photo}
+                    alt={car.photoAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C121E] via-transparent to-transparent"
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-[#06090F]/85 border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FBBF24]">
+                    {car.seasonTag}
+                  </span>
                 </div>
-                <p className="mt-3 text-[14px] leading-[1.55] text-[#475569]">
-                  {stat.label}
-                </p>
-              </div>
+
+                <div className="p-5 text-left flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display text-[22px] font-bold text-white">
+                      {car.edition}
+                    </h3>
+                    <p className="mt-1 text-[13px] font-semibold text-[#34D399]">
+                      {car.competition}
+                    </p>
+                    <p className="mt-3 text-[14px] leading-[1.6] text-slate-300">
+                      {car.summary}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
             ))}
           </div>
 
-          {/* Compact Competition Editions Showcase */}
-          <div className="space-y-4">
-            {EDITIONS.slice(0, 3).map((item) => (
-              <div
+          <div className="mt-10 flex justify-center sm:justify-start">
+            <Link
+              href="/cars"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[14px] font-bold text-[#06090F] transition-colors"
+            >
+              View All Past Cars
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OUR VISION & FUTURE (SEVC 2027 BOX) */}
+      <section className="w-full py-24 lg:py-28 border-b border-white/10">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="relative overflow-hidden rounded-3xl bg-[#0C121E] border border-[#F59E0B]/30 p-8 sm:p-12 lg:p-14 shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#F59E0B]/12 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#10B981]/10 blur-3xl"
+            />
+
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-6 text-left">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#34D399]/35 bg-[#10B981]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#34D399] mb-4">
+                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                  {VISION_2027.eyebrow}
+                </div>
+
+                <h2 className="display-xl text-[clamp(1.9rem,3.4vw,2.85rem)] text-white">
+                  {VISION_2027.headline}
+                </h2>
+
+                <p className="mt-4 text-[16px] leading-[1.75] text-slate-300">
+                  {VISION_2027.summary}
+                </p>
+
+                <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#06090F] border border-white/10 px-4 py-3 text-[13px] font-semibold text-[#FBBF24]">
+                  <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Target Campaign: {VISION_2027.targetEvent}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 space-y-4">
+                {VISION_2027.pillars.map((pillar, idx) => (
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl bg-[#06090F]/80 border border-white/10 p-5 text-left"
+                  >
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FBBF24]">
+                      Focus 0{idx + 1}
+                    </span>
+                    <h3 className="mt-1 font-display text-[18px] font-bold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-[1.6] text-slate-300">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* 5. ANIMATED COUNT-UP NUMBERS BELOW VISION */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {COUNT_UP_STATS.map((stat) => (
+              <CountUpStat
+                key={stat.label}
+                target={stat.target}
+                suffix={stat.suffix}
+                label={stat.label}
+                detail={stat.detail}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. OUR ACHIEVEMENTS — ANIMATED YEAR CARDS + VIEW ALL ACHIEVEMENTS */}
+      <section className="w-full py-24 lg:py-28">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+          <div className="text-left max-w-2xl mb-12">
+            <span className="section-eyebrow text-[#FBBF24] block mb-3">
+              Our Achievements
+            </span>
+            <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              Milestones earned across India&apos;s solar racing circuits.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {EDITIONS.map((item, idx) => (
+              <motion.article
                 key={item.edition}
-                className="rounded-2xl bg-white border border-[#0B121E]/10 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
+                className="rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 hover:border-[#F59E0B]/50 transition-colors flex flex-col shadow-lg"
               >
-                <div className="lg:col-span-3 relative aspect-[16/10] rounded-xl overflow-hidden bg-[#070B12]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#06090F]">
                   <Image
                     src={item.photo}
                     alt={item.photoAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover"
                   />
+                  <span className="absolute top-3 left-3 rounded-full bg-[#06090F]/85 border border-white/15 px-3 py-1 font-display text-[12px] font-bold text-[#FBBF24]">
+                    {item.edition}
+                  </span>
                 </div>
-                <div className="lg:col-span-9 text-left">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <span className="font-display text-[22px] font-bold text-[#0B121E]">
-                      {item.edition}
-                    </span>
-                    <span className="text-[13px] font-semibold text-[#B45309]">
+
+                <div className="p-6 text-left flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                       {item.competition}
-                    </span>
+                    </p>
+                    <h3 className="mt-2 font-display text-[19px] font-bold text-[#34D399] inline-flex items-start gap-2">
+                      <Award
+                        className="h-5 w-5 shrink-0 mt-0.5 text-[#FBBF24]"
+                        aria-hidden="true"
+                      />
+                      <span>{item.highlight}</span>
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.65] text-slate-300">
+                      {item.summary}
+                    </p>
                   </div>
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#047857]">
-                    <Award className="h-4 w-4" aria-hidden="true" />
-                    {item.highlight}
-                  </p>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-[#475569]">
-                    {item.summary}
-                  </p>
                 </div>
-              </div>
+              </motion.article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 4. SIX SPECIALIZED DIVISIONS (CLEAN WHITE) */}
-      <section className="w-full bg-white text-[#0B121E] border-b border-[#0B121E]/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-[#047857] block mb-3">
-                Six Subsystems
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,4vw,3.1rem)] text-[#0B121E]">
-                Every system engineered and built by students.
-              </h2>
-            </div>
+          <div className="mt-12 flex justify-center sm:justify-start">
             <Link
-              href="/subsystems"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#B45309] hover:underline shrink-0"
+              href="/legacy-achievements"
+              className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/60 bg-[#F59E0B]/10 hover:bg-[#F59E0B] px-7 py-3.5 text-[14px] font-bold text-[#FBBF24] hover:text-[#06090F] transition-colors"
             >
-              Explore All Subsystems
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DIVISIONS.map((div) => (
-              <article
-                key={div.id}
-                className="group rounded-2xl overflow-hidden bg-[#F7F6F2] border border-[#0B121E]/10 flex flex-col"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070B12]">
-                  <Image
-                    src={div.image}
-                    alt={div.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6 text-left flex-1 flex flex-col">
-                  <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#B45309]">
-                    Division {div.number}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-[21px] font-bold text-[#0B121E]">
-                    {div.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#475569]">
-                    {div.summary}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. YEAR-WISE GALLERY ARCHIVE PREVIEW (DARK CARBON) */}
-      <section className="w-full bg-[#070B12] text-white border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-[#FBBF24] block mb-3">
-                Workshop To Track Gallery
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,4vw,3.1rem)] text-white">
-                Documented season by season, from 2017 to 2027.
-              </h2>
-            </div>
-            <Link
-              href="/gallery"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-6 py-3 text-[14px] font-semibold text-[#070B12] transition-colors shrink-0"
-            >
-              Open Full Year-Wise Gallery
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-10">
-            {GALLERY_YEAR_GROUPS.filter((g) => g.key !== "all").map((group) => (
-              <div
-                key={group.key}
-                className="rounded-xl bg-[#0E1624] border border-white/10 px-4 py-4 text-left"
-              >
-                <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#34D399] block">
-                  Season
-                </span>
-                <span className="font-display text-[17px] font-bold text-white mt-1 block">
-                  {group.shortLabel}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#0E1624]">
-              <Image
-                src="/gallery/proof-1.jpeg"
-                alt="DJS Helios team gathered around their solar electric vehicle"
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
-              />
-            </figure>
-            <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#0E1624]">
-              <Image
-                src="/gallery/proof-3.jpeg"
-                alt="Pit lane preparation before endurance trials"
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
-              />
-            </figure>
-            <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#0E1624]">
-              <Image
-                src="/gallery/trophy-1.jpeg"
-                alt="DJS Helios championship trophy and award"
-                fill
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. CURRENT LEADERSHIP & SQUAD (WARM DAYLIGHT STONE) */}
-      <section className="w-full bg-[#F7F6F2] text-[#0B121E] border-b border-[#0B121E]/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-[#B45309] block mb-3">
-                Leadership &amp; Team
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,4vw,3.1rem)] text-[#0B121E]">
-                The students carrying the solar build forward.
-              </h2>
-            </div>
-            <Link
-              href="/team"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#B45309] hover:underline shrink-0"
-            >
-              Meet Full Team &amp; Alumni
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mb-8 rounded-2xl bg-[#070B12] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="text-left">
-              <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#FBBF24]">
-                {SITE_META.facultyAdvisor.role}
-              </span>
-              <h3 className="font-display text-[24px] font-bold mt-1">
-                {SITE_META.facultyAdvisor.name}
-              </h3>
-              <p className="text-[14px] text-slate-300 mt-1">
-                {SITE_META.facultyAdvisor.department}
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#34D399]">
-              <Users className="h-4 w-4" aria-hidden="true" />
-              Guided continuously since founding in 2015
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CURRENT_SQUAD.map((member) => (
-              <div
-                key={member.name}
-                className="rounded-2xl bg-white border border-[#0B121E]/10 p-6 flex items-center gap-4 text-left"
-              >
-                <div
-                  aria-hidden="true"
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#070B12] text-[#FBBF24] font-display text-[20px] font-bold border border-[#F59E0B]/30"
-                >
-                  {member.initials}
-                </div>
-                <div className="min-w-0">
-                  <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#B45309] block">
-                    {member.role}
-                  </span>
-                  <h3 className="font-display text-[19px] font-bold text-[#0B121E] mt-0.5">
-                    {member.name}
-                  </h3>
-                  <p className="text-[13px] text-[#475569] mt-0.5">
-                    {member.division}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PARTNERS & SPONSORSHIP CTA (WHITE + CARBON BAND) */}
-      <section className="w-full bg-white text-[#0B121E]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-28">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="section-eyebrow text-[#047857] block mb-3">
-              Supported By Industry Leaders
-            </span>
-            <h2 className="display-xl text-[clamp(1.9rem,3.6vw,2.75rem)] text-[#0B121E]">
-              Backed by partners in solar energy, simulation, and design.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
-            {PARTNERS.map((partner) => (
-              <div
-                key={partner.name}
-                className="rounded-xl bg-[#F7F6F2] border border-[#0B121E]/10 h-24 px-5 flex items-center justify-center"
-              >
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={120}
-                  height={44}
-                  className="object-contain max-h-10 w-auto"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-3xl bg-[#070B12] text-white p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 solar-cell-grid border border-white/10">
-            <div className="text-left max-w-xl">
-              <span className="section-eyebrow text-[#FBBF24] block mb-2">
-                Partner With DJS Helios
-              </span>
-              <h3 className="display-xl text-[clamp(1.7rem,3vw,2.5rem)] text-white">
-                Put your brand on India&apos;s next championship solar car.
-              </h3>
-              <p className="mt-3 text-[16px] leading-[1.7] text-slate-300">
-                100% of corporate and technical contributions go directly into
-                monocrystalline solar modules, batteries, chassis steel, and
-                national race entries.
-              </p>
-            </div>
-            <Link
-              href="/partners"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-8 py-4 text-[15px] font-semibold text-[#070B12] transition-colors shrink-0"
-            >
-              View Tiers &amp; Brochure
+              View All Achievements
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
