@@ -1,48 +1,28 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   THEME A REFINED — SOLAR FLARE (80% NAVY / 15% YELLOW / 5% GREEN)
-   ========================================================================== */
 :root {
-  --bg-main: #070B14;
-  --bg-alt: #0A1020;
-  --surface: #0E1626;
-  --surface-raised: #131E34;
-  --border-line: #1B2A44;
-  --sun-yellow: #FFC933;
-  --sun-deep: #FF9F1C;
-  --electric-green: #2EE59D;
-  --text-white: #FFFFFF;
-  --text-body: #9AA9C0;
-  --text-muted: #5E6E88;
+  --bg-main: #070B12;
+  --bg-alt: #0B121E;
+  --surface: #101929;
+  --border-line: #1C2A42;
+  --accent-gold: #F5B82E;
+  --accent-emerald: #24C98D;
+  --text-white: #F8FAFC;
+  --text-body: #9BA9BE;
+  --text-muted: #64748B;
 
-  /* Legacy aliases */
-  --helios-midnight: var(--bg-main);
-  --helios-navy: var(--surface);
-  --helios-deepgreen: var(--border-line);
-  --helios-energygreen: var(--electric-green);
-  --helios-amber: var(--sun-yellow);
-  --helios-white: var(--text-white);
-  --helios-coolgrey: var(--text-body);
   color-scheme: dark;
 }
 
 @theme {
-  --color-helios-dark: #070B14;
-  --color-helios-midnight: #070B14;
-  --color-helios-navy: #0E1626;
-  --color-helios-deepgreen: #1B2A44;
-  --color-helios-energygreen: #2EE59D;
-  --color-helios-amber: #FFC933;
-  --color-helios-white: #FFFFFF;
-  --color-helios-coolgrey: #9AA9C0;
-
-  --color-amber-300: #FFD966;
-  --color-amber-400: #FFC933;
-  --color-amber-500: #FFC933;
-  --color-emerald-300: #5CEBB3;
-  --color-emerald-400: #2EE59D;
-  --color-emerald-500: #2EE59D;
+  --color-helios-dark: #070B12;
+  --color-helios-midnight: #070B12;
+  --color-helios-navy: #101929;
+  --color-helios-deepgreen: #1C2A42;
+  --color-helios-energygreen: #24C98D;
+  --color-helios-amber: #F5B82E;
+  --color-helios-white: #F8FAFC;
+  --color-helios-coolgrey: #9BA9BE;
 }
 
 @layer utilities {
@@ -52,53 +32,55 @@
   .font-stats {
     font-family: var(--font-barlow-condensed), sans-serif;
   }
-  .font-mono-label {
-    font-family: var(--font-jetbrains-mono), monospace;
+  .label-caps {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
   }
-  .font-helios {
-    font-family: var(--font-space-grotesk), sans-serif;
-  }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Harmonize legacy subpage dark/blur classes to Solar Flare surfaces for smooth scrolling */
-[class*="bg-black/"] {
-  background-color: #0E1626 !important;
-}
-[class*="backdrop-blur"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 
 body {
   background-color: var(--bg-main);
   color: var(--text-body);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.7;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-space-grotesk), sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
+  color: var(--text-white);
 }
 
 ::selection {
-  background-color: #FFC933;
-  color: #070B14;
+  background-color: #F5B82E;
+  color: #070B12;
 }
 
-/* Text link growing yellow underline */
+/* Designer Hairline Gradient Divider */
+.hairline-solar {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 184, 46, 0.35) 30%,
+    rgba(36, 201, 141, 0.3) 70%,
+    transparent 100%
+  );
+}
+
 .link-underline {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #FFFFFF;
+  gap: 0.45rem;
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 500;
 }
 .link-underline::after {
   content: "";
@@ -107,16 +89,15 @@ h1, h2, h3, h4 {
   bottom: -3px;
   width: 100%;
   height: 1px;
-  background-color: #FFC933;
-  transform: scaleX(0);
+  background: linear-gradient(90deg, #F5B82E, #24C98D);
+  transform: scaleX(0.35);
   transform-origin: left;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .link-underline:hover::after {
   transform: scaleX(1);
 }
 
-/* Marquee */
 @keyframes marquee-left {
   0% {
     transform: translateX(0%);
@@ -131,7 +112,6 @@ h1, h2, h3, h4 {
   width: max-content;
   animation: marquee-left 34s linear infinite;
 }
-
 .animate-marquee:hover {
   animation-play-state: paused;
 }
@@ -140,22 +120,14 @@ h1, h2, h3, h4 {
   .animate-marquee {
     animation: none;
   }
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070B14;
+  background: #070B12;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0E1626;
-  border-radius: 4px;
-  border: 1px solid #1B2A44;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #1B2A44;
+  background: #1C2A42;
 }

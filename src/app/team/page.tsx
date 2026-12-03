@@ -1,332 +1,264 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  CURRENT_TEAM,
-  PAST_TEAMS,
-  FACULTY_ADVISORS,
-  TeamMember,
-} from "@/data/teamData";
+import { useState, useEffect, Suspense } from "react";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import SubpageHeader from "../components/SubpageHeader";
 
-export default function TeamPage() {
-  const [activeTab, setActiveTab] = useState<"current" | "past">("current");
-  const [selectedDept, setSelectedDept] = useState<string>("All");
+const CORE_2025_26 = [
+  { name: "Nehal Govekar", role: "Team Captain", division: "Mechanical · 4th Year MECH" },
+  { name: "Kartik Panchal", role: "Vice Captain", division: "Automation · 4th Year EXTC" },
+  { name: "Manav Makwana", role: "Electronics Head", division: "Automation · 4th Year MECH" },
+  { name: "Kaustubh Hire", role: "Mechanical & Design", division: "Marketing & Creatives · 3rd Year MECH" },
+];
 
-  const departments = [
-    "All",
-    "Leadership",
-    "Chassis & Bodyworks",
-    "Suspension, Steering & Brakes",
-    "Powertrain",
-    "Electronics",
-    "Marketing & PR",
-    "Autonomous & Strategy",
-  ];
+const SQUAD_2025_26 = [
+  { name: "Nehal Govekar", branch: "MECH", year: "4th Year", role: "Team Captain" },
+  { name: "Kartik Panchal", branch: "EXTC", year: "4th Year", role: "Vice Captain" },
+  { name: "Manav Makwana", branch: "MECH", year: "4th Year", role: "Electronics Head" },
+  { name: "Kaushtubh Hire", branch: "MECH", year: "3rd Year", role: "Mechanical & Marketing" },
+  { name: "Dhriti Ruparelia", branch: "COMPS", year: "3rd Year", role: "Team Member" },
+  { name: "Sameeksha Khadpe", branch: "MECH", year: "2nd Year", role: "Team Member" },
+  { name: "Shubham Bhise", branch: "MECH", year: "2nd Year", role: "Team Member" },
+  { name: "Siya Rozani", branch: "AIDS", year: "2nd Year", role: "Team Member" },
+  { name: "Palak Soni", branch: "AIDS", year: "2nd Year", role: "Team Member" },
+  { name: "Ved Singh", branch: "MECH", year: "2nd Year", role: "Team Member" },
+  { name: "Janvi Shah", branch: "AIDS", year: "2nd Year", role: "Team Member" },
+];
 
-  const filteredCurrentMembers =
-    selectedDept === "All"
-      ? CURRENT_TEAM
-      : CURRENT_TEAM.filter((m) => m.department === selectedDept);
+const PAST_COHORTS = [
+  {
+    season: "AY 2024–25",
+    achievement: "Helios 2.5 Campaign · SEVC & BSVC Preparation",
+    groupPhoto: "/hall-of-fame/timeline/2024&2025.jpg",
+    members: [
+      { name: "Rupesh Bag", branch: "MECH · 4th Year" },
+      { name: "Manjiri Kale", branch: "EXTC · 4th Year" },
+      { name: "Mayank Gupta", branch: "MECH · 4th Year" },
+      { name: "Pradyun More", branch: "MECH · 4th Year" },
+      { name: "Jay Jethva", branch: "MECH · 4th Year" },
+      { name: "Nehal Govekar", branch: "MECH · 3rd Year" },
+      { name: "Kartik Panchal", branch: "EXTC · 3rd Year" },
+    ],
+  },
+  {
+    season: "AY 2023–24",
+    achievement: "Design & Fabrication Cohort",
+    groupPhoto: "/hall-of-fame/timeline/2019.jpg",
+    members: [
+      { name: "Yash Sharma", branch: "MECH · 3rd Year" },
+      { name: "Rishab Panchal", branch: "MECH · 3rd Year" },
+      { name: "Manjiri Kale", branch: "EXTC · 3rd Year" },
+      { name: "Virti Shah", branch: "IT · 3rd Year" },
+      { name: "Riya Parekh", branch: "ICB · 3rd Year" },
+      { name: "Manav Sanghvi", branch: "MECH · 2nd Year" },
+      { name: "Chitresh Purohit", branch: "MECH · 3rd Year" },
+    ],
+  },
+  {
+    season: "AY 2022–23",
+    achievement: "5th Overall at BSVC · 8th at ESVC 3000 · Go Green Future Award",
+    groupPhoto: "/hall-of-fame/timeline/2018.png",
+    members: [
+      { name: "Hitharth Gandhi", branch: "MECH · 4th Year" },
+      { name: "Chinmay Dalal", branch: "MECH · 4th Year" },
+      { name: "Rugved Mahulkar", branch: "MECH · 4th Year" },
+      { name: "Nipun Menon", branch: "EXTC · 3rd Year" },
+      { name: "Riya Parekh", branch: "CSE(ICB) · 2nd Year" },
+      { name: "Manjiri Kale", branch: "EXTC · 2nd Year" },
+      { name: "Virti Shah", branch: "IT · 2nd Year" },
+      { name: "Yash Sharma", branch: "MECH · 2nd Year" },
+    ],
+  },
+];
 
-  const getDepartmentColor = (dept: string) => {
-    switch (dept) {
-      case "Leadership":
-        return "text-amber-400 bg-amber-500/10 border-amber-500/30";
-      case "Chassis & Bodyworks":
-        return "text-cyan-400 bg-cyan-500/10 border-cyan-500/30";
-      case "Suspension, Steering & Brakes":
-        return "text-blue-400 bg-blue-500/10 border-blue-500/30";
-      case "Powertrain":
-        return "text-red-400 bg-red-500/10 border-red-500/30";
-      case "Electronics":
-        return "text-emerald-400 bg-emerald-500/10 border-emerald-500/30";
-      case "Marketing & PR":
-        return "text-purple-400 bg-purple-500/10 border-purple-500/30";
-      case "Autonomous & Strategy":
-        return "text-orange-400 bg-orange-500/10 border-orange-500/30";
-      default:
-        return "text-slate-300 bg-white/5 border-white/10";
-    }
-  };
+function TeamPageInner() {
+  const searchParams = useSearchParams();
+  const [activeTab, setActiveTab] = useState<"current" | "past">(
+    searchParams.get("tab") === "past" ? "past" : "current"
+  );
+
+  useEffect(() => {
+    setActiveTab(searchParams.get("tab") === "past" ? "past" : "current");
+  }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-[#070B14] pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#070B12] text-[#9BA9BE]">
       <SubpageHeader
-        label="04 / TEAM & ALUMNI"
-        title="The Minds Behind"
-        highlight="DJS Helios"
-        description="Meet the 45+ engineers, division leads, faculty mentors, and alumni of Dwarkadas J. Sanghvi College of Engineering."
+        label="Team & Official Rosters"
+        title="The students building DJS Helios."
+        description="Official AY 2025–26 squad and verified past cohorts (AY 2022–23 through 2024–25) under SAE Chairperson Dr. K. N. Vijaykumar and Faculty Advisor Prof. Bronin Cyriac."
       />
 
-      {/* Tab Switcher */}
-      <section className="max-w-[1240px] mx-auto px-6 lg:px-16 pt-10 pb-10 relative z-10">
-        {/* Primary Tab Switcher: Current Team vs Past Team */}
-        <div className="inline-flex p-1.5 rounded-[12px] bg-[#0E1626] border border-[#1B2A44]">
+      <section className="w-full border-b border-[#1C2A42] bg-[#070B12]">
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 flex items-center gap-10">
           <button
+            type="button"
             onClick={() => setActiveTab("current")}
-            className={`px-6 sm:px-8 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
+            className={`py-5 text-[14px] font-medium border-b-2 transition-colors cursor-pointer ${
               activeTab === "current"
-                ? "bg-amber-400 text-helios-midnight shadow-[0_0_20px_rgba(242,184,75,0.4)]"
-                : "text-slate-400 hover:text-white"
+                ? "border-[#F5B82E] text-[#F8FAFC]"
+                : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
             }`}
           >
-            <span>Current Team</span>
-            <span
-              className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
-                activeTab === "current"
-                  ? "bg-black/20 text-helios-midnight"
-                  : "bg-white/10 text-amber-400"
-              }`}
-            >
-              2025 - 2026
-            </span>
+            AY 2025–26 Squad (Current)
           </button>
-
           <button
+            type="button"
             onClick={() => setActiveTab("past")}
-            className={`px-6 sm:px-8 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
+            className={`py-5 text-[14px] font-medium border-b-2 transition-colors cursor-pointer ${
               activeTab === "past"
-                ? "bg-amber-400 text-helios-midnight shadow-[0_0_20px_rgba(242,184,75,0.4)]"
-                : "text-slate-400 hover:text-white"
+                ? "border-[#F5B82E] text-[#F8FAFC]"
+                : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
             }`}
           >
-            <span>Past Team & Alumni</span>
-            <span
-              className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
-                activeTab === "past"
-                  ? "bg-black/20 text-helios-midnight"
-                  : "bg-white/10 text-amber-400"
-              }`}
-            >
-              2015 - 2025
-            </span>
+            Past Cohorts (2022–25)
           </button>
         </div>
       </section>
 
-      {/* TAB CONTENT: CURRENT TEAM */}
-      {activeTab === "current" && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
-          
-          {/* Faculty Mentors Banner */}
-          <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-black/40 border border-white/10 backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest mb-4">
-              <span>🎓</span>
-              <span>College Leadership & Mentors</span>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {FACULTY_ADVISORS.map((fac) => (
-                <div
-                  key={fac.id}
-                  className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 flex items-start gap-4"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-lg flex-shrink-0">
-                    🏛️
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
-                      {fac.badge}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                      {fac.name}
-                    </h3>
-                    <p className="text-xs text-amber-400 font-medium">{fac.role}</p>
-                    <p className="text-xs text-slate-400 leading-relaxed mt-2">{fac.bio}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Department Filter Bar */}
-          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
-            {departments.map((dept) => (
-              <button
-                key={dept}
-                onClick={() => setSelectedDept(dept)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold whitespace-nowrap transition-all ${
-                  selectedDept === dept
-                    ? "bg-amber-400 text-helios-midnight shadow-[0_0_12px_rgba(242,184,75,0.3)]"
-                    : "bg-white/[0.03] text-slate-400 hover:text-white border border-white/5 hover:border-white/20"
-                }`}
-              >
-                {dept}
-              </button>
-            ))}
-          </div>
-
-          {/* Members Roster Grid */}
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
-          >
-            <AnimatePresence>
-              {filteredCurrentMembers.map((member) => (
-                <motion.div
-                  key={member.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25 }}
-                  className="rounded-2xl bg-black/50 border border-white/10 p-5 flex flex-col justify-between hover:border-amber-400/40 transition-all hover:-translate-y-1 group"
-                >
-                  <div>
-                    {/* Top Tag & Avatar Initial */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 font-black text-lg group-hover:border-amber-400/60 group-hover:scale-105 transition-all shadow-md">
-                        {member.name.charAt(0)}
-                      </div>
-                      <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${getDepartmentColor(
-                          member.department
-                        )}`}
-                      >
-                        {member.badge || member.department.split(" ")[0]}
-                      </span>
-                    </div>
-
-                    <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {member.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-amber-400 mt-0.5">
-                      {member.role}
-                    </p>
-                    {member.subsystem && (
-                      <p className="text-[11px] text-slate-400 font-mono mt-1">
-                        {member.subsystem}
-                      </p>
-                    )}
-                    {member.bio && (
-                      <p className="text-xs text-slate-400 leading-relaxed mt-2.5">
-                        {member.bio}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Card Bottom Meta */}
-                  <div className="pt-4 mt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
-                    <span>{member.batch || "2025-26"}</span>
-                    <span className="text-slate-400 group-hover:text-amber-400 transition-colors">
-                      DJS Helios
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-
-        </section>
-      )}
-
-      {/* TAB CONTENT: PAST TEAM & ALUMNI */}
-      {activeTab === "past" && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
-          
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase">
-              Alumni Hall of Fame
-            </span>
-            <h2 className="text-3xl font-extrabold text-white uppercase tracking-tight mt-3">
-              Honoring Our Legacy Builders
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              The founding pioneers, Asian champions, and veteran engineers whose dedication laid the foundation for DJS Helios.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {PAST_TEAMS.map((season, idx) => (
-              <div
-                key={idx}
-                className="p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/10 backdrop-blur-md relative overflow-hidden"
-              >
-                {/* Season Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
-                        {season.season}
-                      </span>
-                      <span className="text-slate-500">•</span>
-                      <span className="text-xs text-emerald-400 font-semibold">
-                        Vehicle: {season.carName}
-                      </span>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
-                      {season.majorAchievement}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center gap-2 flex-wrap">
-                    {season.captains.map((cap, capIdx) => (
-                      <span
-                        key={capIdx}
-                        className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold"
-                      >
-                        🎖️ {cap}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Season Members Roster */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
-                  {season.members.map((mem) => (
+      {activeTab === "current" ? (
+        <>
+          <section className="w-full border-b border-[#1C2A42] bg-[#070B12]">
+            <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 space-y-16">
+              <div>
+                <span className="label-caps text-[#24C98D] block mb-3">
+                  Helios 26 · Core Leadership
+                </span>
+                <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-8">
+                  Team Core
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {CORE_2025_26.map((m) => (
                     <div
-                      key={mem.id}
-                      className="p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/20 transition-all"
+                      key={m.name}
+                      className="p-6 rounded-[6px] bg-[#101929] border border-[#1C2A42] text-left"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-slate-400 uppercase">
-                          {mem.department}
-                        </span>
-                        {mem.badge && (
-                          <span className="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">
-                            {mem.badge}
-                          </span>
-                        )}
-                      </div>
-                      <h4 className="text-sm font-bold text-white mt-1">
-                        {mem.name}
-                      </h4>
-                      <p className="text-xs text-slate-400 mt-0.5">{mem.role}</p>
+                      <span className="label-caps text-[#F5B82E] block mb-2">
+                        {m.role}
+                      </span>
+                      <h3 className="text-[20px] font-bold text-[#F8FAFC]">
+                        {m.name}
+                      </h3>
+                      <p className="mt-1 text-[13px] text-[#9BA9BE]">
+                        {m.division}
+                      </p>
                     </div>
                   ))}
                 </div>
               </div>
+
+              <div>
+                <h2 className="font-display text-[30px] font-bold text-[#F8FAFC] mb-6">
+                  Full Official Roster (AY 2025–26)
+                </h2>
+                <div className="overflow-x-auto border-y border-[#1C2A42]">
+                  <table className="w-full text-left border-collapse text-[15px]">
+                    <thead>
+                      <tr className="border-b border-[#1C2A42] text-[12px] uppercase tracking-[0.14em] text-[#64748B]">
+                        <th className="py-4 pr-6">Name</th>
+                        <th className="py-4 px-6">Branch</th>
+                        <th className="py-4 px-6">Academic Year</th>
+                        <th className="py-4 pl-6">Position</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1C2A42]">
+                      {SQUAD_2025_26.map((row) => (
+                        <tr key={row.name}>
+                          <td className="py-4 pr-6 font-medium text-[#F8FAFC]">
+                            {row.name}
+                          </td>
+                          <td className="py-4 px-6">{row.branch}</td>
+                          <td className="py-4 px-6">{row.year}</td>
+                          <td className="py-4 pl-6 text-[#24C98D]">{row.role}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="w-full bg-[#0B121E]">
+            <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 text-left">
+              <span className="label-caps text-[#F5B82E] block mb-3">
+                Squad Photograph
+              </span>
+              <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-8">
+                Seniors &amp; Juniors Together
+              </h2>
+              <div className="relative aspect-[16/9] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42]">
+                <Image
+                  src="/gallery/proof-1.jpeg"
+                  alt="DJS Helios full student squad"
+                  fill
+                  sizes="100vw"
+                  quality={82}
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="w-full bg-[#070B12]">
+          <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 divide-y divide-[#1C2A42]">
+            {PAST_COHORTS.map((cohort) => (
+              <div
+                key={cohort.season}
+                className="py-20 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+              >
+                <div className="lg:col-span-6">
+                  <div className="relative aspect-[16/10] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42]">
+                    <Image
+                      src={cohort.groupPhoto}
+                      alt={cohort.season}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      quality={80}
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 text-left">
+                  <span className="label-caps text-[#F5B82E] block mb-2">
+                    {cohort.season}
+                  </span>
+                  <h3 className="font-display text-[26px] font-bold text-[#F8FAFC] leading-snug">
+                    {cohort.achievement}
+                  </h3>
+
+                  <div className="mt-8 border-t border-[#1C2A42] divide-y divide-[#1C2A42]">
+                    {cohort.members.map((person) => (
+                      <div
+                        key={person.name}
+                        className="py-3 flex items-center justify-between gap-4 text-[15px]"
+                      >
+                        <span className="font-medium text-[#F8FAFC]">
+                          {person.name}
+                        </span>
+                        <span className="text-[#64748B] text-[14px]">
+                          {person.branch}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
-
         </section>
       )}
-
-      {/* Recruitment & Finalization Notice Banner */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 relative z-10">
-        <div className="p-8 rounded-3xl bg-gradient-to-r from-black/80 via-white/[0.03] to-black/80 border border-white/10 text-center">
-          <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold uppercase">
-            Join The Legacy
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3">
-            Want to Build Next Season&apos;s Race Vehicle?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto mt-2 leading-relaxed">
-            DJS Helios recruits passionate mechanical, electrical, and software engineering students from DJSCE every academic season.
-          </p>
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <Link
-              href="/contact"
-              className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-helios-midnight font-bold text-xs uppercase tracking-wider transition-all shadow-lg active:scale-95"
-            >
-              Contact Team Recruitment →
-            </Link>
-          </div>
-        </div>
-      </section>
-
     </div>
+  );
+}
+
+export default function TeamPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#070B12]" />}>
+      <TeamPageInner />
+    </Suspense>
   );
 }

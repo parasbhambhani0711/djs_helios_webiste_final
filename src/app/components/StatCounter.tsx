@@ -14,14 +14,16 @@ export default function StatCounter({
   value,
   prefix = "",
   suffix = "",
-  duration = 1.4,
+  duration = 1.0,
 }: StatCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-  const [display, setDisplay] = useState(0);
+  const isInView = useInView(ref, { once: true, amount: "some" });
+  const [display, setDisplay] = useState(value);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || hasAnimated.current) return;
+    hasAnimated.current = true;
     const controls = animate(0, value, {
       duration,
       ease: "easeOut",

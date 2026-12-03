@@ -1,126 +1,137 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import HallOfFame from "../components/HallOfFame";
 import SubpageHeader from "../components/SubpageHeader";
 
-export default function LegacyAchievementsPage() {
-  const trophyHighlights = [
-    { title: "Champions of Asia", event: "ESVC 2018", icon: "👑", desc: "Outperformed ~120 international teams to claim the Asian crown." },
-    { title: "IASC Champions", event: "IASC 2018", icon: "🏆", desc: "Historic dual victory — simultaneously holding both major Asian titles." },
-    { title: "AIR 5 Overall", event: "SEVC 2025 & 2026", icon: "🥇", desc: "Consistent top-tier national performance against premier IITs and NITs." },
-    { title: "Go Green Award", event: "ESVC 2017", icon: "🌱", desc: "Recognized on our maiden debut for superior green energy engineering." },
-  ];
+const LEGACY_SEASONS = [
+  {
+    year: "2026",
+    event: "SEVC 2026",
+    headline: "5th Overall Nationally",
+    summary:
+      "Cleared virtual design evaluation, technical scrutineering, and business plan presentation to finish 5th overall.",
+    photo: "/hall-of-fame/timeline/2026.jpg",
+  },
+  {
+    year: "2022–23",
+    event: "ESVC 3000 & BSVC",
+    headline: "5th Overall at BSVC · 8th at ESVC 3000",
+    summary:
+      "Earned the Go Green – Future Award at ESVC 3000 (4th Design Report, 6th Innovation) alongside 3rd in Cost Evaluation and 4th in Design at BSVC.",
+    photo: "/hall-of-fame/timeline/2024&2025.jpg",
+  },
+  {
+    year: "2019",
+    event: "ESVC 2019",
+    headline: "7th of 120 · 1st in Business Plan & Cost",
+    summary:
+      "Returned as defending champions against 120 national squads—winning 1st in Business Plan & Cost and 2nd in Acceleration and Pre-virtuals.",
+    photo: "/hall-of-fame/timeline/2019.jpg",
+  },
+  {
+    year: "2018",
+    event: "ESVC 2018 & IASC 2018",
+    headline: "Dual Overall National Champions",
+    summary:
+      "Captured both the ESVC and IASC overall titles in the same year—taking 1st in Acceleration, Hill Climb, Business Plan & Cost (ESVC) and 1st in Endurance & Design (IASC).",
+    photo: "/hall-of-fame/timeline/2018.png",
+  },
+  {
+    year: "2017",
+    event: "ESVC 2017",
+    headline: "22nd of 137 · Go Green Award",
+    summary:
+      "Completed all dynamic rounds in our debut national solar championship and won the Go Green Award plus People's Choice runner-up.",
+    photo: "/hall-of-fame/timeline/2017.jpg",
+  },
+];
 
+const GALLERY_PHOTOS = [
+  { src: "/gallery/trophy-1.jpeg", caption: "2018 Overall Championship Trophy" },
+  { src: "/gallery/trophy-2.jpeg", caption: "Endurance & Overall Podium Trophies" },
+  { src: "/gallery/cleared-sticker.jpeg", caption: "Technical Scrutineering Clearance" },
+  { src: "/gallery/proof-3.jpeg", caption: "Pit Lane Preparation" },
+];
+
+export default function LegacyAchievementsPage() {
   return (
-    <div className="min-h-screen bg-[#070B14] pb-20 relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#080B11] text-[#94A3B8]">
       <SubpageHeader
-        label="05 / LEGACY & ACHIEVEMENTS"
-        title="Honors & Hall of"
-        highlight="Fame"
-        description="A decade of engineering milestones, national championships, and victories across Asia's collegiate solar racing circuits."
+        label="Legacy & Track Record"
+        title="Every result earned on track and in front of judges."
+        description="From our maiden prototype in 2017 to holding both the ESVC and IASC overall titles simultaneously in 2018, here is our complete national competition record."
       />
 
-      <section className="max-w-[1240px] mx-auto px-6 lg:px-16 pt-10 pb-8 relative z-10">
+      {/* Visual Legacy Timeline with Edition Photos */}
+      <section className="w-full border-b border-[#1A2436] bg-[#080B11]">
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 divide-y divide-[#1A2436]">
+          {LEGACY_SEASONS.map((item) => (
+            <div
+              key={item.year}
+              className="py-16 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+            >
+              <div className="lg:col-span-2 text-left">
+                <span className="font-stats text-[44px] font-bold leading-none text-[#F5F7FA]">
+                  {item.year}
+                </span>
+                <span className="block text-[13px] text-[#E0A838] mt-1">
+                  {item.event}
+                </span>
+              </div>
 
-        {/* Asian Championship Milestone Centerpiece */}
-        <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-500/15 via-black/80 to-emerald-500/15 border border-amber-400/30 shadow-[0_0_35px_rgba(242,184,75,0.15)] max-w-4xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div className="text-left">
-              <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">
-                Historic Milestone
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                The Undefeated Dual Asian Champions
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
-                DJS Helios remains the <span className="text-amber-300 font-bold">first and only student team</span> in collegiate history to simultaneously hold both the Electric Solar Vehicle Championship (ESVC) and Indo Asian Solar Challenge (IASC) overall winner trophies.
-              </p>
+              <div className="lg:col-span-5 text-left">
+                <h2 className="font-display text-[26px] font-bold text-[#F5F7FA] leading-snug">
+                  {item.headline}
+                </h2>
+                <p className="mt-3 text-[16px] leading-[1.75] text-[#94A3B8]">
+                  {item.summary}
+                </p>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[16/10] rounded-[3px] overflow-hidden bg-[#101724]">
+                  <Image
+                    src={item.photo}
+                    alt={`${item.year} — ${item.event}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    quality={78}
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-black/60 border border-amber-400/40 p-2 flex items-center justify-center flex-shrink-0 shadow-xl">
-              <Image
-                src="/hall-of-fame/trophy.png"
-                alt="Championship Trophy"
-                width={90}
-                height={90}
-                className="object-contain filter drop-shadow-[0_0_15px_rgba(242,184,75,0.6)]"
-              />
-            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Trophy & Track Archive */}
+      <section className="w-full bg-[#0C111B]">
+        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 text-left">
+          <span className="label-caps text-[#E0A838] block mb-4">Archive</span>
+          <h2 className="font-display text-[32px] font-bold text-[#F5F7FA] mb-12">
+            Trophies &amp; Scrutineering Moments
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {GALLERY_PHOTOS.map((g) => (
+              <div key={g.src} className="group">
+                <div className="relative aspect-[4/3] rounded-[3px] overflow-hidden bg-[#101724] mb-3">
+                  <Image
+                    src={g.src}
+                    alt={g.caption}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    quality={75}
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </div>
+                <p className="text-[14px] text-[#94A3B8]">{g.caption}</p>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Quick Highlights Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 max-w-5xl mx-auto">
-          {trophyHighlights.map((t, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 text-left hover:border-amber-400/40 transition-colors"
-            >
-              <div className="text-2xl mb-1">{t.icon}</div>
-              <div className="text-xs font-mono font-bold text-amber-400">{t.event}</div>
-              <h3 className="text-sm font-bold text-white mt-0.5">{t.title}</h3>
-              <p className="text-[11px] text-slate-400 leading-normal mt-1">{t.desc}</p>
-            </div>
-          ))}
-        </div>
       </section>
-
-      {/* Embedded Complete HallOfFame Component (Timeline, Achievements, Press Media) */}
-      <HallOfFame />
-
-      {/* Scrutiny & Track Clearance Gallery Spotlight */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase">
-            Proof of Scrutiny
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white uppercase tracking-tight mt-3">
-            Track Certified & Scrutiny Cleared
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-2">
-            Every vehicle undergoes stringent technical inspections, brake tests, emergency egress drills, and tilt-table examinations.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { img: "/gallery/cleared-sticker.jpeg", caption: "Official Dynamic Clearance Sticker" },
-            { img: "/gallery/trophy-1.jpeg", caption: "National Championship Podiums" },
-            { img: "/gallery/trophy-2.jpeg", caption: "Innovation & Design Trophies" },
-            { img: "/gallery/proof-1.jpeg", caption: "Technical Inspection Validation" },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="group rounded-2xl overflow-hidden border border-white/10 bg-black/40 relative aspect-square flex flex-col justify-end p-3"
-            >
-              <Image
-                src={item.img}
-                alt={item.caption}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
-              <p className="relative z-10 text-[11px] font-mono font-semibold text-slate-200">
-                {item.caption}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-14 text-center">
-          <Link
-            href="/partners"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-helios-midnight font-bold text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95"
-          >
-            <span>Partner With Our Championship Program</span>
-            <span>→</span>
-          </Link>
-        </div>
-      </section>
-
     </div>
   );
 }

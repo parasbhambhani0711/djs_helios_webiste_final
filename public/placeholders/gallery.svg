@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
-  <rect width="640" height="400" fill="#0E1626"/>
-  <rect x="24" y="24" width="592" height="352" rx="8" stroke="#1B2A44" stroke-width="1.5" stroke-dasharray="6 6"/>
-  <path d="M140 270L240 175L320 235L410 155L500 270H140Z" fill="#131E34" stroke="#1B2A44" stroke-width="1.5"/>
-  <circle cx="215" cy="145" r="20" fill="#FFC933" fill-opacity="0.2" stroke="#FFC933" stroke-width="1.5"/>
-  <text x="320" y="330" text-anchor="middle" fill="#5E6E88" font-family="monospace" font-size="13" letter-spacing="3">MEDIA PLACEHOLDER · SWAP PHOTO</text>
-</svg>

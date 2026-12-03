@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Barlow_Condensed } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+import StickyNav from "./components/StickyNav";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
+import ScrollToTopOnRoute from "./components/ScrollToTopOnRoute";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,18 +25,18 @@ const barlowCondensed = Barlow_Condensed({
   weight: ["700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
 export const metadata: Metadata = {
-  title: "DJS Helios | Official Solar EV Team",
+  title: "DJS Helios | Solar Electric Vehicle Team, DJSCE Mumbai",
   description:
-    "Official solar EV committee of Dwarkadas J. Sanghvi College of Engineering, Mumbai.",
+    "The official student-run solar electric vehicle team of DJ Sanghvi College of Engineering. ESVC and IASC champions, 2018. Building India's next solar car.",
   icons: {
-    icon: "/placeholders/logo.svg",
+    icon: "/helios-logo.jpg",
+  },
+  openGraph: {
+    title: "DJS Helios | Solar Electric Vehicle Team, DJSCE Mumbai",
+    description:
+      "The official student-run solar electric vehicle team of DJ Sanghvi College of Engineering. ESVC and IASC champions, 2018.",
+    images: ["/gallery/hero-track.png"],
   },
 };
 
@@ -52,11 +54,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${barlowCondensed.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative bg-[#070B14] text-[#9AA9C0] selection:bg-[#FFC933] selection:text-[#070B14]">
+      <body className="min-h-full flex flex-col relative bg-[#070B14] text-[#9AA9C0] selection:bg-[#F5B82E] selection:text-[#070B14]">
         <MotionConfig reducedMotion="user">
+          <ScrollToTopOnRoute />
           <ScrollProgress />
+          <StickyNav />
           <main className="flex-1 w-full flex flex-col">{children}</main>
           <Footer />
         </MotionConfig>
