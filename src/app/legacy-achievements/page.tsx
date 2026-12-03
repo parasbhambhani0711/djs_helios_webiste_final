@@ -225,10 +225,10 @@ export default function LegacyAchievementsPage() {
             </div>
             <Link
               href="/gallery"
-              className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-colors shrink-0 self-start sm:self-end"
             >
               Open Complete Gallery
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 

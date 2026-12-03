@@ -60,12 +60,12 @@ export default function StickyNav() {
             <Image
               src="/helios-icon.png"
               alt="DJS Helios solar car emblem"
-              width={44}
-              height={42}
+              width={72}
+              height={50}
               priority
-              className="h-10 w-10 object-contain"
+              className="h-10 sm:h-12 w-14 sm:w-16 object-contain"
             />
-            <span className="font-display font-bold uppercase text-[19px] sm:text-[21px] tracking-[0.06em] leading-none">
+            <span className="font-display font-bold uppercase text-[20px] sm:text-[22px] tracking-[0.06em] leading-none">
               <span className="text-white">DJS</span>{" "}
               <span className="text-[#F2B84B]">Helios</span>
             </span>

@@ -167,8 +167,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Low-play steering column and track-rod geometry for slalom agility",
       "Dual-circuit hydraulic disc braking validated at competition inspection",
     ],
-    image: "/archive/steering-brakes-real.jpg",
-    imageAlt: "Dual hydraulic brake cylinders and steering assembly on the DJS Helios chassis",
+    image: "/departments/ssb.jpg",
+    imageAlt: "DJS Helios double-wishbone A-arm, red coilover damper, upright, and hydraulic brake assembly",
   },
   {
     id: "powertrain",
@@ -213,7 +213,7 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Energy budget pacing balancing solar harvest and battery draw",
     ],
     image: "/departments/autonomous-real.jpg",
-    imageAlt: "Students calibrating optical vision and sensing telemetry hardware in the engineering lab",
+    imageAlt: "Optical LiDAR perception sensor and control circuit board hardware",
   },
   {
     id: "marketing-pr",
@@ -228,7 +228,7 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Brand identity, social documentation, and collegiate outreach",
     ],
     image: "/departments/marketing-real.jpg",
-    imageAlt: "Students reviewing sponsorship strategy and partnership pitch decks together",
+    imageAlt: "Official DJS Helios @djs_helios Instagram feature showcasing SEVC 2026 race car",
   },
 ];
 

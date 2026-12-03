@@ -129,20 +129,20 @@ export default function AboutPage() {
             <p className="text-[15px] leading-[1.8] text-zinc-300">
               {VISION_2027.summary}
             </p>
-            <div className="pt-2 flex flex-wrap gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
                 href="/cars"
-                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-colors"
               >
                 Explore All Car Editions
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 href="/team"
-                className="btn-chamfer inline-flex items-center gap-2 bg-black hover:bg-white/10 px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-zinc-300 hover:text-[#F2B84B] border-b border-white/25 hover:border-[#F2B84B] pb-1 transition-colors"
               >
                 Meet the Current Team
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>

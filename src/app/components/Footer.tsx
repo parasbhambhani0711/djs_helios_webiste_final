@@ -23,9 +23,9 @@ export default function Footer() {
               <Image
                 src="/helios-icon.png"
                 alt="DJS Helios solar car emblem"
-                width={42}
-                height={40}
-                className="h-10 w-10 object-contain"
+                width={64}
+                height={44}
+                className="h-10 w-14 object-contain"
               />
               <span className="font-display font-bold uppercase text-[19px] tracking-[0.06em]">
                 <span className="text-white">DJS</span>{" "}

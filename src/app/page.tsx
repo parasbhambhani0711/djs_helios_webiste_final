@@ -95,41 +95,32 @@ export default function Home() {
             <div className="mt-8">
               <Link
                 href="/about"
-                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-black transition-colors"
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300"
               >
                 View Full Story
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Loose Slanted Up-and-Down 3 Team Photos Shifted Cleanly Right */}
-          <div className="lg:col-span-7 lg:pl-12 pt-4 pb-6">
-            <div className="grid grid-cols-3 gap-3 sm:gap-5 items-center">
-              <div className="relative aspect-[3/4] -translate-y-4 -rotate-3 overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.75)]">
+          {/* Wide, Thick Overlapping Editorial Photography */}
+          <div className="lg:col-span-7 lg:pl-8 pt-2 pb-4">
+            <div className="flex flex-col">
+              <div className="relative w-[92%] sm:w-[84%] ml-auto aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <Image
                   src="/archive/team-2025-26.jpg"
-                  alt="DJS Helios Season 2025–26 full squad"
+                  alt="DJS Helios Season 2025–26 full squad outside Dwarkadas J. Sanghvi College of Engineering"
                   fill
-                  sizes="(max-width: 1024px) 33vw, 20vw"
+                  sizes="(max-width: 1024px) 92vw, 48vw"
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[3/4] translate-y-6 rotate-2 overflow-hidden bg-zinc-950 border border-[#F2B84B]/70 shadow-[0_24px_50px_rgba(0,0,0,0.85)] z-10">
+              <div className="relative w-[86%] sm:w-[78%] mr-auto -mt-10 sm:-mt-16 aspect-[16/10] overflow-hidden bg-zinc-950 border-2 border-[#F2B84B]/75 shadow-[0_28px_65px_rgba(0,0,0,0.92)] rotate-1 z-10 transition-transform duration-500 hover:rotate-0">
                 <Image
                   src="/archive/champions-2018-trophies.jpg"
-                  alt="DJS Helios 2018 championship squad holding overall trophies and solar car"
+                  alt="DJS Helios championship squad holding national trophies beside solar car"
                   fill
-                  sizes="(max-width: 1024px) 33vw, 22vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="relative aspect-[3/4] -translate-y-3 rotate-3 overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.75)]">
-                <Image
-                  src="/archive/team-red-jackets-2025.jpg"
-                  alt="DJS Helios squad on track wearing racing team jackets"
-                  fill
-                  sizes="(max-width: 1024px) 33vw, 20vw"
+                  sizes="(max-width: 1024px) 86vw, 44vw"
                   className="object-cover"
                 />
               </div>
@@ -154,13 +145,13 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-3 self-start sm:self-end shrink-0">
+            <div className="flex flex-wrap items-center gap-5 self-start sm:self-end shrink-0">
               <Link
                 href="/cars"
-                className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300"
               >
                 Complete Edition Specs
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
 
               <div className="flex items-center gap-2">
@@ -168,7 +159,7 @@ export default function Home() {
                   type="button"
                   onClick={() => scrollEditions("left")}
                   aria-label="Scroll solar editions left"
-                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-black hover:bg-[#F2B84B] text-white hover:text-black transition-colors cursor-pointer"
+                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-black hover:bg-[#F2B84B] active:scale-95 text-white hover:text-black transition-all duration-200 cursor-pointer"
                   style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.25)" }}
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +168,7 @@ export default function Home() {
                   type="button"
                   onClick={() => scrollEditions("right")}
                   aria-label="Scroll solar editions right"
-                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] text-black transition-colors cursor-pointer"
+                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] active:scale-95 text-black transition-all duration-200 cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -187,7 +178,7 @@ export default function Home() {
 
           <div
             ref={editionsTrackRef}
-            className="flex items-stretch gap-5 overflow-x-auto scroll-smooth pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x px-2 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {EDITIONS.map((car, idx) => (
               <motion.article
@@ -196,19 +187,21 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
-                className="group w-[285px] sm:w-[310px] shrink-0 flex flex-col text-left border border-white/15 bg-black/80 hover:border-[#F2B84B] transition-colors"
+                className="group w-[280px] sm:w-[310px] shrink-0 snap-start -skew-x-3 flex flex-col text-left border border-white/20 bg-zinc-950/90 hover:border-[#F2B84B] hover:shadow-[0_18px_40px_rgba(242,184,75,0.08)] transition-all duration-300 ease-out overflow-hidden"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
-                  <Image
-                    src={car.photo}
-                    alt={car.photoAlt}
-                    fill
-                    sizes="320px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div className="absolute inset-0 skew-x-3 scale-[1.08] overflow-hidden">
+                    <Image
+                      src={car.photo}
+                      alt={car.photoAlt}
+                      fill
+                      sizes="340px"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
                 </div>
                 <div className="h-[1px] w-full solar-horizon-line" aria-hidden="true" />
-                <div className="p-5 flex-1 flex flex-col">
+                <div className="p-5 flex-1 flex flex-col skew-x-3">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                       {car.seasonTag}
@@ -217,7 +210,7 @@ export default function Home() {
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="font-display text-[20px] font-bold text-white">
+                  <h3 className="font-display italic text-[20px] font-bold text-white">
                     {car.edition}
                   </h3>
                   <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 line-clamp-1">
@@ -317,10 +310,10 @@ export default function Home() {
 
             <Link
               href="/gallery"
-              className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
+              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300 shrink-0 self-start sm:self-end"
             >
               View Year-Wise Gallery
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -447,20 +440,20 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-6 shrink-0">
               <Link
                 href="/team"
-                className="btn-chamfer-sm inline-flex items-center gap-2 bg-black/80 hover:bg-white/10 px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#F2B84B] border-b border-white/30 hover:border-[#F2B84B] pb-1 transition-all duration-300"
               >
                 Full Team &amp; Advisor
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 href="/team?tab=past"
-                className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300"
               >
                 Previous Teams (2022–25)
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -567,21 +560,20 @@ export default function Home() {
               {SITE_META.college}, our workshop doors are open.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <Link
                 href="/partners"
-                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] active:scale-[0.98] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-all duration-200"
               >
                 Partner With Us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="btn-chamfer inline-flex items-center gap-2 bg-black/80 hover:bg-white/10 px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.3)" }}
+                className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-white hover:text-[#F2B84B] border-b border-white/35 hover:border-[#F2B84B] pb-1 transition-all duration-300"
               >
                 Contact Workshop
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
             </div>
           </div>

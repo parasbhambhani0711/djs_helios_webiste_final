@@ -102,18 +102,18 @@ export default function AchievementsScrollSection() {
             <span className="text-white">{totalNum}</span>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-7">
             <Link
               href="/legacy-achievements"
-              className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300"
             >
               View All Achievements
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        {/* Right: Clean Architectural Up-Scrolling Achievement Frames */}
+        {/* Right: Polished Designer Scroll Showcase Frames */}
         <div className="lg:col-span-7 space-y-10">
           {EDITIONS.map((item, idx) => {
             const isActive = idx === activeIdx;
@@ -123,29 +123,40 @@ export default function AchievementsScrollSection() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className={`group relative p-2 bg-black/75 border transition-all duration-500 ${
+                className={`group relative p-2 sm:p-2.5 bg-zinc-950/90 border transition-all duration-500 ease-out ${
                   isActive
-                    ? "border-[#F2B84B]/80 opacity-100"
-                    : "border-white/15 opacity-70 hover:opacity-100"
+                    ? "border-[#F2B84B] shadow-[0_24px_60px_rgba(242,184,75,0.12)] opacity-100 scale-[1.01]"
+                    : "border-white/15 opacity-75 hover:opacity-100 hover:border-white/35"
                 }`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
                   <Image
                     src={item.photo}
                     alt={item.photoAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/15"
                   />
-                  <div className="absolute top-3 left-3 bg-black/85 border border-white/15 px-3 py-1 text-[11px] font-display font-semibold uppercase tracking-[0.14em] text-[#F2B84B]">
-                    0{idx + 1} · {item.seasonTag}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span className="btn-chamfer-sm bg-black/90 border border-[#F2B84B]/40 px-3.5 py-1 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#F2B84B]">
+                      0{idx + 1} · {item.seasonTag}
+                    </span>
+                    <span
+                      className={`h-2 w-2 rounded-full transition-colors duration-300 ${
+                        isActive ? "bg-[#F2B84B]" : "bg-white/25"
+                      }`}
+                      aria-hidden="true"
+                    />
                   </div>
                   <div className="absolute bottom-4 left-5 right-5 text-left">
-                    <h3 className="font-display text-[24px] sm:text-[28px] font-bold text-white leading-tight">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] block mb-0.5">
+                      {item.competition}
+                    </span>
+                    <h3 className="font-display italic text-[24px] sm:text-[28px] font-bold text-white leading-tight">
                       {item.edition}
                     </h3>
                   </div>
