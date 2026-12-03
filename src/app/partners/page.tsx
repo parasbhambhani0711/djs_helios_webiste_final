@@ -176,19 +176,19 @@ export default function PartnersPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-10 border border-white/15 bg-black/75 text-left">
+          <div className="lg:col-span-7 text-left">
             <span className="section-eyebrow text-[#FACC15] block mb-2">
               Start a Conversation
             </span>
             <h2 className="font-display text-[30px] font-bold text-white mb-6">
               Partnership Inquiry
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label
                     htmlFor="partner-name"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
                     Full name <span className="text-[#FACC15]">*</span>
                   </label>
@@ -198,18 +198,18 @@ export default function PartnersPage() {
                     required
                     minLength={2}
                     maxLength={100}
-                    placeholder="Jane Doe"
+                    placeholder="Contact person"
                     value={form.fullName}
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="partner-org"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
                     Company or organization
                   </label>
@@ -222,16 +222,16 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, organization: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label
                     htmlFor="partner-email"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
                     Work email <span className="text-[#FACC15]">*</span>
                   </label>
@@ -245,13 +245,13 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="partner-phone"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
                     Phone number (optional)
                   </label>
@@ -264,7 +264,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -272,9 +272,9 @@ export default function PartnersPage() {
               <div>
                 <label
                   htmlFor="partner-tier"
-                  className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
-                  Partnership category
+                  Collaboration type
                 </label>
                 <select
                   id="partner-tier"
@@ -282,20 +282,20 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value })
                   }
-                  className="w-full px-4 py-3 bg-black border border-white/25 text-white text-[15px]"
+                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#FACC15] text-white text-[15px]"
                 >
-                  <option value="Title Partner">Title Partner</option>
-                  <option value="Gold Partner">Gold Partner</option>
+                  <option value="Title Partner">Financial Sponsorship</option>
                   <option value="Technical Partner">
-                    Technical / In-Kind Partner
+                    Technical / Component Support
                   </option>
+                  <option value="Gold Partner">Manufacturing / Software</option>
                 </select>
               </div>
 
               <div>
                 <label
                   htmlFor="partner-message"
-                  className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
                   Message <span className="text-[#FACC15]">*</span>
                 </label>
@@ -305,12 +305,12 @@ export default function PartnersPage() {
                   required
                   minLength={5}
                   maxLength={2000}
-                  placeholder="Tell us how your organization would like to collaborate with DJS Helios"
+                  placeholder="How would your organization like to collaborate with DJS Helios?"
                   value={form.message}
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                 />
               </div>
 

@@ -13,10 +13,17 @@ export default function ScrollSectionNav({
   sections: ScrollSectionItem[];
 }) {
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const updateActive = () => {
-      const marker = window.scrollY + window.innerHeight * 0.35;
+      const startEl = document.getElementById(sections[0]?.id ?? "about-us");
+      const heroThreshold = startEl
+        ? startEl.offsetTop - window.innerHeight * 0.42
+        : window.innerHeight * 0.65;
+      setVisible(window.scrollY >= heroThreshold);
+
+      const marker = window.scrollY + window.innerHeight * 0.38;
       let current = sections[0]?.id ?? "";
       for (const sec of sections) {
         const el = document.getElementById(sec.id);
@@ -46,7 +53,10 @@ export default function ScrollSectionNav({
   return (
     <aside
       aria-label="Page section indicator"
-      className="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 items-stretch gap-3 pointer-events-auto"
+      aria-hidden={!visible}
+      className={`hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 items-stretch gap-3 transition-opacity duration-300 ${
+        visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      }`}
     >
       <ul className="flex flex-col justify-between gap-2.5 text-right py-0.5">
         {sections.map((sec) => {
@@ -55,6 +65,7 @@ export default function ScrollSectionNav({
             <li key={sec.id}>
               <a
                 href={`#${sec.id}`}
+                tabIndex={visible ? 0 : -1}
                 className={`block text-[10px] uppercase tracking-[0.14em] transition-colors ${
                   isActive
                     ? "text-white font-semibold"
@@ -68,7 +79,6 @@ export default function ScrollSectionNav({
         })}
       </ul>
 
-      {/* Continuous Scroll Line */}
       <div
         aria-hidden="true"
         className="relative w-[1.5px] bg-white/15 self-stretch my-1.5"

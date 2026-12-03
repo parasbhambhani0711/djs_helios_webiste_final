@@ -61,33 +61,17 @@ export const SITE_META = {
   facultyAdvisor: {
     name: "Dr. Bronin Cyriac",
     role: "Faculty Advisor",
-    department: "Mechanical Engineering, Dwarkadas J. Sanghvi College of Engineering",
+    department:
+      "Mechanical Engineering, Dwarkadas J. Sanghvi College of Engineering",
   },
   socials: [
     { name: "Instagram", href: "https://www.instagram.com/djs_helios/" },
-    { name: "LinkedIn", href: "https://www.linkedin.com/company/djs-helios/posts/?feedView=all" },
-    { name: "X", href: "https://x.com/djs_helios" },
-    { name: "Facebook", href: "https://www.facebook.com/DJSHelios/" },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/djs-helios/posts/?feedView=all",
+    },
   ],
 } as const;
-
-export const SOLAR_ARCHITECTURE = [
-  {
-    label: "Solar Harvest",
-    value: "Monocrystalline Array",
-    detail: "Custom-encapsulated photovoltaic panels mounted flush onto the aerodynamic canopy.",
-  },
-  {
-    label: "Energy Storage",
-    value: "48 Volt Lithium Iron Phosphate Pack",
-    detail: "In-house thermal management, cell balancing, and Battery Management System monitoring.",
-  },
-  {
-    label: "Electric Propulsion",
-    value: "4.5 Kilowatt Hub Motor",
-    detail: "High-efficiency Brushless DC drive delivering up to 80–100 kilometres combined endurance range.",
-  },
-] as const;
 
 export const COUNT_UP_STATS = [
   {
@@ -99,20 +83,20 @@ export const COUNT_UP_STATS = [
   {
     target: 11,
     suffix: "+",
-    label: "Years Building Solar Cars",
-    detail: "Continuously engineering solar electric vehicles since 2015",
+    label: "Years Engineering Solar Vehicles",
+    detail: "Continuously active collegiate team since founding in 2015",
   },
   {
-    target: 45,
-    suffix: "+",
-    label: "Active Student Engineers",
-    detail: "Working across six specialized vehicle engineering divisions",
+    target: 6,
+    suffix: "",
+    label: "Specialized Engineering Divisions",
+    detail: "Chassis, SSB, Powertrain, Electronics, Autonomous & Marketing",
   },
   {
-    target: 5,
-    suffix: "+",
+    target: 7,
+    suffix: "",
     label: "National Competition Campaigns",
-    detail: "Validated on endurance tracks across India since 2017",
+    detail: "Tracked across ESVC, IASC, NSVC, and BSVC since 2017",
   },
 ] as const;
 
@@ -120,7 +104,7 @@ export const VISION_2027 = {
   eyebrow: "Vision & SEVC 2027",
   headline: "Built for Tomorrow's Grid. Preparing for SEVC 2027.",
   summary:
-    "We are engineering a lighter, more efficient solar electric vehicle for the Solar Electric Vehicle Championship (SEVC) 2027—advancing solar canopy capture, battery thermal reliability, and student-built clean mobility at Dwarkadas J. Sanghvi College of Engineering.",
+    "We are engineering a lighter, more reliable solar electric vehicle for the Solar Electric Vehicle Championship (SEVC) 2027—advancing solar canopy efficiency, custom battery cooling, and practical student clean-mobility engineering at Dwarkadas J. Sanghvi College of Engineering.",
   targetEvent: "Solar Electric Vehicle Championship (SEVC) 2027",
 } as const;
 
@@ -128,49 +112,30 @@ export const STORY_CHAPTERS = [
   {
     era: "2015 – 2017",
     title: "Mumbai's First Student-Built Solar Car",
-    body: "Founded in 2015 at Dwarkadas J. Sanghvi College of Engineering, a small cohort of undergraduates set out to solve a challenge no team in Mumbai had attempted: designing and fabricating a solar-powered electric race car completely from scratch. On national debut at the Electric Solar Vehicle Championship 2017 against 137 teams, DJS Helios cleared every technical audit and dynamic test round, bringing home the Go Green Award and finishing runner-up in People's Choice.",
+    body: "Founded in 2015 at Dwarkadas J. Sanghvi College of Engineering, a dedicated student cohort set out to build Mumbai's first road-ready solar electric race car from scratch. On national debut at the Electric Solar Vehicle Championship 2017 against 137 teams, DJS Helios completed all dynamic rounds and won the Go Green Award alongside People's Choice runner-up.",
     photo: "/archive/first-prototype-2017.jpg",
-    photoAlt: "DJS Helios founders testing their inaugural 2017 rolling solar prototype",
+    photoAlt: "DJS Helios founders testing their inaugural 2017 solar electric prototype",
   },
   {
     era: "2018 – 2019",
     title: "Dual National Champions Across India",
-    body: "Building directly on track learnings from the debut season, the 2018 edition captured overall All India Rank 1 titles at both the Electric Solar Vehicle Championship and the Indo-Asian Solar Challenge simultaneously—sweeping Acceleration, Hill Climb, Design, Endurance, and Business Plan. In 2019, returning as defending champions against a 120-team grid, the team defended 1st place in Business Plan & Cost Report and took 2nd in Acceleration.",
+    body: "In 2018, DJS Helios became the only collegiate team to hold overall national titles at both the Electric Solar Vehicle Championship and the Indo-Asian Solar Challenge simultaneously—sweeping Acceleration, Hill Climb, Design, Endurance, and Business Plan. Returning in 2019 against 120 national teams, the team captured 1st place in Business Plan & Cost Report and 2nd in Acceleration.",
     photo: "/archive/champions-2018-trophies.jpg",
     photoAlt: "DJS Helios 2018 championship squad holding overall trophies and winner check",
   },
   {
     era: "2022 – 2025",
-    title: "Return to Endurance, Coimbatore Podiums & ESVC 2025",
-    body: "Following the pandemic hiatus, DJS Helios returned at Electric Solar Vehicle Championship 3000 with upgraded solar encapsulation to win the Go Green – Future Award and 4th in Design prelims. In October 2024 at Bharat Solar Vehicle Challenge Season 1 in Coimbatore, the team placed 5th overall while winning 3rd All India in Cost Evaluation and 4th All India in Design Evaluation, followed by 6th Place at Electric Solar Vehicle Championship 2025.",
-    photo: "/archive/bsvc-2024-banner-squad.jpg",
-    photoAlt: "DJS Helios squad at Bharat Solar Vehicle Challenge in Coimbatore",
+    title: "Endurance Return, Coimbatore Podiums & ESVC 2025",
+    body: "Following the pandemic break, DJS Helios returned at Electric Solar Vehicle Championship 3000 to win the Go Green – Future Award alongside 4th in Design prelims. At Bharat Solar Vehicle Challenge Season 1 in Coimbatore (October 2024), the team secured 5th overall, 3rd All India in Cost Evaluation, and 4th All India in Design Evaluation, followed by 6th Place at Electric Solar Vehicle Championship 2025.",
+    photo: "/hall-of-fame/timeline/2024&2025.jpg",
+    photoAlt: "DJS Helios 2024–25 competition solar vehicle displayed with trophies",
   },
   {
     era: "2026 – 2027",
-    title: "SEVC 2026 Rank 5 & Road to SEVC 2027",
-    body: "At Solar Electric Vehicle Championship (SEVC) 2026, our tubular chromoly prototype achieved All India Rank 5 in the Battery & Solar Electric Vehicle category alongside Vehicle Acceptance Protocol clearance and top-tier braking performance. Inside our workshop today, six divisions are iterating on aerodynamics, battery cooling, and efficiency for SEVC 2027.",
+    title: "SEVC 2026 All India Rank 5 & Road to SEVC 2027",
+    body: "At Solar Electric Vehicle Championship 2026, our tubular chromoly spaceframe prototype achieved All India Rank 5 in the Battery & Solar Electric Vehicle category with Vehicle Acceptance Protocol clearance and top-tier braking performance. Our six student divisions are now engineering next-season upgrades targeting SEVC 2027.",
     photo: "/archive/team-2025-26.jpg",
-    photoAlt: "DJS Helios Season 2025–26 team outside Dwarkadas J. Sanghvi College of Engineering",
-  },
-] as const;
-
-export const KEY_HIGHLIGHTS = [
-  {
-    value: "2",
-    label: "Overall national titles held simultaneously in 2018",
-  },
-  {
-    value: "5+",
-    label: "National competition entries since 2017",
-  },
-  {
-    value: "2x",
-    label: "Consecutive Business Plan national winners (2018 & 2019)",
-  },
-  {
-    value: "2015",
-    label: "Founded at Dwarkadas J. Sanghvi College of Engineering",
+    photoAlt: "DJS Helios Season 2025–26 squad outside Dwarkadas J. Sanghvi College of Engineering",
   },
 ] as const;
 
@@ -181,14 +146,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "Chassis",
     subtitle: "Structure & safety",
     summary:
-      "Designs, simulates, and fabricates the chromoly spaceframe chassis, roll cage safety structure, driver cockpit ergonomics, and lightweight solar-carrying aero shell.",
+      "Designs, simulates, and fabricates the 1-inch tubular chromoly steel spaceframe chassis, rollover safety structure, cockpit ergonomics, and aerodynamic solar canopy mounting.",
     focusAreas: [
-      "Finite Element Analysis for impact, torsional rigidity, and rollover safety",
-      "AISI 4130 chromoly tube bending, notching, and Tungsten Inert Gas welding",
-      "Aerodynamic bodywork packaging engineered to carry full surface solar panels",
+      "Finite Element Analysis for impact absorption and torsional stiffness",
+      "AISI 4130 chromoly tube notching, jigging, and Tungsten Inert Gas welding",
+      "Driver safety packaging and bodywork integration for maximum solar capture",
     ],
-    image: "/departments/chassis.png",
-    imageAlt: "DJS Helios Chassis division working on the solar electric vehicle spaceframe",
+    image: "/archive/workshop-welding-2.jpg",
+    imageAlt: "Students welding the chromoly tubular spaceframe in the DJS Helios workshop",
   },
   {
     id: "ssb",
@@ -196,14 +161,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "SSB",
     subtitle: "Suspension · Steering · Braking",
     summary:
-      "Engineers the complete kinematic geometry, double-wishbone front and swing-arm rear suspension, precision steering linkage, and dual-circuit hydraulic braking system.",
+      "Engineers vehicle kinematics, double-wishbone front and rear damper geometry, Ackermann steering precision, and hydraulic braking calibrated to national dynamic test standards.",
     focusAreas: [
-      "Suspension travel and camber curve optimization for national endurance tracks",
-      "Ackermann steering geometry tuned for tight slalom and autocross agility",
-      "Calibrated hydraulic disc braking tested to a 5.7-metre stopping benchmark",
+      "Double-wishbone A-arm suspension tuning for track stability and ride height",
+      "Low-play steering column and track-rod geometry for slalom agility",
+      "Dual-circuit hydraulic disc braking validated at competition inspection",
     ],
     image: "/departments/ssb.jpg",
-    imageAlt: "Suspension, Steering and Braking assembly on the DJS Helios solar electric vehicle",
+    imageAlt: "Double-wishbone suspension and coilover damper assembly on the DJS Helios vehicle",
   },
   {
     id: "powertrain",
@@ -211,14 +176,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "Powertrain",
     subtitle: "Motor · Transmission · Integration",
     summary:
-      "Selects, integrates, and validates the 4.5 kilowatt Brushless DC hub motor, Field Oriented Control inverter, and drivetrain packaging for maximum endurance efficiency.",
+      "Integrates and validates the Brushless DC electric drive motor, motor controller pairing, reduction drivetrain packaging, and wheel assembly power delivery.",
     focusAreas: [
-      "Direct hub-drive integration and drivetrain torque calibration",
-      "Maximum Power Point Tracking solar integration feeding traction storage",
-      "Regenerative braking calibration and thermal endurance profiling",
+      "Rear wheel-mounted Brushless DC hub and drivetrain integration",
+      "Thermal management and efficiency profiling across endurance stints",
+      "Mechanical coupling alignment across rotor, spindle, and hub mounts",
     ],
     image: "/departments/powertrain.jpg",
-    imageAlt: "DJS Helios Powertrain division integrating the electric motor and transmission",
+    imageAlt: "Precision transmission gearset and powertrain hardware assembly",
   },
   {
     id: "electronics",
@@ -226,14 +191,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "Electronics",
     subtitle: "Battery · BMS · Power Distribution",
     summary:
-      "Builds the customized 48-volt lithium battery pack, Battery Management System monitoring, power distribution harness, SafeBlink modules, and solar array wiring.",
+      "Builds the customized 48-volt battery architecture, Battery Management System protections, solar panel stringing, and low-voltage safety circuit boards.",
     focusAreas: [
-      "Monocrystalline silicon cell soldering, stringing, and encapsulation",
-      "Custom printed circuit boards for battery cooling, hazard control, and BMS interlocks",
-      "High-voltage isolation checks, emergency shutdown switches, and telemetry",
+      "Custom 48V traction battery architecture and thermal cooling circuits",
+      "Solar panel encapsulation, charge controller integration, and kill-switch safety",
+      "In-house SafeBlink and automated hazard control circuit design",
     ],
-    image: "/departments/electronics.jpg",
-    imageAlt: "DJS Helios Electronics team testing battery management and power distribution",
+    image: "/archive/campus-solar-demo.jpg",
+    imageAlt: "Solar panel canopy array and electrical testing on campus",
   },
   {
     id: "autonomous",
@@ -241,14 +206,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "Autonomous",
     subtitle: "Sensing · Control · Vehicle Assistance",
     summary:
-      "Develops vision-based lane detection, obstacle alerting, sensor fusion, and solar energy pacing strategies that assist the driver across long endurance stints.",
+      "Develops driver assistance algorithms, perception sensing, and energy strategy models that help manage pace and endurance reliability on track.",
     focusAreas: [
-      "Level 2 autonomous assistance and forward-facing perception testing",
-      "Live state-of-charge versus solar irradiance forecasting for race strategy",
-      "Custom telemetry dashboards tracking motor temperature and energy consumption",
+      "Forward-facing lane and obstacle awareness validation",
+      "Control logic and telemetry data logging across endurance runs",
+      "Energy budget pacing balancing solar harvest and battery draw",
     ],
-    image: "/departments/autonomous.jpg",
-    imageAlt: "DJS Helios Autonomous division testing sensors and control software",
+    image: "/archive/workshop-briefing.jpg",
+    imageAlt: "DJS Helios engineering leads coordinating control strategy and build testing",
   },
   {
     id: "marketing-pr",
@@ -256,14 +221,14 @@ export const DIVISIONS: SubsystemDivision[] = [
     title: "Marketing & PR",
     subtitle: "Outreach · Communication · Team Identity",
     summary:
-      "Leads corporate sponsorships, supplier partnerships, cost-report documentation, media outreach, and the Business Plan presentation judged at national championships.",
+      "Manages sponsor partnerships, cost-evaluation documentation, competition logistics, media outreach, and the Business Plan presentation.",
     focusAreas: [
       "2x consecutive National Winners in Business Plan & Cost Evaluation (2018 & 2019)",
-      "Technical partnership coordination with simulation, solar, and machining sponsors",
-      "Public relations, media coverage, and campus engineering outreach",
+      "Industry partner coordination, procurement support, and event showcase",
+      "Brand identity, social documentation, and collegiate outreach",
     ],
-    image: "/departments/marketing.jpg",
-    imageAlt: "DJS Helios Marketing and PR team presenting and coordinating partnerships",
+    image: "/archive/team-red-jackets-2025.jpg",
+    imageAlt: "DJS Helios members representing team identity in official race jackets",
   },
 ];
 
@@ -281,7 +246,7 @@ export const EDITIONS: CompetitionEdition[] = [
       "In-house SafeBlink, thermal cooling, and automated hazard electronics",
     ],
     photo: "/hall-of-fame/timeline/2026.jpg",
-    photoAlt: "DJS Helios 2025–26 solar electric vehicle edition built for SEVC 2026",
+    photoAlt: "DJS Helios 2025–26 solar electric vehicle built for SEVC 2026",
   },
   {
     edition: "2024–25 Edition",
@@ -296,11 +261,11 @@ export const EDITIONS: CompetitionEdition[] = [
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
     photo: "/hall-of-fame/timeline/2024&2025.jpg",
-    photoAlt: "DJS Helios 2024–25 solar electric vehicle edition",
+    photoAlt: "DJS Helios 2024–25 solar electric vehicle displayed at college with trophies",
   },
   {
     edition: "2022–23 Edition",
-    seasonTag: "Post-Pandemic Return",
+    seasonTag: "ESVC 3000",
     competition: "Electric Solar Vehicle Championship 3000",
     highlight: "8th Overall · Go Green – Future Award",
     summary:
@@ -315,7 +280,7 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2019 Edition",
-    seasonTag: "Defending Champions",
+    seasonTag: "ESVC 2019",
     competition: "Electric Solar Vehicle Championship 2019",
     highlight: "7th of 120 Teams · 1st in Business Plan & Cost Report",
     summary:
@@ -332,9 +297,9 @@ export const EDITIONS: CompetitionEdition[] = [
     edition: "2018 Edition",
     seasonTag: "Dual National Champions",
     competition: "Electric Solar Vehicle Championship & Indo-Asian Solar Challenge",
-    highlight: "Champions of Asia · All India Rank 1 Adventure Class",
+    highlight: "All India Rank 1 Adventure Class · Dual Overall Champions",
     summary:
-      "DJS Helios's landmark championship solar car—holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall national titles simultaneously.",
+      "DJS Helios's championship solar car—holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall national titles simultaneously.",
     highlights: [
       "1st in Acceleration, Hill Climb, Business Plan, Endurance, and Design",
       "All India Rank 1 in Adventure Class across both national championships",
@@ -379,8 +344,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     name: "Siya Rozani",
     initials: "SR",
     role: "Electronics & Automation Head",
-    division: "Electronics, Solar & Automation",
-    focus: "Solar array integration, Battery Management System, power distribution, and automation.",
+    division: "Electronics, Solar & Autonomous",
+    focus: "Battery architecture, BMS, power distribution, and automation systems.",
   },
   {
     name: "Sameeksha Khadpe",
@@ -393,7 +358,7 @@ export const CURRENT_SQUAD: TeamMember[] = [
     name: "Person X",
     initials: "PX",
     role: "Team Manager",
-    division: "Management, Sponsorships & Logistics",
+    division: "Marketing, Sponsorships & Logistics",
     focus: "Corporate partnerships, budgeting, cost documentation, and transport logistics.",
   },
   {

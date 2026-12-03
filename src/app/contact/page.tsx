@@ -58,27 +58,28 @@ export default function ContactPage() {
     <div className="min-h-screen text-white">
       <SubpageHeader
         label="Contact"
-        title="Get in touch with DJS Helios."
-        description={`Reach out to our student solar electric vehicle workshop at ${SITE_META.college}, ${SITE_META.city}.`}
+        title="Reach the DJS Helios workshop."
+        description={`For sponsorship discussions, technical collaborations, or student inquiries at ${SITE_META.college}, ${SITE_META.city}.`}
       />
 
       <section className="w-full py-20 lg:py-24">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-          <div className="lg:col-span-5 text-left space-y-10">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          {/* Workshop Details */}
+          <div className="lg:col-span-5 text-left space-y-10 border-l-2 border-[#FACC15] pl-6">
             <div>
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 block mb-1.5">
                 Official Email
               </span>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[19px] font-bold text-white hover:text-[#FACC15] transition-colors"
+                className="font-display text-[22px] font-bold text-white hover:text-[#FACC15] transition-colors"
               >
                 {SITE_META.email}
               </a>
             </div>
 
-            <div className="pt-8 border-t border-white/15">
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 block mb-1.5">
                 Workshop Address
               </span>
               <p className="text-[15px] leading-[1.75] text-zinc-300">
@@ -86,18 +87,18 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="pt-8 border-t border-white/15">
-              <span className="section-eyebrow text-[#FACC15] block mb-3">
-                Social Channels
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 block mb-2">
+                Official Social Channels
               </span>
-              <div className="flex flex-wrap gap-6 text-[15px] font-semibold">
+              <div className="flex flex-wrap gap-6 text-[14px] font-semibold">
                 {SITE_META.socials.map((s) => (
                   <a
                     key={s.name}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-zinc-200 hover:text-[#FACC15] transition-colors"
+                    className="text-zinc-200 hover:text-[#FACC15] border-b border-white/25 hover:border-[#FACC15] pb-0.5 transition-colors"
                   >
                     {s.name}
                   </a>
@@ -106,21 +107,24 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-10 border border-white/15 bg-black text-left">
-            <span className="section-eyebrow text-[#FACC15] block mb-2">
-              Direct Message
-            </span>
-            <h2 className="font-display text-[30px] font-bold text-white mb-6">
-              Send a message
+          {/* Direct Architectural Underline Form (Boxless Editorial Style) */}
+          <div className="lg:col-span-7 text-left">
+            <h2 className="font-display text-[28px] font-bold text-white mb-2">
+              Write directly to our leads
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <p className="text-[14px] text-zinc-400 mb-8">
+              Messages go straight to the team coordination inbox at{" "}
+              {SITE_META.email}.
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-7">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Your name <span className="text-[#FACC15]">*</span>
+                    Name <span className="text-[#FACC15]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -128,30 +132,30 @@ export default function ContactPage() {
                     required
                     minLength={2}
                     maxLength={100}
-                    placeholder="Full name"
+                    placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                   >
-                    Email address <span className="text-[#FACC15]">*</span>
+                    Email <span className="text-[#FACC15]">*</span>
                   </label>
                   <input
                     id="contact-email"
                     type="email"
                     required
                     maxLength={150}
-                    placeholder="you@example.com"
+                    placeholder="name@organization.com"
                     value={form.email}
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -159,25 +163,25 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-category"
-                  className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
-                  Inquiry category
+                  Subject
                 </label>
                 <select
                   id="contact-category"
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className="w-full px-4 py-3 bg-black border border-white/25 text-white text-[15px]"
+                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#FACC15] text-white text-[15px]"
                 >
                   <option value="Sponsor / Corporate">
-                    Sponsor / Corporate
+                    Sponsorship / Corporate Support
                   </option>
                   <option value="Technical Collaboration">
-                    Technical Collaboration
+                    Component / Technical Collaboration
                   </option>
                   <option value="Media & Press">Media &amp; Press</option>
                   <option value="Collegiate Team / Student">
-                    Collegiate Team / Student
+                    Collegiate Inquiry
                   </option>
                 </select>
               </div>
@@ -185,22 +189,22 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[13px] font-semibold text-zinc-200 mb-1.5"
+                  className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2"
                 >
                   Message <span className="text-[#FACC15]">*</span>
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={5}
+                  rows={4}
                   required
                   minLength={5}
                   maxLength={2000}
-                  placeholder="How can our solar electric vehicle team help?"
+                  placeholder="Share details of your inquiry"
                   value={form.message}
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full px-4 py-3 bg-black border border-white/25 text-white placeholder:text-zinc-500 text-[15px]"
+                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#FACC15] text-white placeholder:text-zinc-600 text-[15px] resize-y"
                 />
               </div>
 
@@ -209,14 +213,14 @@ export default function ContactPage() {
                 disabled={status === "sending"}
                 className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
               >
-                {status === "sending" ? "Sending..." : "Send Message"}
+                {status === "sending" ? "Sending..." : "Send Note"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
                   <p className="text-[14px] font-medium text-[#FACC15]">
-                    Message received. Our team will get back to you soon.
+                    Message sent. We will respond within 2–3 working days.
                   </p>
                 )}
                 {status === "error" && (

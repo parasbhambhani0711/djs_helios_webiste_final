@@ -9,19 +9,19 @@ import { SITE_META, STORY_CHAPTERS, VISION_2027 } from "@/data/helios";
 const PRINCIPLES = [
   {
     title: "Clean solar mobility",
-    desc: "Designing practical electric vehicles powered directly by onboard monocrystalline solar arrays and lithium battery storage rather than fossil fuels.",
+    desc: "Designing vehicles propelled by onboard solar arrays and electric powertrains rather than fossil fuels.",
   },
   {
-    title: "Built in-house by students",
-    desc: "Undergraduates handle structural design, chromoly fabrication, battery modules, embedded electronics, and endurance testing themselves.",
+    title: "Fabricated by undergraduates",
+    desc: "Students handle chassis welding, suspension kinematics, wiring looms, battery integration, and track testing.",
   },
   {
-    title: "Iterative engineering",
-    desc: "Every national competition run feeds directly into frame geometry, aerodynamic efficiency, mass reduction, and electrical reliability.",
+    title: "Competition-validated iteration",
+    desc: "Endurance runs and scrutineering inspections directly drive weight reduction and reliability improvements.",
   },
   {
-    title: "Complete engineering discipline",
-    desc: "Cost analysis, safety scrutineering, design validation, and business viability count just as heavily as on-track lap pace.",
+    title: "Engineering plus execution",
+    desc: "Cost discipline, safety compliance, and technical defense carry equal weight alongside dynamic track pace.",
   },
 ];
 
@@ -29,47 +29,39 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen text-white">
       <SubpageHeader
-        label="Our Complete Story"
-        title="How DJS Helios started, and what we are building today."
-        description={`Founded in ${SITE_META.founded} at ${SITE_META.college}, ${SITE_META.city}, DJS Helios is Mumbai's student-run solar electric vehicle team—engineering clean zero-emission race cars for national endurance circuits.`}
+        label="Our Story"
+        title="Eleven years of student-built solar electric vehicles."
+        description={`Founded in ${SITE_META.founded} at ${SITE_META.college}, ${SITE_META.city}, DJS Helios designs, manufactures, and races clean solar electric cars across national competitions.`}
       />
 
-      {/* Chronological Chapters with Photos */}
+      {/* Chronological Chapters with Sticky Era Markers */}
       <section className="w-full border-b border-white/15">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-24 divide-y divide-white/15">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-28 space-y-24">
           {STORY_CHAPTERS.map((chapter, idx) => (
             <article
               key={chapter.era}
-              className="py-16 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-white/15 pt-12 first:border-t-0 first:pt-0"
             >
-              <div
-                className={`lg:col-span-6 ${
-                  idx % 2 === 1 ? "lg:order-2" : ""
-                }`}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
+              <div className="lg:col-span-4 lg:sticky lg:top-28 text-left">
+                <span className="section-eyebrow text-[#FACC15] block mb-2">
+                  Chapter 0{idx + 1} · {chapter.era}
+                </span>
+                <h2 className="font-display text-[28px] sm:text-[32px] font-bold text-white leading-tight">
+                  {chapter.title}
+                </h2>
+              </div>
+
+              <div className="lg:col-span-8 space-y-6 text-left">
+                <div className="relative aspect-[16/9] overflow-hidden bg-zinc-950 border-b border-white/15">
                   <Image
                     src={chapter.photo}
                     alt={chapter.photoAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
                     className="object-cover"
                   />
                 </div>
-              </div>
-
-              <div
-                className={`lg:col-span-6 text-left ${
-                  idx % 2 === 1 ? "lg:order-1" : ""
-                }`}
-              >
-                <span className="section-eyebrow text-[#FACC15] block mb-2">
-                  {chapter.era}
-                </span>
-                <h2 className="font-display text-[30px] sm:text-[34px] font-bold text-white leading-tight">
-                  {chapter.title}
-                </h2>
-                <p className="mt-4 text-[16px] leading-[1.8] text-zinc-300">
+                <p className="text-[16px] leading-[1.85] text-zinc-300 max-w-[66ch]">
                   {chapter.body}
                 </p>
               </div>
@@ -78,14 +70,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Workshop Video & SEVC 2027 Current Focus */}
+      {/* Workshop Film + Active SEVC 2027 Direction */}
       <section className="w-full border-b border-white/15 py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 bg-zinc-950 border border-white/15">
             <div className="relative aspect-[16/9] overflow-hidden bg-black">
               <video
                 src="/gallery/workshop.mp4"
-                poster="/departments/chassis.png"
+                poster="/archive/workshop-welding-2.jpg"
                 controls
                 muted
                 playsInline
@@ -97,7 +89,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-5 text-left space-y-5">
             <span className="section-eyebrow text-[#FACC15] block">
-              Active Now · Road to 2027
+              Workshop &amp; SEVC 2027 Roadmap
             </span>
             <h2 className="font-display text-[28px] sm:text-[32px] font-bold text-white leading-snug">
               {VISION_2027.headline}
@@ -118,33 +110,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Engineering Principles */}
+      {/* Core Engineering Approach */}
       <section className="w-full py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <span className="section-eyebrow text-[#FACC15] block mb-2 text-left">
-            Engineering Principles
-          </span>
-          <h2 className="display-xl text-[clamp(1.9rem,3.6vw,2.8rem)] text-white mb-12 text-left">
-            What guides every vehicle build.
-          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-4 text-left">
+              <span className="section-eyebrow text-[#FACC15] block mb-2">
+                Principles
+              </span>
+              <h2 className="display-xl text-[clamp(1.9rem,3.4vw,2.6rem)] text-white">
+                How every vehicle takes shape.
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10 border-t border-white/15 pt-10">
-            {PRINCIPLES.map((p, idx) => (
-              <div
-                key={p.title}
-                className="border-l-2 border-[#FACC15] pl-6 text-left"
-              >
-                <span className="section-eyebrow text-[#FACC15]">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-2 font-display text-[22px] font-bold text-white">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-[15px] leading-[1.7] text-zinc-300">
-                  {p.desc}
-                </p>
-              </div>
-            ))}
+            <div className="lg:col-span-8 divide-y divide-white/15 border-t border-white/15">
+              {PRINCIPLES.map((p, idx) => (
+                <div
+                  key={p.title}
+                  className="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 text-left"
+                >
+                  <span className="sm:col-span-2 section-eyebrow text-[#FACC15]">
+                    0{idx + 1}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-display text-[20px] font-bold text-white">
+                      {p.title}
+                    </h3>
+                    <p className="mt-1.5 text-[15px] leading-[1.7] text-zinc-400">
+                      {p.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

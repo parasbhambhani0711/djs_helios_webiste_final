@@ -10,7 +10,7 @@ export default function Hero() {
       aria-label="DJS Helios Hero"
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 pt-24 pb-20 text-center border-b border-white/15"
     >
-      {/* Lighter Race & Track Background Video */}
+      {/* Light, Vibrant Race & Track Background Video */}
       <video
         src="/gallery/hero-track-mp4.mp4"
         poster="/gallery/hero-track.png"
@@ -19,17 +19,17 @@ export default function Hero() {
         loop
         playsInline
         aria-label="DJS Helios solar electric vehicle driving on the race track"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90"
       />
 
-      {/* Lighter Pure Black Vignette (zero blue tint, video clearly visible) */}
+      {/* Minimal Vignette Keeping Track Footage Clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.58)_78%,#000000_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.14)_0%,rgba(0,0,0,0.48)_78%,#000000_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black"
       />
 
       {/* Centered Identity + Catchy Sponsor Subtitle */}
@@ -50,14 +50,20 @@ export default function Hero() {
 
         <p
           className="mx-auto mt-5 max-w-[38ch] font-display text-[clamp(1.25rem,2.6vw,1.95rem)] font-semibold leading-snug text-white animate-rise"
-          style={{ animationDelay: "140ms" }}
+          style={{
+            textShadow: "0 6px 24px rgba(0,0,0,0.65)",
+            animationDelay: "140ms",
+          }}
         >
           Solar Electric Is The Future. We Engineer It On Track.
         </p>
 
         <p
-          className="mx-auto mt-4 max-w-[54ch] text-[15px] sm:text-[16px] leading-relaxed text-zinc-200 animate-rise"
-          style={{ animationDelay: "210ms" }}
+          className="mx-auto mt-4 max-w-[54ch] text-[15px] sm:text-[16px] leading-relaxed text-zinc-100 animate-rise"
+          style={{
+            textShadow: "0 4px 16px rgba(0,0,0,0.75)",
+            animationDelay: "210ms",
+          }}
         >
           India&apos;s student-driven Solar Electric Vehicle committee—turning
           photovoltaic engineering and undergraduate talent into national
@@ -77,7 +83,7 @@ export default function Hero() {
           </Link>
           <a
             href="#about-us"
-            className="inline-flex items-center border border-white/40 bg-black/45 hover:border-[#FACC15] hover:text-[#FACC15] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors"
+            className="inline-flex items-center border border-white/50 bg-black/45 hover:border-[#FACC15] hover:text-[#FACC15] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors"
           >
             Explore Story
           </a>
@@ -88,7 +94,7 @@ export default function Hero() {
       <a
         href="#about-us"
         aria-label="Scroll down to About Us"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 hover:text-[#FACC15] transition-colors"
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80 hover:text-[#FACC15] transition-colors"
       >
         <span>Scroll</span>
         <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />

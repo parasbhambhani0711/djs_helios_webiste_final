@@ -16,64 +16,49 @@ import {
   SITE_META,
   VISION_2027,
 } from "@/data/helios";
-import { GALLERY_ITEMS } from "@/data/gallery";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SCROLL_SECTIONS = [
-  { id: "hero", label: "Home" },
   { id: "about-us", label: "About Us" },
   { id: "our-cars", label: "Our Cars" },
   { id: "vision", label: "Vision" },
-  { id: "numbers", label: "Impact" },
+  { id: "numbers", label: "Numbers" },
   { id: "achievements", label: "Achievements" },
-  { id: "departments", label: "Departments" },
-  { id: "sponsors", label: "Sponsors" },
   { id: "gallery", label: "Gallery" },
+  { id: "departments", label: "Departments" },
   { id: "team", label: "Team" },
+  { id: "sponsors", label: "Sponsors" },
   { id: "connect", label: "Connect" },
 ];
 
-const ABOUT_COLLAGE = [
-  {
-    src: "/archive/team-2025-26.jpg",
-    alt: "DJS Helios Season 2025–26 team outside Dwarkadas J. Sanghvi College of Engineering",
-  },
-  {
-    src: "/archive/workshop-welding-sparks.jpg",
-    alt: "Chromoly spaceframe welding inside the DJS Helios workshop",
-  },
-  {
-    src: "/archive/esvc-red-track-4k.jpg",
-    alt: "DJS Helios solar electric race car on national track",
-  },
-  {
-    src: "/archive/champions-2018-trophies.jpg",
-    alt: "DJS Helios 2018 championship squad holding overall national trophies",
-  },
+const HOME_GALLERY_SHOWCASE = [
+  { src: "/archive/esvc-2018-arch-car.jpg", alt: "2018 overall championship car at ESVC" },
+  { src: "/gallery/trophy-2.jpeg", alt: "National endurance and podium trophies" },
+  { src: "/departments/ssb.jpg", alt: "Double-wishbone front suspension and coilover damper" },
+  { src: "/archive/esvc-red-track-4k.jpg", alt: "Solar electric car dynamic run on track" },
+  { src: "/gallery/cleared-sticker.jpeg", alt: "Technical scrutineering pass sticker" },
+  { src: "/hall-of-fame/timeline/2026.jpg", alt: "SEVC 2026 solar electric vehicle" },
+  { src: "/archive/team-2025-26.jpg", alt: "DJS Helios Season 2025–26 team" },
+  { src: "/hall-of-fame/timeline/2024&2025.jpg", alt: "2024–25 competition solar car with trophies" },
+  { src: "/gallery/trophy-1.jpeg", alt: "2018 championship trophy" },
 ];
 
 export default function Home() {
   const featuredCars = EDITIONS.slice(0, 4);
-  const rotatingGalleryPhotos = GALLERY_ITEMS.filter(
-    (item) => item.type === "image"
-  ).slice(0, 10);
 
   return (
     <div className="w-full flex flex-col text-white">
-      {/* Thin Right-Side Scroll Line with Small White Section Names */}
+      {/* Scroll Line & Section Names (starts smoothly once scrolled past Hero) */}
       <ScrollSectionNav sections={SCROLL_SECTIONS} />
 
       {/* 1. CENTERED HERO WITH LIGHTER RACE/CAR VIDEO */}
       <Hero />
 
-      {/* Content wrapper with guaranteed right clearance for the scroll-line nav */}
-      <div className="w-full xl:pr-36">
-
-      {/* 2. ABOUT US + SIDE PHOTOS + VIEW FULL STORY */}
+      {/* 2. ABOUT US + REFRAMED HIGH-RES PHOTO COMPOSITION + VIEW FULL STORY */}
       <section
         id="about-us"
-        className="w-full py-24 lg:py-28 border-b border-white/15"
+        className="w-full py-24 lg:py-32 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <motion.div
@@ -96,9 +81,9 @@ export default function Home() {
               clean sheet.
             </p>
             <p className="mt-4 text-[16px] leading-[1.75] text-zinc-300">
-              From sweeping overall titles in 2018 to national Cost and Design
-              podiums in Coimbatore, every weld, circuit board, and solar cell
-              string is built in-house by undergraduates.
+              From sweeping overall national titles in 2018 to podium finishes
+              in Coimbatore and SEVC 2026, every weld, circuit, and solar string
+              is built inside our workshop by undergraduates.
             </p>
 
             <div className="mt-8">
@@ -112,48 +97,34 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Nicely Fitted 4-Photo Side Collage */}
-          <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
-                <Image
-                  src={ABOUT_COLLAGE[0].src}
-                  alt={ABOUT_COLLAGE[0].alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 28vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="relative aspect-[4/5] overflow-hidden bg-zinc-950">
-                <Image
-                  src={ABOUT_COLLAGE[1].src}
-                  alt={ABOUT_COLLAGE[1].alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 28vw"
-                  className="object-cover"
-                />
-              </div>
+          {/* Reframed 3-Photo Editorial Grid (16:9 Lead Frame + 2 Balanced Supports) */}
+          <div className="lg:col-span-7 grid grid-cols-12 gap-4">
+            <div className="col-span-12 relative aspect-[16/9] overflow-hidden bg-zinc-950 border-b border-white/15">
+              <Image
+                src="/archive/esvc-red-track-4k.jpg"
+                alt="DJS Helios solar electric race car competing on track"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover"
+              />
             </div>
-
-            <div className="space-y-4 pt-6 sm:pt-8">
-              <div className="relative aspect-[4/5] overflow-hidden bg-zinc-950">
-                <Image
-                  src={ABOUT_COLLAGE[2].src}
-                  alt={ABOUT_COLLAGE[2].alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 28vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
-                <Image
-                  src={ABOUT_COLLAGE[3].src}
-                  alt={ABOUT_COLLAGE[3].alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 28vw"
-                  className="object-cover"
-                />
-              </div>
+            <div className="col-span-6 relative aspect-[4/3] overflow-hidden bg-zinc-950">
+              <Image
+                src="/archive/team-2025-26.jpg"
+                alt="DJS Helios Season 2025–26 full squad"
+                fill
+                sizes="(max-width: 1024px) 50vw, 29vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="col-span-6 relative aspect-[4/3] overflow-hidden bg-zinc-950">
+              <Image
+                src="/archive/champions-2018-trophies.jpg"
+                alt="DJS Helios 2018 overall national championship sweep"
+                fill
+                sizes="(max-width: 1024px) 50vw, 29vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
@@ -253,7 +224,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. ANIMATED COUNT-UP NUMBERS (OPEN BOXLESS WHITE + YELLOW) */}
+      {/* 5. MOVING COUNT-UP NUMBERS */}
       <section
         id="numbers"
         className="w-full py-20 lg:py-24 border-b border-white/15"
@@ -273,7 +244,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. OUR ACHIEVEMENTS — VERTICAL FULL-LENGTH THIN STACKS + LINK */}
+      {/* 6. OUR ACHIEVEMENTS — FULL-WIDTH THIN VERTICAL STACKS + BOX-FREE TEXT LINK */}
       <section
         id="achievements"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -291,7 +262,7 @@ export default function Home() {
 
             <Link
               href="/legacy-achievements"
-              className="inline-flex items-center gap-2 border border-[#FACC15] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] hover:bg-[#FACC15] hover:text-black transition-colors shrink-0 self-start sm:self-end"
+              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1 transition-colors shrink-0 self-start sm:self-end"
             >
               View All Achievements
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +315,65 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. DEPARTMENTS SUB-SECTION */}
+      {/* 7. GALLERY (RIGHT AFTER ACHIEVEMENTS · TALLER POLISHED FRAMES · NO TEXT OVERLAYS) */}
+      <section
+        id="gallery"
+        className="w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
+      >
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="text-left">
+            <span className="section-eyebrow text-[#FACC15] block mb-2">
+              Visual Archive
+            </span>
+            <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              Workshop builds &amp; track endurance frames.
+            </h2>
+          </div>
+
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
+          >
+            View Year-Wise Gallery
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Polished Tall Portrait Marquee with Edge Vignette Fade & Hairline Frame */}
+        <div className="relative w-full overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-black to-transparent z-10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-black to-transparent z-10"
+          />
+
+          <div className="animate-marquee-gallery">
+            {[...HOME_GALLERY_SHOWCASE, ...HOME_GALLERY_SHOWCASE].map(
+              (item, idx) => (
+                <Link
+                  key={`${item.src}-${idx}`}
+                  href="/gallery"
+                  aria-label="Open full year-wise gallery"
+                  className="group relative w-[250px] sm:w-[290px] h-[390px] sm:h-[460px] shrink-0 overflow-hidden bg-zinc-950 border border-white/15 hover:border-[#FACC15] transition-colors mr-5 block"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="300px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. ENGINEERING DEPARTMENTS (REAL NON-AI PHOTOGRAPHY) */}
       <section
         id="departments"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -356,7 +385,7 @@ export default function Home() {
                 Engineering Departments
               </span>
               <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-                Six specialized divisions powering one solar car.
+                Six divisions powering one solar vehicle.
               </h2>
             </div>
 
@@ -396,7 +425,67 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. ROTATING SPONSORS MARQUEE (ALL 8 SPONSORS, CLEAR BG ON BLACK) */}
+      {/* 9. CURRENT TEAM SPOTLIGHT (CIRCULAR SOLO FRAMES + PREV TEAM ACCESS) */}
+      <section
+        id="team"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
+      >
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="text-left max-w-2xl">
+              <span className="section-eyebrow text-[#FACC15] block mb-2">
+                Leadership &amp; Leads
+              </span>
+              <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Current Team
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href="/team"
+                className="inline-flex items-center gap-2 border border-white/30 hover:border-[#FACC15] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#FACC15] transition-colors"
+              >
+                Full Team &amp; Advisor
+              </Link>
+              <Link
+                href="/team?tab=past"
+                className="inline-flex items-center gap-2 border border-[#FACC15] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] hover:bg-[#FACC15] hover:text-black transition-colors"
+              >
+                Previous Teams (2022–25)
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
+            {CURRENT_SQUAD.map((member) => (
+              <div
+                key={member.name}
+                className="flex flex-col items-center text-center"
+              >
+                <div
+                  aria-hidden="true"
+                  className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-2 border-[#FACC15]/70 bg-zinc-950 flex items-center justify-center font-display text-[26px] font-bold text-white"
+                >
+                  {member.initials}
+                </div>
+                <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                  {member.role}
+                </span>
+                <h3 className="mt-1 font-display text-[17px] font-bold text-white">
+                  {member.name}
+                </h3>
+                <p className="text-[12px] text-zinc-400 mt-0.5">
+                  {member.division}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. SPONSORS JUST ABOVE CONNECT WITH US (FASTER MARQUEE + LOGOS + NAMES ONLY) */}
       <section
         id="sponsors"
         className="w-full py-20 lg:py-24 border-b border-white/15 overflow-hidden"
@@ -407,7 +496,7 @@ export default function Home() {
               Our Partners &amp; Sponsors
             </span>
             <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
-              Backed by industry leaders driving solar mobility.
+              Backed by industry partners.
             </h2>
           </div>
 
@@ -420,7 +509,6 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Continuous Clear-Background Sponsor Logos + Names Marquee */}
         <div
           aria-label="Rotating list of DJS Helios sponsors"
           className="relative w-full overflow-hidden py-8 border-y border-white/10"
@@ -449,116 +537,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. ROTATING GALLERY STRIP (TALLER FRAMES, NO NAMES OVERLAY) + LINK TO FULL YEAR-WISE GALLERY */}
-      <section
-        id="gallery"
-        className="w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
-      >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="text-left">
-            <span className="section-eyebrow text-[#FACC15] block mb-2">
-              Visual Archive
-            </span>
-            <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-              From workshop welds to track endurance runs.
-            </h2>
-          </div>
-
-          <Link
-            href="/gallery"
-            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
-          >
-            View Year-Wise Gallery
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* Smooth Auto-Rotating Taller Photo Strip (No Text Overlays) */}
-        <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee-gallery">
-            {[...rotatingGalleryPhotos, ...rotatingGalleryPhotos].map(
-              (item, idx) => (
-                <Link
-                  key={`${item.id}-${idx}`}
-                  href="/gallery"
-                  aria-label="Open full year-wise gallery"
-                  className="group relative w-[250px] sm:w-[290px] h-[360px] sm:h-[420px] shrink-0 overflow-hidden bg-zinc-950 mr-4 block"
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    fill
-                    sizes="300px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </Link>
-              )
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. TEAM SPOTLIGHT (CIRCULAR SOLO FRAMES + PREV TEAM LINKS) */}
-      <section
-        id="team"
-        className="w-full py-24 lg:py-28 border-b border-white/15"
-      >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
-                Leadership &amp; Squad
-              </span>
-              <h2 className="display-xl text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-                Guided by {SITE_META.facultyAdvisor.name}. Driven by students.
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/team"
-                className="inline-flex items-center gap-2 border border-white/30 hover:border-[#FACC15] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#FACC15] transition-colors"
-              >
-                Current Squad
-              </Link>
-              <Link
-                href="/team?tab=past"
-                className="inline-flex items-center gap-2 border border-[#FACC15] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] hover:bg-[#FACC15] hover:text-black transition-colors"
-              >
-                Previous Teams (2022–25)
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
-            {CURRENT_SQUAD.map((member) => (
-              <div
-                key={member.name}
-                className="flex flex-col items-center text-center"
-              >
-                <div
-                  aria-hidden="true"
-                  className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-2 border-[#FACC15]/70 bg-zinc-950 flex items-center justify-center font-display text-[26px] font-bold text-white shadow-[0_0_24px_rgba(250,204,21,0.08)]"
-                >
-                  {member.initials}
-                </div>
-                <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
-                  {member.role}
-                </span>
-                <h3 className="mt-1 font-display text-[17px] font-bold text-white">
-                  {member.name}
-                </h3>
-                <p className="text-[12px] text-zinc-400 mt-0.5">
-                  {member.division}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 11. CONNECT WITH US (SKYLARK-INSPIRED CLEAN EDITORIAL CLOSING) */}
+      {/* 11. CONNECT WITH US */}
       <section id="connect" className="w-full py-24 lg:py-32">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-8 text-left">
@@ -616,7 +595,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      </div>
     </div>
   );
 }

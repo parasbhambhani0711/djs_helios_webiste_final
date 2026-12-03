@@ -91,9 +91,9 @@ function TeamPageInner() {
                   </p>
                 </div>
                 <p className="text-[14px] leading-[1.7] text-zinc-300">
-                  Guided by {SITE_META.facultyAdvisor.name}, our 45+ member
-                  interdisciplinary squad builds, tests, and races together each
-                  season.
+                  Guided by {SITE_META.facultyAdvisor.name}, our
+                  interdisciplinary student squad across six engineering
+                  divisions designs, fabricates, and tests together each season.
                 </p>
               </div>
               <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
