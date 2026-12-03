@@ -37,7 +37,7 @@ const SCROLL_SECTIONS = [
 const HOME_GALLERY_SHOWCASE = [
   { src: "/archive/esvc-2018-arch-car.jpg", alt: "2018 overall championship car at ESVC" },
   { src: "/archive/esvc-red-track-4k.jpg", alt: "Solar electric car dynamic run on track" },
-  { src: "/hall-of-fame/timeline/2026.jpg", alt: "SEVC 2026 solar electric vehicle" },
+  { src: "/hall-of-fame/timeline/2024&2025.jpg", alt: "DJS Helios 2024–25 competition car and trophies" },
 ];
 
 export default function Home() {

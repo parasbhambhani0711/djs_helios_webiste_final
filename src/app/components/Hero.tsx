@@ -17,7 +17,7 @@ const HERO_MEDIA = [
   },
   {
     src: "/gallery/seasons-reel.mp4",
-    poster: "/hall-of-fame/timeline/2026.jpg",
+    poster: "/hall-of-fame/timeline/2024&2025.jpg",
     label: "DJS Helios national season builds and podiums",
   },
   {
