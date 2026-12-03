@@ -130,29 +130,29 @@ export const STORY_CHAPTERS = [
     era: "2015 – 2017",
     title: "Mumbai's First Student-Built Solar Car",
     body: "Founded in 2015 at Dwarkadas J. Sanghvi College of Engineering, a small cohort of undergraduates set out to solve a challenge no team in Mumbai had attempted: designing and fabricating a solar-powered electric race car completely from scratch. On national debut at the Electric Solar Vehicle Championship 2017 against 137 teams, DJS Helios cleared every technical audit and dynamic test round, bringing home the Go Green Award and finishing runner-up in People's Choice.",
-    photo: "/hall-of-fame/timeline/2017.jpg",
-    photoAlt: "DJS Helios inaugural 2017 solar electric vehicle prototype",
+    photo: "/archive/first-prototype-2017.jpg",
+    photoAlt: "DJS Helios founders testing their inaugural 2017 rolling solar prototype",
   },
   {
     era: "2018 – 2019",
     title: "Dual National Champions Across India",
     body: "Building directly on track learnings from the debut season, the 2018 edition captured overall All India Rank 1 titles at both the Electric Solar Vehicle Championship and the Indo-Asian Solar Challenge simultaneously—sweeping Acceleration, Hill Climb, Design, Endurance, and Business Plan. In 2019, returning as defending champions against a 120-team grid, the team defended 1st place in Business Plan & Cost Report and took 2nd in Acceleration.",
-    photo: "/hall-of-fame/timeline/2018.png",
-    photoAlt: "DJS Helios 2018 dual national championship solar car",
+    photo: "/archive/champions-2018-trophies.jpg",
+    photoAlt: "DJS Helios 2018 championship squad holding overall trophies and winner check",
   },
   {
     era: "2022 – 2025",
-    title: "Return to Endurance & Coimbatore Podiums",
-    body: "Following the pandemic hiatus, DJS Helios returned at Electric Solar Vehicle Championship 3000 with upgraded solar encapsulation to win the Go Green – Future Award and 4th in Design prelims. In October 2024 at Bharat Solar Vehicle Challenge Season 1 in Coimbatore, the team placed 5th overall among 12 national contenders while winning 3rd All India in Cost Evaluation and 4th All India in Design Evaluation.",
-    photo: "/gallery/proof-1.jpeg",
-    photoAlt: "DJS Helios 2024–2025 squad alongside their solar electric vehicle",
+    title: "Return to Endurance, Coimbatore Podiums & ESVC 2025",
+    body: "Following the pandemic hiatus, DJS Helios returned at Electric Solar Vehicle Championship 3000 with upgraded solar encapsulation to win the Go Green – Future Award and 4th in Design prelims. In October 2024 at Bharat Solar Vehicle Challenge Season 1 in Coimbatore, the team placed 5th overall while winning 3rd All India in Cost Evaluation and 4th All India in Design Evaluation, followed by 6th Place at Electric Solar Vehicle Championship 2025.",
+    photo: "/archive/bsvc-2024-banner-squad.jpg",
+    photoAlt: "DJS Helios squad at Bharat Solar Vehicle Challenge in Coimbatore",
   },
   {
     era: "2026 – 2027",
-    title: "What Is Going On Now: Road to SEVC 2027",
-    body: "Inside our campus workshop today, six engineering divisions—Mechanical & Chassis, Suspension, Steering & Brakes, Powertrain, Electronics & Solar, Automation & Strategy, and Marketing & Management—are iterating on weight reduction, modular battery cooling, and reliable solar-electric strategy as we prepare full-scale development for SEVC 2027.",
-    photo: "/departments/chassis.png",
-    photoAlt: "DJS Helios students welding and assembling the spaceframe chassis in workshop",
+    title: "SEVC 2026 Rank 5 & Road to SEVC 2027",
+    body: "At Solar Electric Vehicle Championship (SEVC) 2026, our tubular chromoly prototype achieved All India Rank 5 in the Battery & Solar Electric Vehicle category alongside Vehicle Acceptance Protocol clearance and top-tier braking performance. Inside our workshop today, six divisions are iterating on aerodynamics, battery cooling, and efficiency for SEVC 2027.",
+    photo: "/archive/team-2025-26.jpg",
+    photoAlt: "DJS Helios Season 2025–26 team outside Dwarkadas J. Sanghvi College of Engineering",
   },
 ] as const;
 
@@ -270,19 +270,34 @@ export const DIVISIONS: SubsystemDivision[] = [
 
 export const EDITIONS: CompetitionEdition[] = [
   {
-    edition: "2024–26 Edition",
-    seasonTag: "Current Era",
-    competition: "Bharat Solar Vehicle Challenge & Electric Solar Vehicle Championship",
-    highlight: "5th Overall (Coimbatore 2024) · 3rd Cost Evaluation · 4th Design Evaluation",
+    edition: "2025–26 Edition",
+    seasonTag: "SEVC 2026",
+    competition: "Solar Electric Vehicle Championship 2026",
+    highlight: "All India Rank 5 (BEV/SEV) · VAP Clearance & Top-Tier Braking",
     summary:
-      "Engineered for an 80–100 kilometre combined solar and battery range at 50–55 km/h top speed, combining a 4.5 kilowatt Brushless DC hub motor, 48-volt 6.96 kilowatt-hour lithium iron phosphate battery pack, monocrystalline solar array, and custom STM32 control electronics.",
+      "Built on a 1-inch 1.6 mm tubular chromoly spaceframe with double-wishbone front suspension and a customized 48-volt battery architecture—securing 5th place overall nationally in the Battery & Solar Electric Vehicle category.",
+    highlights: [
+      "All India Rank 5 in the Battery & Solar Electric Vehicle category",
+      "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
+      "In-house SafeBlink, thermal cooling, and automated hazard electronics",
+    ],
+    photo: "/archive/sevc-2026-side.jpg",
+    photoAlt: "DJS Helios 2025–26 solar electric vehicle during SEVC 2026 track testing",
+  },
+  {
+    edition: "2024–25 Edition",
+    seasonTag: "BSVC & ESVC 25",
+    competition: "Bharat Solar Vehicle Challenge 2024 & ESVC 2025",
+    highlight: "5th Overall at BSVC 2024 (3rd Cost, 4th Design) · 6th Place at ESVC 2025",
+    summary:
+      "Competed in Coimbatore (October 2024) securing All India Rank 3 in Cost Evaluation, Rank 4 in Design Evaluation, and 5th overall, followed by 6th place at Electric Solar Vehicle Championship 2025.",
     highlights: [
       "All India Rank 3 in Cost Evaluation and Rank 4 in Design Evaluation (2024)",
-      "Double-wishbone front and swing-arm rear suspension with 5.7 m braking distance",
-      "In-house SafeBlink, thermal cooling, and automated hazard circuit boards",
+      "6th Place overall at Electric Solar Vehicle Championship 2025",
+      "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
     photo: "/hall-of-fame/timeline/2026.jpg",
-    photoAlt: "DJS Helios 2024–26 solar electric vehicle edition on display",
+    photoAlt: "DJS Helios 2024–25 solar electric vehicle edition on competition display",
   },
   {
     edition: "2022–23 Edition",
@@ -394,9 +409,9 @@ export const CURRENT_SQUAD: TeamMember[] = [
 export const PAST_COHORTS: PastCohort[] = [
   {
     season: "Academic Year 2024–2025",
-    achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design)",
-    groupPhoto: "/gallery/proof-1.jpeg",
-    groupPhotoAlt: "DJS Helios 2024–2025 squad standing with the solar electric vehicle",
+    achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design) & ESVC 2025 6th Place",
+    groupPhoto: "/archive/bsvc-2024-banner-squad.jpg",
+    groupPhotoAlt: "DJS Helios 2024–2025 squad at Bharat Solar Vehicle Challenge in Coimbatore",
     members: [
       { name: "Rupesh Bag", detail: "Mechanical Engineering · 4th Year" },
       { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 4th Year" },
@@ -410,8 +425,8 @@ export const PAST_COHORTS: PastCohort[] = [
   {
     season: "Academic Year 2023–2024",
     achievement: "Vehicle Design & Fabrication Cohort",
-    groupPhoto: "/hall-of-fame/timeline/2019.jpg",
-    groupPhotoAlt: "DJS Helios 2023–2024 engineering cohort on track",
+    groupPhoto: "/archive/team-red-jackets-2025.jpg",
+    groupPhotoAlt: "DJS Helios 2023–2024 engineering cohort in team jackets on track",
     members: [
       { name: "Yash Sharma", detail: "Mechanical Engineering · 3rd Year" },
       { name: "Rishab Panchal", detail: "Mechanical Engineering · 3rd Year" },

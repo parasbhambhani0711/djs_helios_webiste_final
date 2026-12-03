@@ -77,16 +77,34 @@ function TeamPageInner() {
           className="w-full py-20 lg:py-24"
         >
           <div className="max-w-[1160px] mx-auto px-5 sm:px-7 space-y-16">
-            <div className="border-l-2 border-[#FACC15] pl-6 text-left">
-              <span className="section-eyebrow text-[#FACC15]">
-                {SITE_META.facultyAdvisor.role}
-              </span>
-              <h2 className="mt-1.5 font-display text-[28px] font-bold text-white">
-                {SITE_META.facultyAdvisor.name}
-              </h2>
-              <p className="mt-1 text-[15px] text-zinc-400">
-                {SITE_META.facultyAdvisor.department}
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-white/15 pb-14">
+              <div className="lg:col-span-5 text-left space-y-5">
+                <div className="border-l-2 border-[#FACC15] pl-6">
+                  <span className="section-eyebrow text-[#FACC15]">
+                    {SITE_META.facultyAdvisor.role}
+                  </span>
+                  <h2 className="mt-1.5 font-display text-[28px] font-bold text-white">
+                    {SITE_META.facultyAdvisor.name}
+                  </h2>
+                  <p className="mt-1 text-[15px] text-zinc-400">
+                    {SITE_META.facultyAdvisor.department}
+                  </p>
+                </div>
+                <p className="text-[14px] leading-[1.7] text-zinc-300">
+                  Guided by {SITE_META.facultyAdvisor.name}, our 45+ member
+                  interdisciplinary squad builds, tests, and races together each
+                  season.
+                </p>
+              </div>
+              <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
+                <Image
+                  src="/archive/team-2025-26.jpg"
+                  alt="DJS Helios Season 2025–26 full squad outside Dwarkadas J. Sanghvi College of Engineering"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             <div>

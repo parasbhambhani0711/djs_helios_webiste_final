@@ -36,20 +36,20 @@ const SCROLL_SECTIONS = [
 
 const ABOUT_COLLAGE = [
   {
-    src: "/gallery/proof-1.jpeg",
-    alt: "DJS Helios students beside their solar electric vehicle",
+    src: "/archive/team-2025-26.jpg",
+    alt: "DJS Helios Season 2025–26 team outside Dwarkadas J. Sanghvi College of Engineering",
   },
   {
-    src: "/departments/chassis.png",
-    alt: "Chromoly spaceframe assembly inside the DJS Helios workshop",
+    src: "/archive/workshop-welding-sparks.jpg",
+    alt: "Chromoly spaceframe welding inside the DJS Helios workshop",
   },
   {
-    src: "/gallery/proof-3.jpeg",
-    alt: "Solar car pit lane inspection before track endurance trials",
+    src: "/archive/sevc-2026-side.jpg",
+    alt: "DJS Helios solar car #11 competing on track at SEVC 2026",
   },
   {
-    src: "/hall-of-fame/timeline/2018.png",
-    alt: "DJS Helios championship solar car on the competition grid",
+    src: "/archive/champions-2018-trophies.jpg",
+    alt: "DJS Helios 2018 championship squad holding overall national trophies",
   },
 ];
 
