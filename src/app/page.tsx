@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Award, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import Hero from "./components/Hero";
 import CountUpStat from "./components/CountUpStat";
 import ScrollSectionNav from "./components/ScrollSectionNav";
+import AchievementsScrollSection from "./components/AchievementsScrollSection";
 import {
   COUNT_UP_STATS,
   CURRENT_SQUAD,
@@ -265,130 +266,101 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. OUR ACHIEVEMENTS — FULL-WIDTH THIN VERTICAL STACKS + BOX-FREE TEXT LINK */}
-      <section
-        id="achievements"
-        className="w-full py-24 lg:py-28 border-b border-white/15"
-      >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div className="text-left max-w-2xl">
-              <span className="section-eyebrow italic text-zinc-400 block mb-1">
-                Our Achievements
-              </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-                National Track Record
-              </h2>
-            </div>
+      {/* 6. OUR ACHIEVEMENTS — IMG 2 STICKY LEFT STEPPER + UP-SCROLLING FRAMES */}
+      <AchievementsScrollSection />
 
-            <Link
-              href="/legacy-achievements"
-              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1 transition-colors shrink-0 self-start sm:self-end"
-            >
-              View All Achievements
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="border-t border-white/15 divide-y divide-white/15">
-            {EDITIONS.map((item, idx) => (
-              <motion.article
-                key={item.edition}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
-                className="py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center hover:bg-white/[0.025] transition-colors px-2 -mx-2"
-              >
-                <div className="lg:col-span-3 text-left">
-                  <span className="font-display italic text-[26px] font-bold text-white block leading-none">
-                    {item.edition}
-                  </span>
-                  <span className="mt-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                    {item.competition}
-                  </span>
-                </div>
-
-                <div className="lg:col-span-6 text-left">
-                  <h3 className="inline-flex items-center gap-2 font-display text-[18px] font-bold text-[#FACC15]">
-                    <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{item.highlight}</span>
-                  </h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.6] text-zinc-300">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-3">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 frame-chamfer">
-                    <Image
-                      src={item.photo}
-                      alt={item.photoAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. GALLERY (CHAMFERED TALL FRAMES, NO TEXT OVERLAYS) */}
+      {/* 7. GALLERY — IMG 1 ASYMMETRIC 1+2 SHOWCASE + SPEED-TICK CORNERS (NO NAMES OVERLAY) */}
       <section
         id="gallery"
-        className="w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
+        className="w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="text-left">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <div className="text-left mb-10">
             <span className="section-eyebrow italic text-zinc-400 block mb-1">
               Visual Archive
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-              Workshop &amp; <span className="text-[#FACC15]">Track Frames</span>
+            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
+              Gallery
             </h2>
           </div>
 
-          <Link
-            href="/gallery"
-            className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
-          >
-            View Year-Wise Gallery
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+          <div className="relative">
+            {/* Top-left & bottom-right motorsport speed-tick corner accents (img 1) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:flex items-center gap-2 absolute -top-4 -left-4 z-10"
+            >
+              <span className="h-3 w-16 speed-ticks" />
+              <span className="h-3 w-4 bg-[#FACC15] slant-photo" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:flex items-center gap-2 absolute -bottom-4 -right-4 z-10"
+            >
+              <span className="h-3 w-4 bg-[#FACC15] slant-photo" />
+              <span className="h-3 w-20 speed-ticks" />
+            </div>
 
-        <div className="relative w-full overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-black to-transparent z-10"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-black to-transparent z-10"
-          />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              {/* Large Tall Left Feature Frame */}
+              <Link
+                href="/gallery"
+                aria-label="Open full year-wise gallery"
+                className="group lg:col-span-7 relative min-h-[340px] sm:min-h-[480px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+              >
+                <Image
+                  src={HOME_GALLERY_SHOWCASE[0].src}
+                  alt={HOME_GALLERY_SHOWCASE[0].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </Link>
 
-          <div className="animate-marquee-gallery">
-            {[...HOME_GALLERY_SHOWCASE, ...HOME_GALLERY_SHOWCASE].map(
-              (item, idx) => (
+              {/* Two Stacked Frames Right */}
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
                 <Link
-                  key={`${item.src}-${idx}`}
                   href="/gallery"
-                  aria-label="Open full year-wise gallery"
-                  className="group relative w-[250px] sm:w-[290px] h-[390px] sm:h-[460px] shrink-0 overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors mr-5 block"
+                  aria-label="Open workshop builds in gallery"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[230px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
                 >
                   <Image
-                    src={item.src}
-                    alt={item.alt}
+                    src={HOME_GALLERY_SHOWCASE[3].src}
+                    alt={HOME_GALLERY_SHOWCASE[3].alt}
                     fill
-                    sizes="300px"
+                    sizes="(max-width: 1024px) 50vw, 40vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </Link>
-              )
-            )}
+                <Link
+                  href="/gallery"
+                  aria-label="Open track & trophy archive in gallery"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[230px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                >
+                  <Image
+                    src={HOME_GALLERY_SHOWCASE[5].src}
+                    alt={HOME_GALLERY_SHOWCASE[5].alt}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 40vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Link
+              href="/gallery"
+              className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
+            >
+              View Year-Wise Gallery
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <p className="text-[14px] text-zinc-400 max-w-md text-left">
+              Explore all track runs, workshop fabrication, and podium moments
+              organized season by season from 2017 to 2027.
+            </p>
           </div>
         </div>
       </section>
