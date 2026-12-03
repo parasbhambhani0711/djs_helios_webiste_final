@@ -9,6 +9,7 @@ import {
   FACULTY_ADVISORS,
   TeamMember,
 } from "@/data/teamData";
+import SubpageHeader from "../components/SubpageHeader";
 
 export default function TeamPage() {
   const [activeTab, setActiveTab] = useState<"current" | "past">("current");
@@ -52,31 +53,18 @@ export default function TeamPage() {
   };
 
   return (
-    <div className="min-h-screen bg-helios-dark pt-24 pb-20 relative overflow-hidden">
-      {/* Ambient Lighting */}
-      <div className="absolute top-24 left-1/3 -translate-x-1/2 w-[600px] h-[400px] bg-amber-500/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/2 right-10 w-[450px] h-[450px] bg-emerald-500/10 blur-[160px] pointer-events-none" />
+    <div className="min-h-screen bg-[#070B14] pb-20 relative overflow-x-hidden">
+      <SubpageHeader
+        label="04 / TEAM & ALUMNI"
+        title="The Minds Behind"
+        highlight="DJS Helios"
+        description="Meet the 45+ engineers, division leads, faculty mentors, and alumni of Dwarkadas J. Sanghvi College of Engineering."
+      />
 
-      {/* Hero Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold tracking-widest uppercase inline-block mb-4">
-            People & Culture
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight uppercase">
-            The Minds Behind <span className="text-amber-400">DJS Helios</span>
-          </h1>
-          <p className="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mt-4">
-            Meet the 45+ passionate engineers, leaders, and alumni of Dwarkadas J. Sanghvi College of Engineering pushing the limits of clean mobility.
-          </p>
-        </motion.div>
-
+      {/* Tab Switcher */}
+      <section className="max-w-[1240px] mx-auto px-6 lg:px-16 pt-10 pb-10 relative z-10">
         {/* Primary Tab Switcher: Current Team vs Past Team */}
-        <div className="inline-flex p-1.5 rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl mt-10 shadow-2xl">
+        <div className="inline-flex p-1.5 rounded-[12px] bg-[#0E1626] border border-[#1B2A44]">
           <button
             onClick={() => setActiveTab("current")}
             className={`px-6 sm:px-8 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${

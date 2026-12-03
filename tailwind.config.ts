@@ -11,18 +11,23 @@ const config: Config = {
     extend: {
       colors: {
         helios: {
-          midnight: '#061521',     /* Midnight - Base Background */
-          navy: '#0B1F33',         /* Navy - Card Surface */
-          deepgreen: '#145A46',    /* Deep Green - High Contrast Accent */
-          energygreen: '#1E7A5A',  /* Energy Green - Secondary Accent / Badges */
-          amber: '#F2B84B',        /* Solar Amber - Primary Accent */
-          white: '#F8FAF8',        /* White - Primary Text */
-          coolgrey: '#AAB8B2',     /* Cool Grey - Muted Text & Borders */
+          midnight: '#070B14',
+          navy: '#0E1626',
+          deepgreen: '#1B2A44',
+          energygreen: '#2EE59D',
+          amber: '#FFC933',
+          white: '#FFFFFF',
+          coolgrey: '#9AA9C0',
         },
-      },
-      boxShadow: {
-        'amber-glow': '0 0 30px rgba(242, 184, 75, 0.3)',
-        'green-glow': '0 0 30px rgba(30, 122, 90, 0.3)',
+        solar: {
+          bg: '#070B14',
+          surface: '#0E1626',
+          border: '#1B2A44',
+          yellow: '#FFC933',
+          green: '#2EE59D',
+          heading: '#FFFFFF',
+          body: '#9AA9C0',
+        },
       },
     },
   },

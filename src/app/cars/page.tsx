@@ -5,37 +5,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { HELIOS_CARS } from "@/data/carsData";
+import SubpageHeader from "../components/SubpageHeader";
 
 export default function CarsPage() {
   const [selectedCarId, setSelectedCarId] = useState(HELIOS_CARS[0].id);
   const currentCar = HELIOS_CARS.find((c) => c.id === selectedCarId) || HELIOS_CARS[0];
 
   return (
-    <div className="min-h-screen bg-helios-dark pt-24 pb-20 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-amber-500/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/2 right-10 w-[450px] h-[450px] bg-emerald-500/10 blur-[160px] pointer-events-none" />
+    <div className="min-h-screen bg-[#070B14] pb-20 relative overflow-x-hidden">
+      <SubpageHeader
+        label="02 / VEHICLES"
+        title="The Helios"
+        highlight="Fleet"
+        description="From our founding 2017 prototype to the championship-winning Merlin and the next-generation Helios 3.0, explore a decade of solar-electric engineering."
+      />
 
-      {/* Hero Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <span className="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold tracking-widest uppercase inline-block mb-4">
-            Vehicle Lineup & Prototyping
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight uppercase">
-            The <span className="text-amber-400">Helios Fleet</span>
-          </h1>
-          <p className="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed mt-4">
-            From our founding 2017 prototype to the championship-winning Merlin and the next-generation Helios 3.0, discover a decade of aerodynamic and solar innovation.
-          </p>
-        </motion.div>
-
+      {/* Vehicle Selector */}
+      <section className="max-w-[1240px] mx-auto px-6 lg:px-16 pt-12 pb-12 relative z-10">
         {/* Vehicle Selector Tabs */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mt-10">
+        <div className="flex items-center justify-start gap-2 sm:gap-3 flex-wrap">
           {HELIOS_CARS.map((car) => {
             const isSelected = car.id === selectedCarId;
             return (

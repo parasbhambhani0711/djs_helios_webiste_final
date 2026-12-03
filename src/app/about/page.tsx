@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import About from "../components/About";
+import SubpageHeader from "../components/SubpageHeader";
 
 export default function AboutPage() {
   const values = [
@@ -39,28 +40,16 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-helios-dark pt-24 pb-20 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-amber-500/10 blur-[180px] pointer-events-none" />
-      <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-emerald-500/10 blur-[160px] pointer-events-none" />
+    <div className="min-h-screen bg-[#070B14] pb-20 relative overflow-x-hidden">
+      <SubpageHeader
+        label="01 / ABOUT"
+        title="Pioneering Solar Mobility"
+        highlight="Since 2015"
+        description="DJS Helios is the official student-run Electric Solar Vehicle Team of Dwarkadas J. Sanghvi College of Engineering (DJSCE), Mumbai."
+      />
 
       {/* Page Hero Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold tracking-widest uppercase inline-block mb-4">
-            About DJS Helios
-          </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight uppercase">
-            Pioneering <span className="text-amber-400">Solar Mobility</span> Since 2015
-          </h1>
-          <p className="text-slate-300 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed mt-6">
-            DJS Helios is the official student-run Electric Solar Vehicle Team of Dwarkadas J. Sanghvi College of Engineering (DJSCE), Mumbai. We design, simulate, and manufacture race-winning electric solar vehicles to raise awareness of sustainable transportation.
-          </p>
-        </motion.div>
+      <section className="max-w-[1240px] mx-auto px-6 lg:px-16 pt-12 pb-16 relative z-10">
 
         {/* Quick Numbers Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 max-w-4xl mx-auto">

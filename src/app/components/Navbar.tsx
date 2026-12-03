@@ -29,7 +29,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-3 py-3 md:px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-2xl bg-black/70 backdrop-blur-xl border border-white/10 shadow-2xl transition-all">
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-xl bg-[#0C1B2A]/90 backdrop-blur-xl border border-[#162C42] transition-all">
         
         {/* Brand / Logo */}
         <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
@@ -49,7 +49,7 @@ export default function Navbar() {
             <span className="font-extrabold text-white text-xs sm:text-sm tracking-[0.2em] uppercase">
               DJS
             </span>
-            <span className="font-black text-amber-400 text-base sm:text-lg tracking-[0.12em] uppercase mt-0.5 group-hover:text-amber-300 transition-colors">
+            <span className="font-black text-[#B6F23A] text-base sm:text-lg tracking-[0.12em] uppercase mt-0.5 group-hover:text-[#C8F668] transition-colors">
               HELIOS
             </span>
           </div>
@@ -106,7 +106,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-2">
           <Link
             href="/contact"
-            className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-helios-midnight font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-amber-500/30 active:scale-95"
+            className="px-4 py-2 rounded-lg bg-[#B6F23A] hover:bg-[#C8F668] text-[#06101A] font-bold text-xs uppercase tracking-wider transition-colors"
           >
             Get In Touch
           </Link>
@@ -136,7 +136,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mt-2 p-5 rounded-2xl bg-black/95 backdrop-blur-2xl border border-white/10 flex flex-col gap-2 shadow-2xl"
+            className="md:hidden mt-2 p-5 rounded-xl bg-[#0C1B2A]/95 backdrop-blur-2xl border border-[#162C42] flex flex-col gap-2"
           >
             {navLinks.map((link) => {
               const active = isActive(link.href);

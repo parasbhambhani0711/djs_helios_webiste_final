@@ -1,31 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Orbitron } from "next/font/google";
-import Navbar from "./components/Navbar";
+import { Space_Grotesk, Inter, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-// Official DJS Helios Brand Typography
-const orbitron = Orbitron({
-  variable: "--font-helios",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "DJS Helios | Official Electric Solar Vehicle Team",
-  description: "Official Electric Solar Car Team of DJSCE Mumbai. Dual ESVC & IASC Champions.",
+  title: "DJS Helios | Official Solar EV Team",
+  description:
+    "Official solar EV committee of Dwarkadas J. Sanghvi College of Engineering, Mumbai.",
   icons: {
-    icon: "/helios-logo.jpg",
+    icon: "/placeholders/logo.svg",
   },
 };
 
@@ -43,14 +52,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} h-full antialiased scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${barlowCondensed.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative bg-helios-midnight text-helios-white selection:bg-helios-amber selection:text-helios-midnight">
-        <Navbar />
-        <main className="flex-1 w-full flex flex-col">
-          {children}
-        </main>
-        <Footer />
+      <body className="min-h-full flex flex-col relative bg-[#070B14] text-[#9AA9C0] selection:bg-[#FFC933] selection:text-[#070B14]">
+        <MotionConfig reducedMotion="user">
+          <ScrollProgress />
+          <main className="flex-1 w-full flex flex-col">{children}</main>
+          <Footer />
+        </MotionConfig>
       </body>
     </html>
   );
