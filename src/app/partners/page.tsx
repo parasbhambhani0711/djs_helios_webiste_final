@@ -110,22 +110,22 @@ export default function PartnersPage() {
             <span className="section-eyebrow text-[#FACC15] block mb-8 text-left">
               Our Sponsors
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-10 gap-x-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-12 gap-x-8">
               {PARTNERS.map((p) => (
                 <div
                   key={p.name}
                   className="flex flex-col items-center justify-center text-center"
                 >
-                  <div className="h-14 flex items-center justify-center mb-3">
+                  <div className="h-20 flex items-center justify-center mb-4">
                     <Image
                       src={p.logo}
                       alt={p.name}
-                      width={160}
-                      height={52}
-                      className="max-h-12 w-auto object-contain"
+                      width={220}
+                      height={84}
+                      className="max-h-20 w-auto object-contain"
                     />
                   </div>
-                  <span className="font-display text-[14px] font-bold uppercase tracking-[0.12em] text-zinc-200">
+                  <span className="font-display italic text-[17px] font-bold uppercase tracking-[0.12em] text-white">
                     {p.name}
                   </span>
                 </div>

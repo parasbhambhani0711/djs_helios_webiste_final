@@ -55,16 +55,20 @@ export default function StickyNav() {
           <Link
             href="/"
             aria-label="DJS Helios Home"
-            className="inline-flex items-center py-1 transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-3 py-1 transition-opacity hover:opacity-90"
           >
             <Image
-              src="/helios-logo.png"
-              alt="DJS Helios Solar Electric Vehicle Team"
-              width={154}
-              height={68}
+              src="/helios-icon.png"
+              alt="DJS Helios solar car emblem"
+              width={48}
+              height={46}
               priority
-              className="h-11 sm:h-12 w-auto object-contain"
+              className="h-11 w-11 object-contain"
             />
+            <span className="font-display italic font-bold uppercase text-[20px] sm:text-[22px] tracking-[0.04em] leading-none">
+              <span className="text-white">DJS</span>{" "}
+              <span className="text-[#FACC15]">Helios</span>
+            </span>
           </Link>
 
           <div className="flex items-center gap-3">
@@ -105,13 +109,19 @@ export default function StickyNav() {
           >
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                <Image
-                  src="/helios-logo.png"
-                  alt="DJS Helios"
-                  width={130}
-                  height={56}
-                  className="h-10 w-auto object-contain"
-                />
+                <div className="inline-flex items-center gap-2.5">
+                  <Image
+                    src="/helios-icon.png"
+                    alt="DJS Helios"
+                    width={40}
+                    height={38}
+                    className="h-9 w-9 object-contain"
+                  />
+                  <span className="font-display italic font-bold uppercase text-[18px] tracking-[0.04em]">
+                    <span className="text-white">DJS</span>{" "}
+                    <span className="text-[#FACC15]">Helios</span>
+                  </span>
+                </div>
                 <button
                   ref={closeBtnRef}
                   type="button"

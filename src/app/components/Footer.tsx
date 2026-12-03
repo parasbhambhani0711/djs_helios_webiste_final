@@ -19,14 +19,18 @@ export default function Footer() {
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="inline-flex items-center">
+            <Link href="/" className="inline-flex items-center gap-3">
               <Image
-                src="/helios-logo.png"
-                alt="DJS Helios logo"
-                width={148}
-                height={65}
-                className="h-11 w-auto object-contain"
+                src="/helios-icon.png"
+                alt="DJS Helios solar car emblem"
+                width={44}
+                height={42}
+                className="h-10 w-10 object-contain"
               />
+              <span className="font-display italic font-bold uppercase text-[19px] tracking-[0.04em]">
+                <span className="text-white">DJS</span>{" "}
+                <span className="text-[#FACC15]">Helios</span>
+              </span>
             </Link>
             <p className="text-[14px] leading-relaxed text-zinc-400 max-w-md">
               Official student-run solar electric vehicle team of{" "}

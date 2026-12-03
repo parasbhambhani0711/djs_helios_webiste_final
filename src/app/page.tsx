@@ -35,14 +35,8 @@ const SCROLL_SECTIONS = [
 
 const HOME_GALLERY_SHOWCASE = [
   { src: "/archive/esvc-2018-arch-car.jpg", alt: "2018 overall championship car at ESVC" },
-  { src: "/gallery/trophy-2.jpeg", alt: "National endurance and podium trophies" },
-  { src: "/departments/ssb.jpg", alt: "Double-wishbone front suspension and coilover damper" },
   { src: "/archive/esvc-red-track-4k.jpg", alt: "Solar electric car dynamic run on track" },
-  { src: "/gallery/cleared-sticker.jpeg", alt: "Technical scrutineering pass sticker" },
   { src: "/hall-of-fame/timeline/2026.jpg", alt: "SEVC 2026 solar electric vehicle" },
-  { src: "/archive/team-2025-26.jpg", alt: "DJS Helios Season 2025–26 team" },
-  { src: "/hall-of-fame/timeline/2024&2025.jpg", alt: "2024–25 competition solar car with trophies" },
-  { src: "/gallery/trophy-1.jpeg", alt: "2018 championship trophy" },
 ];
 
 export default function Home() {
@@ -52,15 +46,15 @@ export default function Home() {
     <div className="w-full flex flex-col text-white">
       <ScrollSectionNav sections={SCROLL_SECTIONS} />
 
-      {/* 1. CENTERED HERO WITH LIGHTER RACE/CAR VIDEO */}
+      {/* 1. CENTERED/ASYMMETRIC HERO WITH CONSTANT TEXT & HIGH-RES MEDIA SWITCHER */}
       <Hero />
 
-      {/* 2. ABOUT US + 1+2 ASYMMETRIC FEATURE GRID (PDKART-INSPIRED) */}
+      {/* 2. ABOUT US — STAGGERED SLANTED TEAM PHOTOS SHIFTED RIGHT */}
       <section
         id="about-us"
-        className="relative w-full py-24 lg:py-32 border-b border-white/15"
+        className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,38 +92,33 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* 1 Large Featured Frame + 2 Stacked Frames */}
-          <div className="lg:col-span-7 grid grid-cols-12 gap-4 items-stretch">
-            <div className="col-span-12 sm:col-span-7 relative min-h-[280px] sm:min-h-[380px] overflow-hidden bg-zinc-950 frame-chamfer border-b-2 border-[#FACC15]">
-              <Image
-                src="/archive/esvc-red-track-4k.jpg"
-                alt="DJS Helios solar electric race car competing on track"
-                fill
-                sizes="(max-width: 1024px) 100vw, 36vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-3 h-2 w-14 speed-ticks"
-              />
-            </div>
-
-            <div className="col-span-12 sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 gap-4">
-              <div className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-zinc-950 frame-chamfer">
+          {/* Loose Slanted Up-and-Down 3 Team Photos Shifted Cleanly Right */}
+          <div className="lg:col-span-7 lg:pl-12 pt-4 pb-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-5 items-center">
+              <div className="relative aspect-[3/4] -translate-y-4 -rotate-3 overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.75)]">
                 <Image
                   src="/archive/team-2025-26.jpg"
                   alt="DJS Helios Season 2025–26 full squad"
                   fill
-                  sizes="(max-width: 1024px) 50vw, 24vw"
+                  sizes="(max-width: 1024px) 33vw, 20vw"
                   className="object-cover"
                 />
               </div>
-              <div className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-zinc-950 frame-chamfer">
+              <div className="relative aspect-[3/4] translate-y-6 rotate-2 overflow-hidden bg-zinc-950 border border-[#FACC15]/70 shadow-[0_24px_50px_rgba(0,0,0,0.85)] z-10">
                 <Image
                   src="/archive/champions-2018-trophies.jpg"
-                  alt="DJS Helios 2018 overall national championship sweep"
+                  alt="DJS Helios 2018 championship squad holding overall trophies and solar car"
                   fill
-                  sizes="(max-width: 1024px) 50vw, 24vw"
+                  sizes="(max-width: 1024px) 33vw, 22vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[3/4] -translate-y-3 rotate-3 overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.75)]">
+                <Image
+                  src="/archive/team-red-jackets-2025.jpg"
+                  alt="DJS Helios squad on track wearing racing team jackets"
+                  fill
+                  sizes="(max-width: 1024px) 33vw, 20vw"
                   className="object-cover"
                 />
               </div>
@@ -138,7 +127,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. OUR CARS — SLANTED PARALLELOGRAM FRAMES + ANGLED SOLAR-YELLOW NAMEPLATES */}
+      {/* 3. OUR FLEET — EQUAL HEIGHT & WIDTH BOXES + HIGH-QUALITY IMAGES */}
       <section
         id="our-cars"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -163,7 +152,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {featuredCars.map((car, idx) => (
               <motion.article
                 key={car.edition}
@@ -171,11 +160,10 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-                className="group flex flex-col text-left"
+                className="group h-full flex flex-col justify-between text-left border border-white/15 bg-black/60 hover:border-[#FACC15] transition-colors"
               >
-                {/* Seamless Aligned Parallelogram Frame + Yellow Nameplate (Screenshot 2) */}
-                <div className="relative overflow-hidden slant-photo bg-zinc-950">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden">
+                <div>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
                     <Image
                       src={car.photo}
                       alt={car.photoAlt}
@@ -184,26 +172,28 @@ export default function Home() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="bg-[#FACC15] text-black px-5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="font-display italic font-bold text-[15px] uppercase tracking-[0.04em]">
+                  <div className="bg-[#FACC15] text-black px-4 py-2 flex items-center justify-between gap-2">
+                    <span className="font-display italic font-bold text-[14px] uppercase tracking-[0.04em]">
                       {car.edition}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.1em] opacity-85">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.1em]">
                       {car.seasonTag}
                     </span>
                   </div>
+                  <div className="p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 line-clamp-1">
+                      {car.competition}
+                    </p>
+                    <p className="mt-2 text-[14px] leading-[1.55] text-zinc-400 line-clamp-3">
+                      {car.summary}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-4 px-1">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-zinc-300">
-                    {car.competition}
-                  </p>
-                  <p className="mt-2 text-[14px] leading-[1.6] text-zinc-400">
-                    {car.summary}
-                  </p>
+                <div className="px-4 pb-4 pt-2">
                   <Link
                     href="/cars"
-                    className="mt-3 inline-flex items-center gap-1.5 font-display italic text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] group-hover:translate-x-1 transition-transform"
+                    className="inline-flex items-center gap-1.5 font-display italic text-[12px] font-bold uppercase tracking-[0.12em] text-[#FACC15] group-hover:translate-x-1 transition-transform"
                   >
                     <span aria-hidden="true">&gt;&gt;&gt;</span> Edition Details
                   </Link>
@@ -214,7 +204,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. VISION & SEVC 2027 (OPEN BOXLESS EDITORIAL STATEMENT) */}
+      {/* 4. VISION & SEVC 2027 */}
       <section
         id="vision"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -246,12 +236,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. MOVING COUNT-UP NUMBERS */}
+      {/* 5. BY THE NUMBERS (NAMED SECTION + SCROLL-TRIGGERED MOVING COUNT-UP) */}
       <section
         id="numbers"
-        className="w-full py-20 lg:py-24 border-b border-white/15"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <div className="text-left mb-12">
+            <span className="section-eyebrow italic text-zinc-400 block mb-1">
+              Team Metrics
+            </span>
+            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
+              By The Numbers
+            </h2>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
             {COUNT_UP_STATS.map((stat) => (
               <CountUpStat
@@ -266,10 +265,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. OUR ACHIEVEMENTS — IMG 2 STICKY LEFT STEPPER + UP-SCROLLING FRAMES */}
+      {/* 6. OUR ACHIEVEMENTS — UP-SCROLLING FRAMED MILESTONES */}
       <AchievementsScrollSection />
 
-      {/* 7. GALLERY — IMG 1 ASYMMETRIC 1+2 SHOWCASE + AMBIENT GLOW + HALFTONE CORNERS */}
+      {/* 7. GALLERY — FULL-WIDTH TALL 1+2 SHOWCASE WITH AMBIENT SOLAR LIGHTING */}
       <section
         id="gallery"
         className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
@@ -279,41 +278,49 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 ambient-solar-glow"
         />
 
-        <div className="relative max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="text-left mb-12">
-            <span className="section-eyebrow italic text-zinc-400 block mb-1">
-              Visual Archive
-            </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
-              Gallery
-            </h2>
+        <div className="relative max-w-[1400px] mx-auto px-4 sm:px-8">
+          <div className="max-w-[1160px] mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="text-left">
+              <span className="section-eyebrow italic text-zinc-400 block mb-1">
+                Visual Archive
+              </span>
+              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-[#FACC15]">
+                Gallery
+              </h2>
+            </div>
+
+            <Link
+              href="/gallery"
+              className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
+            >
+              View Year-Wise Gallery
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="relative">
-            {/* Top-left & bottom-right halftone dots + speed-tick chevron accents (img 1) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-5 -left-6 z-10"
+              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-5 left-0 z-10"
             >
               <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
               <span className="h-4 w-16 speed-ticks" />
-              <span className="h-5 w-14 halftone-dots" />
+              <span className="h-5 w-16 halftone-dots" />
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -bottom-5 -right-6 z-10"
+              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -bottom-5 right-0 z-10"
             >
               <span className="h-5 w-16 halftone-dots" />
               <span className="h-4 w-20 speed-ticks" />
               <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
-              {/* Large Tall Left Feature Frame */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch shadow-[0_28px_90px_rgba(0,0,0,0.85)]">
               <Link
                 href="/gallery"
                 aria-label="Open full year-wise gallery"
-                className="group lg:col-span-7 relative min-h-[340px] sm:min-h-[480px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
+                className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[600px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
               >
                 <Image
                   src={HOME_GALLERY_SHOWCASE[0].src}
@@ -324,55 +331,40 @@ export default function Home() {
                 />
               </Link>
 
-              {/* Two Stacked Frames Right */}
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
                 <Link
                   href="/gallery"
-                  aria-label="Open workshop builds in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[232px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  aria-label="Open track runs in gallery"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
                 >
                   <Image
-                    src={HOME_GALLERY_SHOWCASE[3].src}
-                    alt={HOME_GALLERY_SHOWCASE[3].alt}
+                    src={HOME_GALLERY_SHOWCASE[1].src}
+                    alt={HOME_GALLERY_SHOWCASE[1].alt}
                     fill
-                    sizes="(max-width: 1024px) 50vw, 40vw"
+                    sizes="(max-width: 1024px) 50vw, 42vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </Link>
                 <Link
                   href="/gallery"
-                  aria-label="Open track & trophy archive in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[232px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  aria-label="Open SEVC gallery archive"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
                 >
                   <Image
-                    src={HOME_GALLERY_SHOWCASE[5].src}
-                    alt={HOME_GALLERY_SHOWCASE[5].alt}
+                    src={HOME_GALLERY_SHOWCASE[2].src}
+                    alt={HOME_GALLERY_SHOWCASE[2].alt}
                     fill
-                    sizes="(max-width: 1024px) 50vw, 40vw"
+                    sizes="(max-width: 1024px) 50vw, 42vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </Link>
               </div>
             </div>
           </div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-6">
-            <Link
-              href="/gallery"
-              className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
-            >
-              View Year-Wise Gallery
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <p className="text-[14px] text-zinc-400 max-w-md text-left">
-              Explore all track runs, workshop fabrication, and podium moments
-              organized season by season from 2017 to 2027.
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* 8. ENGINEERING DEPARTMENTS */}
+      {/* 8. ENGINEERING DEPARTMENTS (RELEVANT HARDWARE & TEAM IMAGERY) */}
       <section
         id="departments"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -424,7 +416,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. CURRENT TEAM (CIRCULAR SOLO FRAMES + MOTORSPORT NUMBERS + CORNER ARROWS) */}
+      {/* 9. CURRENT TEAM (CLEAN CIRCLES · NO EXTRA LINES BELOW NAME) */}
       <section
         id="team"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -484,26 +476,23 @@ export default function Home() {
                 <h3 className="mt-1 font-display text-[17px] font-bold text-white">
                   {member.name}
                 </h3>
-                <p className="text-[12px] text-zinc-400 mt-0.5">
-                  {member.division}
-                </p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 10. SPONSORS ABOVE CONNECT WITH US */}
+      {/* 10. SPONSORS — TALLER SECTION + ZOOMED LOGOS & NAMES */}
       <section
         id="sponsors"
-        className="w-full py-20 lg:py-24 border-b border-white/15 overflow-hidden"
+        className="w-full py-28 lg:py-36 border-b border-white/15 overflow-hidden"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="text-left">
             <span className="section-eyebrow italic text-zinc-400 block mb-1">
               Our Partners &amp; Sponsors
             </span>
-            <h2 className="font-display italic uppercase text-[28px] sm:text-[34px] font-bold text-white">
+            <h2 className="font-display italic uppercase text-[32px] sm:text-[42px] font-bold text-white">
               Backed By <span className="text-[#FACC15]">Industry Leaders</span>
             </h2>
           </div>
@@ -519,24 +508,24 @@ export default function Home() {
 
         <div
           aria-label="Rotating list of DJS Helios sponsors"
-          className="relative w-full overflow-hidden py-8 border-y border-white/10"
+          className="relative w-full overflow-hidden py-14 border-y border-white/15"
         >
           <div className="animate-marquee-slow items-center">
             {[...PARTNERS, ...PARTNERS].map((sponsor, idx) => (
               <div
                 key={`${sponsor.name}-${idx}`}
-                className="group flex flex-col items-center justify-center px-10 sm:px-14 border-r border-white/10"
+                className="group flex flex-col items-center justify-center px-12 sm:px-16 border-r border-white/15"
               >
-                <div className="h-12 flex items-center justify-center mb-2.5">
+                <div className="h-20 sm:h-24 flex items-center justify-center mb-4">
                   <Image
                     src={sponsor.logo}
                     alt={sponsor.name}
-                    width={160}
-                    height={48}
-                    className="max-h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    width={240}
+                    height={92}
+                    className="max-h-20 sm:max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
                   />
                 </div>
-                <span className="font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-200 group-hover:text-[#FACC15] transition-colors whitespace-nowrap">
+                <span className="font-display italic text-[18px] sm:text-[22px] font-bold uppercase tracking-[0.12em] text-white group-hover:text-[#FACC15] transition-colors whitespace-nowrap">
                   {sponsor.name}
                 </span>
               </div>

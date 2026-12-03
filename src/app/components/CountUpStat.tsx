@@ -17,15 +17,18 @@ export default function CountUpStat({
   detail,
 }: CountUpStatProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const inView = useInView(ref, { once: false, amount: 0.25 });
   const prefersReducedMotion = useReducedMotion();
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (!inView || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
+    if (!inView) {
+      return;
+    }
 
     let rafId = 0;
-    const durationMs = 1350;
+    const durationMs = 1200;
     const startTime = performance.now();
 
     const tick = (now: number) => {
@@ -42,11 +45,15 @@ export default function CountUpStat({
     return () => cancelAnimationFrame(rafId);
   }, [inView, target, prefersReducedMotion]);
 
-  const renderedValue = prefersReducedMotion ? target : displayValue;
+  const renderedValue = prefersReducedMotion
+    ? target
+    : inView
+      ? displayValue
+      : 0;
 
   return (
     <div ref={ref} className="px-0 lg:px-7 first:pl-0 last:pr-0 py-6 lg:py-2 text-left">
-      <div className="font-display text-[48px] sm:text-[56px] font-bold leading-none text-white tabular-nums">
+      <div className="font-display italic text-[50px] sm:text-[60px] font-bold leading-none text-white tabular-nums">
         {renderedValue}
         {suffix && <span className="text-[#FACC15]">{suffix}</span>}
       </div>

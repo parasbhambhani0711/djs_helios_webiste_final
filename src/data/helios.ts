@@ -152,8 +152,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "AISI 4130 chromoly tube notching, jigging, and Tungsten Inert Gas welding",
       "Driver safety packaging and bodywork integration for maximum solar capture",
     ],
-    image: "/archive/workshop-welding-2.jpg",
-    imageAlt: "Students welding the chromoly tubular spaceframe in the DJS Helios workshop",
+    image: "/archive/chassis-frame-dark.jpg",
+    imageAlt: "Tubular chromoly spaceframe CAD geometry for the DJS Helios chassis",
   },
   {
     id: "ssb",
@@ -167,8 +167,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Low-play steering column and track-rod geometry for slalom agility",
       "Dual-circuit hydraulic disc braking validated at competition inspection",
     ],
-    image: "/departments/ssb.jpg",
-    imageAlt: "Double-wishbone suspension and coilover damper assembly on the DJS Helios vehicle",
+    image: "/archive/steering-brakes-real.jpg",
+    imageAlt: "Dual hydraulic brake cylinders and steering assembly on the DJS Helios chassis",
   },
   {
     id: "powertrain",
@@ -182,8 +182,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Thermal management and efficiency profiling across endurance stints",
       "Mechanical coupling alignment across rotor, spindle, and hub mounts",
     ],
-    image: "/departments/powertrain.jpg",
-    imageAlt: "Precision transmission gearset and powertrain hardware assembly",
+    image: "/archive/powertrain-hub-motor.jpg",
+    imageAlt: "Rear wheel Brushless DC hub motor and damper assembly inside DJS Helios frame",
   },
   {
     id: "electronics",
@@ -197,8 +197,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Solar panel encapsulation, charge controller integration, and kill-switch safety",
       "In-house SafeBlink and automated hazard control circuit design",
     ],
-    image: "/archive/campus-solar-demo.jpg",
-    imageAlt: "Solar panel canopy array and electrical testing on campus",
+    image: "/archive/electronics-battery-48v.jpg",
+    imageAlt: "DJS Helios customized 48-volt lithium battery pack enclosure",
   },
   {
     id: "autonomous",
@@ -212,8 +212,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Control logic and telemetry data logging across endurance runs",
       "Energy budget pacing balancing solar harvest and battery draw",
     ],
-    image: "/archive/workshop-briefing.jpg",
-    imageAlt: "DJS Helios engineering leads coordinating control strategy and build testing",
+    image: "/archive/chassis-render-dark.jpg",
+    imageAlt: "DJS Helios dark digital vehicle platform for sensing and vehicle control integration",
   },
   {
     id: "marketing-pr",
@@ -227,8 +227,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Industry partner coordination, procurement support, and event showcase",
       "Brand identity, social documentation, and collegiate outreach",
     ],
-    image: "/archive/team-red-jackets-2025.jpg",
-    imageAlt: "DJS Helios members representing team identity in official race jackets",
+    image: "/gallery/sponsor-banner.jpeg",
+    imageAlt: "DJS Helios trackside sponsor banner and public outreach display",
   },
 ];
 
@@ -260,8 +260,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "6th Place overall at Electric Solar Vehicle Championship 2025",
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
-    photo: "/hall-of-fame/timeline/2024&2025.jpg",
-    photoAlt: "DJS Helios 2024–25 solar electric vehicle displayed at college with trophies",
+    photo: "/archive/esvc-25-car.jpg",
+    photoAlt: "DJS Helios ESVC-25-E-04 solar electric competition vehicle",
   },
   {
     edition: "2022–23 Edition",
@@ -275,8 +275,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "4th place in Design Report prelims and 6th in Innovation Round",
       "8th overall finish across the national endurance field",
     ],
-    photo: "/archive/esvc-blue-12-autocross.jpg",
-    photoAlt: "DJS Helios 2022–23 solar electric vehicle during autocross evaluation",
+    photo: "/archive/esvc-solar-canopy-top.jpg",
+    photoAlt: "DJS Helios solar canopy prototype built for national solar competition",
   },
   {
     edition: "2019 Edition",
