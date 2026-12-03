@@ -25,9 +25,9 @@ const HOTSPOTS: Hotspot[] = [
     metrics: [
       { label: "Power Output", value: "197.12 W" },
       { label: "Cell Efficiency", value: "20.8%" },
-      { label: "MPPT Input / Load", value: "70.4V → 48V" },
+      { label: "Controller Input / Load", value: "70.4V → 48V" },
     ],
-    pos: "top-[28%] left-[46%]",
+    pos: "top-[30%] left-[46%]",
   },
   {
     id: "powertrain",
@@ -37,7 +37,7 @@ const HOTSPOTS: Hotspot[] = [
     summary:
       "48-volt 6.96 kWh (145Ah) lithium iron phosphate battery pack paired with a Field Oriented Control inverter and Brushless DC hub drive.",
     metrics: [
-      { label: "Peak Power / Torque", value: "4.54 kW · 69 Nm" },
+      { label: "Peak Power & Torque", value: "4.54 kW · 69 Nm" },
       { label: "Wheel Torque", value: "~163 Nm" },
       { label: "Combined Range", value: "80–100 km" },
     ],
@@ -63,11 +63,11 @@ const HOTSPOTS: Hotspot[] = [
     title: "Level 2 Autonomy & In-House PCBs",
     tag: "Electronics",
     summary:
-      "Raspberry Pi 4 + Coral TPU + LiDAR lane following & obstacle avoidance, alongside SafeBlink & STM32 battery cooling PCBs.",
+      "Raspberry Pi 4 + Coral TPU + LiDAR lane following & obstacle avoidance, alongside SafeBlink & STM32 battery cooling circuit boards.",
     metrics: [
       { label: "Automation", value: "SAE Level 2" },
       { label: "Safety Override", value: "Instant Kill-Switch" },
-      { label: "Custom PCBs", value: "SafeBlink · Cooling" },
+      { label: "Custom Circuits", value: "SafeBlink · Cooling" },
     ],
     pos: "top-[42%] left-[30%]",
   },
@@ -78,7 +78,7 @@ const TOOLS = [
   "ANSYS",
   "KiCad",
   "STM32",
-  "Victron MPPT",
+  "Victron Charge Controller",
   "Raspberry Pi 4",
   "Coral TPU",
 ];
@@ -109,27 +109,25 @@ export default function VehicleInspector() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      {/* 3D Interactive Hardware Stage */}
-      <div className="lg:col-span-7" style={{ perspective: 1100 }}>
+    <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 items-center">
+      <div style={{ perspective: 1100 }}>
         <motion.div
           ref={containerRef}
           onMouseMove={handleMove}
           onMouseLeave={handleLeave}
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          className="relative aspect-[16/10] rounded-[8px] overflow-hidden bg-[#101929] border border-[#1C2A42]"
+          className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#191933] shadow-[0_24px_60px_rgba(25,25,51,0.22)]"
         >
           <Image
             src="/gallery/hero-track.png"
-            alt="DJS Helios interactive hardware inspector"
+            alt="DJS Helios hardware inspector"
             fill
             sizes="(max-width: 1024px) 100vw, 58vw"
             quality={85}
-            className="object-cover opacity-85"
+            className="object-cover opacity-90"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070B12]/70 via-transparent to-[#070B12]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f22]/75 via-transparent to-[#0f0f22]/25" />
 
-          {/* Interactive Hotspots */}
           {HOTSPOTS.map((spot) => {
             const isSelected = spot.id === activeId;
             return (
@@ -138,37 +136,31 @@ export default function VehicleInspector() {
                 type="button"
                 onClick={() => setActiveId(spot.id)}
                 aria-label={spot.title}
-                className={`absolute ${spot.pos} -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-2 px-2.5 py-1.5 rounded-full border text-[11px] font-semibold transition-all cursor-pointer ${
+                className={`absolute ${spot.pos} -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-mono-hud font-semibold transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#F5B82E] border-[#F5B82E] text-[#070B12] scale-110"
-                    : "bg-[#070B12]/85 border-[#1C2A42] text-[#F8FAFC] hover:border-[#F5B82E]"
+                    ? "bg-[#E08A1E] border-[#E08A1E] text-white scale-110 shadow-lg"
+                    : "bg-[#191933]/90 border-white/30 text-white hover:border-[#E08A1E]"
                 }`}
               >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    isSelected ? "bg-[#070B12]" : "bg-[#24C98D]"
-                  }`}
-                />
                 <span>{spot.num}</span>
               </button>
             );
           })}
 
-          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <span className="label-caps text-[#F5B82E]">
-              Click pins 01–04 to inspect subsystems
-            </span>
-            <span className="label-caps text-[#9BA9BE]">Team ID · 26011</span>
+          <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between font-mono-hud text-[10px] uppercase tracking-[0.14em] text-white/80 pointer-events-none">
+            <span>Click pins 01–04 to inspect subsystems</span>
+            <span>Team ID · 26011</span>
           </div>
         </motion.div>
 
-        {/* Engineering Stack Strip (Skylark-inspired) */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="label-caps text-[#64748B] mr-2">Tool Stack:</span>
+          <span className="font-mono-hud text-[10px] uppercase tracking-[0.14em] text-[#191933]/55 mr-1">
+            Tool Stack:
+          </span>
           {TOOLS.map((tool) => (
             <span
               key={tool}
-              className="px-2.5 py-1 rounded-[4px] bg-[#101929] border border-[#1C2A42] text-[12px] text-[#9BA9BE]"
+              className="px-2.5 py-1 rounded-full bg-[#fffdf8] border border-[#191933]/10 text-[12px] text-[#191933]/80"
             >
               {tool}
             </span>
@@ -176,18 +168,17 @@ export default function VehicleInspector() {
         </div>
       </div>
 
-      {/* Live Subsystem Readout */}
-      <div className="lg:col-span-5 text-left">
-        <div className="flex flex-wrap gap-2 mb-6">
+      <div className="text-left">
+        <div className="flex flex-wrap gap-2 mb-5">
           {HOTSPOTS.map((spot) => (
             <button
               key={spot.id}
               type="button"
               onClick={() => setActiveId(spot.id)}
-              className={`px-3.5 py-1.5 rounded-[5px] text-[12px] font-medium transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full font-mono-hud text-[10px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                 spot.id === activeId
-                  ? "bg-[#24C98D] text-[#070B12] font-semibold"
-                  : "bg-[#101929] border border-[#1C2A42] text-[#9BA9BE] hover:text-[#F8FAFC]"
+                  ? "bg-[#191933] text-white"
+                  : "bg-[#fffdf8] border border-[#191933]/15 text-[#191933]/70 hover:text-[#191933]"
               }`}
             >
               {spot.num} · {spot.tag}
@@ -202,26 +193,26 @@ export default function VehicleInspector() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="p-7 rounded-[8px] bg-[#101929] border border-[#1C2A42]"
+            className="p-7 rounded-2xl bg-[#fffdf8] border border-[#191933]/10 shadow-[0_12px_30px_rgba(25,25,51,0.06)]"
           >
-            <span className="label-caps text-[#F5B82E]">
+            <div className="font-mono-hud text-[10px] uppercase tracking-[0.16em] text-[#E08A1E]">
               Subsystem {activeSpot.num} · {activeSpot.tag}
-            </span>
-            <h3 className="mt-2 font-display text-[28px] font-bold text-[#F8FAFC]">
+            </div>
+            <h3 className="mt-2 font-display text-2xl font-extrabold text-[#191933]">
               {activeSpot.title}
             </h3>
-            <p className="mt-3 text-[16px] leading-[1.7] text-[#9BA9BE]">
+            <p className="mt-3 text-[15px] leading-relaxed text-[#191933]/70">
               {activeSpot.summary}
             </p>
 
-            <div className="mt-6 pt-5 border-t border-[#1C2A42] space-y-3">
+            <div className="mt-6 pt-5 border-t border-[#191933]/10 space-y-3">
               {activeSpot.metrics.map((m) => (
                 <div
                   key={m.label}
                   className="flex items-center justify-between text-[14px]"
                 >
-                  <span className="text-[#64748B]">{m.label}</span>
-                  <span className="font-semibold text-[#F8FAFC]">{m.value}</span>
+                  <span className="text-[#191933]/55">{m.label}</span>
+                  <span className="font-semibold text-[#191933]">{m.value}</span>
                 </div>
               ))}
             </div>

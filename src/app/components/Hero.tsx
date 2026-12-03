@@ -1,117 +1,93 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-[#070B12] border-b border-[#1C2A42]">
-      {/* Video + Warm Solar & Emerald Ambient Depth */}
-      <div className="absolute inset-0 pointer-events-none">
-        <video
-          src="/gallery/hero-track-mp4.mp4"
-          poster="/gallery/hero-track.png"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover object-center opacity-50"
-        />
-        <div
-          style={{
-            background:
-              "radial-gradient(circle at 78% 38%, rgba(245, 184, 46, 0.14), transparent 52%), radial-gradient(circle at 18% 80%, rgba(36, 201, 141, 0.10), transparent 48%)",
-          }}
-          className="absolute inset-0"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070B12] via-[#070B12]/80 to-[#070B12]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070B12] via-transparent to-[#070B12]/65" />
-      </div>
+    <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#191933] px-6 pb-24 pt-32">
+      {/* Skylark-inspired Radial Sky + Subtle Looping Track Video */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 50% 8%, #2b6cb0 0%, #1c4a7d 38%, #191933 78%)",
+        }}
+      />
+      <video
+        src="/gallery/hero-track-mp4.mp4"
+        poster="/gallery/hero-track.png"
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#191933]/40 via-transparent to-[#191933]/80 pointer-events-none"
+      />
 
-      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-6 lg:px-16 pt-36 pb-12 my-auto">
-        <div className="max-w-3xl text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2.5 mb-7"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#24C98D]" />
-            <span className="label-caps text-[#24C98D]">
-              Official Solar Electric Vehicle Team · DJ Sanghvi College of Engineering
-            </span>
-          </motion.div>
-
-          <h1 className="font-display text-[clamp(48px,6.6vw,92px)] font-bold leading-[0.98] tracking-[-0.03em] text-[#F8FAFC]">
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="block"
-              >
-                Built by students.
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="block text-[#F5B82E]"
-              >
-                Powered by the sun.
-              </motion.span>
-            </span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 max-w-[54ch] text-[17px] md:text-[18px] leading-[1.7] text-[#9BA9BE]"
-          >
-            DJS Helios designs, fabricates, and races solar-electric vehicles in Mumbai—competing at national solar championships across India since 2015.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href="/partners"
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-[6px] bg-[#F5B82E] hover:bg-[#F8CA5C] text-[#070B12] font-semibold text-[14px] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <span>Partner with us</span>
-              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-            <Link
-              href="/cars"
-              className="px-7 py-3.5 rounded-[6px] bg-[#101929]/70 border border-[#1C2A42] hover:border-[#F5B82E] text-[#F8FAFC] font-medium text-[14px] transition-colors"
-            >
-              Explore editions
-            </Link>
-            <a
-              href="#gallery"
-              className="px-5 py-3.5 text-[14px] font-medium text-[#9BA9BE] hover:text-[#F8FAFC] transition-colors"
-            >
-              Track gallery ↓
-            </a>
-          </motion.div>
+      {/* Telemetry HUD Corners (Skylark signature) */}
+      <div className="absolute inset-x-5 top-24 flex justify-between gap-4 font-mono-hud text-[10px] uppercase tracking-[0.12em] text-white/70 sm:inset-x-8 sm:text-[11px]">
+        <div className="flex flex-col gap-1.5">
+          <div>SOLAR ARRAY 197W</div>
+          <div>PACK 48V · 6.96 KWH</div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-1.5 text-right">
+          <div>RANGE 80–100 KM</div>
+          <div className="truncate">Mumbai · 19.11N 72.84E</div>
         </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-[1240px] mx-auto px-6 lg:px-16 pb-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="label-caps text-[#64748B]">
-          Student-run · Non-profit · Est. 2015 · Mumbai (19.11°N, 72.84°E)
+      {/* Centered Display Title + Tagline + Pill CTAs */}
+      <div className="relative mx-auto max-w-[1100px] text-center">
+        <h1
+          className="display-xl text-balance text-[clamp(2.6rem,9.2vw,8.25rem)] text-white"
+          style={{
+            textShadow: "0 8px 40px rgba(25,25,51,0.5)",
+            animation: "rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both",
+          }}
+        >
+          DJS Helios
+        </h1>
+        <p
+          className="mx-auto mt-6 max-w-[48ch] text-[clamp(1rem,2vw,1.45rem)] text-white/90"
+          style={{
+            animation: "rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both",
+          }}
+        >
+          Built by students. Powered by the sun.
         </p>
-        <span className="hidden sm:inline-block label-caps text-[#24C98D]">
-          Go Green · Go Solar
-        </span>
+        <div
+          className="mt-9 flex flex-wrap justify-center gap-3.5"
+          style={{
+            animation: "rise 900ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both",
+          }}
+        >
+          <Link
+            href="/cars"
+            className="rounded-full bg-[#E08A1E] hover:bg-[#C97510] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+          >
+            Explore Editions
+          </Link>
+          <Link
+            href="/legacy-achievements"
+            className="rounded-full border border-white/50 hover:border-white px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+          >
+            Competition Record
+          </Link>
+        </div>
+      </div>
+
+      {/* Scroll Cue */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-7 flex flex-col items-center gap-2 font-mono-hud text-[10px] uppercase tracking-[0.22em] text-white/70"
+        style={{ animation: "cue 2.4s ease-in-out infinite" }}
+      >
+        <div>Scroll to explore</div>
+        <div className="h-6 w-px bg-gradient-to-b from-white/70 to-transparent" />
       </div>
     </section>
   );

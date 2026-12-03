@@ -14,22 +14,30 @@ export default function SubpageHeader({
   description,
 }: SubpageHeaderProps) {
   return (
-    <section className="w-full border-b border-[#1A2436] bg-[#080B11] pt-32 pb-20">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-16 text-left">
+    <section
+      className="w-full text-white pt-32 pb-20 border-b border-white/10"
+      style={{
+        background:
+          "radial-gradient(120% 90% at 50% 8%, #2b6cb0 0%, #1c4a7d 45%, #191933 88%)",
+      }}
+    >
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 text-left">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[13px] text-[#64748B] hover:text-[#F5F7FA] transition-colors mb-10"
+          className="inline-flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-[0.14em] text-white/70 hover:text-white transition-colors mb-8"
         >
-          <span>←</span> Home
+          <span>←</span> Back to Home
         </Link>
 
-        <span className="label-caps text-[#E0A838] block mb-4">{label}</span>
+        <div className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] mb-3">
+          {label}
+        </div>
 
-        <h1 className="font-display text-[clamp(38px,5vw,64px)] font-bold leading-[1.04] text-[#F5F7FA] max-w-3xl">
+        <h1 className="display-xl text-[clamp(2.4rem,5.4vw,4.4rem)] text-white max-w-3xl">
           {title}
         </h1>
 
-        <p className="mt-5 max-w-[58ch] text-[17px] leading-[1.7] text-[#94A3B8]">
+        <p className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-white/80">
           {description}
         </p>
       </div>

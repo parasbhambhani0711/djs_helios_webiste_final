@@ -110,22 +110,22 @@ function TeamPageInner() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-[#9BA9BE]">
+    <div className="min-h-screen bg-[#f5f1e8] text-[#191933]">
       <SubpageHeader
         label="Team & Past Squads"
         title="The students building DJS Helios."
         description="Led under Faculty Advisor Dr. Bronin Cyriac at Dwarkadas J. Sanghvi College of Engineering, Mumbai."
       />
 
-      <section className="w-full border-b border-[#1C2A42] bg-[#070B12]">
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 flex items-center gap-10">
+      <section className="w-full border-b border-[#191933]/10 bg-[#fffdf8]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 flex items-center gap-10">
           <button
             type="button"
             onClick={() => setActiveTab("current")}
-            className={`py-5 text-[14px] font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`py-5 font-mono-hud text-[11px] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "current"
-                ? "border-[#F5B82E] text-[#F8FAFC]"
-                : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
+                ? "border-[#E08A1E] text-[#191933] font-semibold"
+                : "border-transparent text-[#191933]/50 hover:text-[#191933]"
             }`}
           >
             Current Team
@@ -133,10 +133,10 @@ function TeamPageInner() {
           <button
             type="button"
             onClick={() => setActiveTab("past")}
-            className={`py-5 text-[14px] font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`py-5 font-mono-hud text-[11px] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "past"
-                ? "border-[#F5B82E] text-[#F8FAFC]"
-                : "border-transparent text-[#64748B] hover:text-[#F8FAFC]"
+                ? "border-[#E08A1E] text-[#191933] font-semibold"
+                : "border-transparent text-[#191933]/50 hover:text-[#191933]"
             }`}
           >
             Past Squads (2022–2025)
@@ -145,26 +145,28 @@ function TeamPageInner() {
       </section>
 
       {activeTab === "current" ? (
-        <section className="w-full bg-[#070B12]">
-          <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 space-y-16">
-            <div className="p-7 rounded-[6px] bg-[#101929] border border-[#1C2A42] text-left">
-              <span className="label-caps text-[#24C98D]">Faculty Advisor</span>
-              <h2 className="mt-2 font-display text-[26px] font-bold text-[#F8FAFC]">
+        <section className="w-full bg-[#f5f1e8]">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 space-y-16">
+            <div className="p-8 rounded-2xl bg-[#fffdf8] border border-[#191933]/10 text-left">
+              <span className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-[#E08A1E]">
+                Faculty Advisor
+              </span>
+              <h2 className="mt-2 font-display text-[26px] font-bold text-[#191933]">
                 Dr. Bronin Cyriac
               </h2>
-              <p className="mt-1 text-[15px] text-[#9BA9BE]">
+              <p className="mt-1 text-[15px] text-[#191933]/70">
                 Department of Mechanical Engineering · Dwarkadas J. Sanghvi College of Engineering
               </p>
             </div>
 
             <div>
-              <h2 className="font-display text-[32px] font-bold text-[#F8FAFC] mb-10 text-left">
+              <h2 className="display-xl text-[32px] text-[#191933] mb-10 text-left">
                 Current Team
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {CURRENT_SQUAD.map((member) => (
                   <div key={member.name} className="text-left group">
-                    <div className="relative aspect-[4/5] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42] mb-4">
+                    <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 mb-4 shadow-sm">
                       <Image
                         src={member.photo}
                         alt={member.name}
@@ -174,13 +176,13 @@ function TeamPageInner() {
                         className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </div>
-                    <span className="label-caps text-[#24C98D] block">
+                    <span className="font-mono-hud text-[10px] uppercase tracking-[0.14em] text-[#E08A1E] block">
                       {member.role}
                     </span>
-                    <h3 className="mt-1 text-[20px] font-bold text-[#F8FAFC]">
+                    <h3 className="mt-1 text-[20px] font-bold text-[#191933]">
                       {member.name}
                     </h3>
-                    <p className="text-[14px] text-[#9BA9BE] mt-0.5">
+                    <p className="text-[14px] text-[#191933]/65 mt-0.5">
                       {member.division}
                     </p>
                   </div>
@@ -190,15 +192,15 @@ function TeamPageInner() {
           </div>
         </section>
       ) : (
-        <section className="w-full bg-[#070B12]">
-          <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 divide-y divide-[#1C2A42]">
+        <section className="w-full bg-[#f5f1e8]">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 divide-y divide-[#191933]/10">
             {PAST_COHORTS.map((cohort) => (
               <div
                 key={cohort.season}
                 className="py-20 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
               >
                 <div className="lg:col-span-6">
-                  <div className="relative aspect-[16/10] rounded-[6px] overflow-hidden bg-[#101929] border border-[#1C2A42]">
+                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 shadow-[0_18px_40px_rgba(25,25,51,0.1)]">
                     <Image
                       src={cohort.groupPhoto}
                       alt={cohort.season}
@@ -211,23 +213,23 @@ function TeamPageInner() {
                 </div>
 
                 <div className="lg:col-span-6 text-left">
-                  <span className="label-caps text-[#F5B82E] block mb-2">
+                  <span className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-[#E08A1E] block mb-2">
                     {cohort.season}
                   </span>
-                  <h3 className="font-display text-[26px] font-bold text-[#F8FAFC] leading-snug">
+                  <h3 className="font-display text-[26px] font-bold text-[#191933] leading-snug">
                     {cohort.achievement}
                   </h3>
 
-                  <div className="mt-8 border-t border-[#1C2A42] divide-y divide-[#1C2A42]">
+                  <div className="mt-8 border-t border-[#191933]/10 divide-y divide-[#191933]/10">
                     {cohort.members.map((person) => (
                       <div
                         key={person.name}
                         className="py-3 flex items-center justify-between gap-4 text-[15px]"
                       >
-                        <span className="font-medium text-[#F8FAFC]">
+                        <span className="font-semibold text-[#191933]">
                           {person.name}
                         </span>
-                        <span className="text-[#64748B] text-[14px]">
+                        <span className="text-[#191933]/60 text-[14px]">
                           {person.detail}
                         </span>
                       </div>
@@ -245,7 +247,7 @@ function TeamPageInner() {
 
 export default function TeamPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#070B12]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f5f1e8]" />}>
       <TeamPageInner />
     </Suspense>
   );

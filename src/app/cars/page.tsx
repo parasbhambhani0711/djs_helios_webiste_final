@@ -4,45 +4,36 @@ import Image from "next/image";
 import Link from "next/link";
 import SubpageHeader from "../components/SubpageHeader";
 
-interface VehicleEdition {
-  edition: string;
-  competition: string;
-  highlight: string;
-  summary: string;
-  focus: string[];
-  photo: string;
-}
-
-const EDITIONS: VehicleEdition[] = [
+const EDITIONS = [
   {
-    edition: "2026 Edition",
-    competition: "SEVC 2026 · Team ID 26011 (BEV)",
-    highlight: "5th Overall Nationally",
+    edition: "2024–26 Edition",
+    competition: "Bharat Solar Vehicle Challenge & Solar Electric Vehicle Championship",
+    highlight: "5th of 12 Overall (Coimbatore 2024) · 3rd Cost · 4th Design",
     summary:
-      "80–100 km combined solar + battery range at 50–55 km/h max speed, powered by a 4.5 kW peak BLDC hub motor, 48V 6.96 kWh LiFePO4 pack, 197.12W monocrystalline solar array with MPPT, and SAE Level 2 autonomous navigation.",
+      "80–100 km combined solar and battery range at 50–55 km/h max speed, powered by a 4.5 kilowatt Brushless DC hub motor, 48-volt 6.96 kWh lithium iron phosphate pack, monocrystalline solar array, and Level 2 autonomous navigation.",
     focus: [
-      "4.5 kW BLDC hub motor (~163 Nm wheel torque) & FOC motor controller",
+      "4.5 kW Brushless DC hub motor (~163 Nm wheel torque) & Field Oriented Control inverter",
       "Double-wishbone front / swing-arm rear suspension & 5.7 m braking distance",
-      "In-house SafeBlink, STM32 battery cooling & automated hazard light PCBs",
+      "In-house SafeBlink, STM32 battery cooling & automated hazard light circuit boards",
     ],
     photo: "/hall-of-fame/timeline/2026.jpg",
   },
   {
     edition: "2022–23 Edition",
-    competition: "ESVC 3000 & BSVC",
-    highlight: "5th Overall at BSVC · Go Green Future Award",
+    competition: "Electric Solar Vehicle Championship 3000",
+    highlight: "8th Overall · Go Green – Future Award",
     summary:
-      "Marked our post-pandemic return to national competition—competing across two major championships with upgraded solar encapsulation and braking reliability.",
+      "Marked our post-pandemic return to national competition—competing with upgraded solar encapsulation, 4th place in Design Report prelims, and 6th in the Innovation Round.",
     focus: [
-      "5th overall at BSVC (3rd in Cost, 4th in Design)",
-      "8th overall at ESVC 3000",
+      "8th overall at Electric Solar Vehicle Championship 3000",
+      "4th in Design Report prelims & 6th in Innovation",
       "Awarded the Go Green – Future Award",
     ],
     photo: "/hall-of-fame/timeline/2024&2025.jpg",
   },
   {
     edition: "2019 Edition",
-    competition: "ESVC 2019",
+    competition: "Electric Solar Vehicle Championship 2019",
     highlight: "7th of 120 Teams · 1st in Business Plan & Cost",
     summary:
       "Entered as defending champions against a 120-team national grid, focusing on lightweight structural iteration and rapid acceleration.",
@@ -55,20 +46,20 @@ const EDITIONS: VehicleEdition[] = [
   },
   {
     edition: "2018 Edition",
-    competition: "ESVC 2018 & IASC 2018",
-    highlight: "Overall Champions at Both ESVC & IASC",
+    competition: "Electric Solar Vehicle Championship & Indo-Asian Solar Challenge",
+    highlight: "Champions of Asia · All India Rank 1 Adventure Class",
     summary:
-      "Our landmark championship prototype—becoming the only student solar vehicle to capture both the ESVC and IASC overall crowns in the same season.",
+      "Our landmark championship prototype—the only student solar vehicle to hold both overall national titles in the same season.",
     focus: [
-      "1st in Acceleration, Hill Climb & Business Plan at ESVC",
-      "1st in Endurance & Design at IASC",
-      "AIR 1 in Adventure Class across both championships",
+      "1st in Acceleration, Hill Climb & Business Plan",
+      "1st in Endurance & Design",
+      "All India Rank 1 in Adventure Class across both championships",
     ],
     photo: "/hall-of-fame/timeline/2018.png",
   },
   {
     edition: "2017 Edition",
-    competition: "ESVC 2017",
+    competition: "Electric Solar Vehicle Championship 2017",
     highlight: "22nd of 137 Teams · Go Green Award",
     summary:
       "Mumbai's first student-built solar-electric car. Engineered from a clean sheet and completed every dynamic test round in its maiden national outing.",
@@ -83,32 +74,32 @@ const EDITIONS: VehicleEdition[] = [
 
 export default function CarsPage() {
   return (
-    <div className="min-h-screen bg-[#080B11] text-[#94A3B8]">
+    <div className="min-h-screen bg-[#f5f1e8] text-[#191933]">
       <SubpageHeader
         label="Vehicle Editions"
         title="A decade of solar prototypes, season by season."
-        description="Rather than static showpieces, each edition is engineered for that year's national competition rulebook—tested on track and refined from real endurance runs."
+        description="Each edition is engineered for that year's national competition rulebook—tested on track and refined from real endurance runs."
       />
 
-      <section className="w-full bg-[#080B11]">
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 divide-y divide-[#1A2436]">
+      <section className="w-full bg-[#f5f1e8]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 divide-y divide-[#191933]/10">
           {EDITIONS.map((item, idx) => (
             <div
               key={item.edition}
-              className="py-20 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+              className="py-16 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
             >
               <div
                 className={`lg:col-span-7 ${
                   idx % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <div className="relative aspect-[16/10] rounded-[3px] overflow-hidden bg-[#101724]">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 shadow-[0_18px_40px_rgba(25,25,51,0.1)]">
                   <Image
                     src={item.photo}
                     alt={`${item.edition} — ${item.competition}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    quality={80}
+                    quality={82}
                     className="object-cover"
                   />
                 </div>
@@ -119,23 +110,23 @@ export default function CarsPage() {
                   idx % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
-                <span className="label-caps text-[#E0A838] block mb-3">
+                <span className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-[#E08A1E] block mb-3">
                   {item.competition}
                 </span>
-                <h2 className="font-display text-[34px] font-bold text-[#F5F7FA] leading-tight">
+                <h2 className="font-display text-[32px] font-extrabold text-[#191933] leading-tight">
                   {item.edition}
                 </h2>
-                <p className="mt-1.5 text-[15px] font-medium text-[#F5F7FA]/85">
+                <p className="mt-1.5 text-[15px] font-semibold text-[#1f9d68]">
                   {item.highlight}
                 </p>
-                <p className="mt-5 text-[16px] leading-[1.75] text-[#94A3B8]">
+                <p className="mt-5 text-[16px] leading-[1.75] text-[#191933]/75">
                   {item.summary}
                 </p>
 
-                <ul className="mt-6 pt-6 border-t border-[#1A2436] space-y-2.5 text-[14px] text-[#94A3B8]">
+                <ul className="mt-6 pt-6 border-t border-[#191933]/10 space-y-2.5 text-[14px] text-[#191933]/75">
                   {item.focus.map((point) => (
                     <li key={point} className="flex items-start gap-3">
-                      <span className="text-[#E0A838] mt-0.5">—</span>
+                      <span className="text-[#E08A1E] mt-0.5">—</span>
                       <span>{point}</span>
                     </li>
                   ))}
@@ -144,11 +135,14 @@ export default function CarsPage() {
             </div>
           ))}
 
-          <div className="pt-20 flex flex-wrap items-center justify-between gap-6">
-            <p className="text-[17px] text-[#F5F7FA]">
+          <div className="pt-16 flex flex-wrap items-center justify-between gap-6">
+            <p className="text-[17px] font-medium text-[#191933]">
               Want to see every podium and category ranking across these seasons?
             </p>
-            <Link href="/legacy-achievements" className="link-underline">
+            <Link
+              href="/legacy-achievements"
+              className="rounded-full bg-[#191933] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#255794] transition-colors"
+            >
               View full competition record →
             </Link>
           </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Barlow_Condensed } from "next/font/google";
+import { Archivo, Inter, IBM_Plex_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import StickyNav from "./components/StickyNav";
 import Footer from "./components/Footer";
@@ -7,10 +7,10 @@ import ScrollProgress from "./components/ScrollProgress";
 import ScrollToTopOnRoute from "./components/ScrollToTopOnRoute";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const inter = Inter({
@@ -19,23 +19,23 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "DJS Helios | Solar Electric Vehicle Team, DJSCE Mumbai",
+  title: "DJS Helios — Official Solar Electric Vehicle Team, DJSCE Mumbai",
   description:
-    "The official student-run solar electric vehicle team of DJ Sanghvi College of Engineering. ESVC and IASC champions, 2018. Building India's next solar car.",
+    "DJS Helios is the official student-run Solar Electric Vehicle team of Dwarkadas J. Sanghvi College of Engineering, Mumbai. Champions at ESVC and IASC 2018.",
   icons: {
     icon: "/helios-logo.jpg",
   },
   openGraph: {
-    title: "DJS Helios | Solar Electric Vehicle Team, DJSCE Mumbai",
+    title: "DJS Helios — Official Solar Electric Vehicle Team",
     description:
-      "The official student-run solar electric vehicle team of DJ Sanghvi College of Engineering. ESVC and IASC champions, 2018.",
+      "Student-built solar electric vehicles from Dwarkadas J. Sanghvi College of Engineering, Mumbai.",
     images: ["/gallery/hero-track.png"],
   },
 };
@@ -54,9 +54,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${barlowCondensed.variable} h-full antialiased`}
+      className={`${archivo.variable} ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative bg-[#070B14] text-[#9AA9C0] selection:bg-[#F5B82E] selection:text-[#070B14]">
+      <body className="min-h-full flex flex-col relative bg-[#f5f1e8] text-[#191933] selection:bg-[#E08A1E] selection:text-white">
         <MotionConfig reducedMotion="user">
           <ScrollToTopOnRoute />
           <ScrollProgress />

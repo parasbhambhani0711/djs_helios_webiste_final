@@ -1,101 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #070B12;
-  --bg-alt: #0B121E;
-  --surface: #101929;
-  --border-line: #1C2A42;
-  --accent-gold: #F5B82E;
-  --accent-emerald: #24C98D;
-  --text-white: #F8FAFC;
-  --text-body: #9BA9BE;
-  --text-muted: #64748B;
-
-  color-scheme: dark;
-}
-
-@theme {
-  --color-helios-dark: #070B12;
-  --color-helios-midnight: #070B12;
-  --color-helios-navy: #101929;
-  --color-helios-deepgreen: #1C2A42;
-  --color-helios-energygreen: #24C98D;
-  --color-helios-amber: #F5B82E;
-  --color-helios-white: #F8FAFC;
-  --color-helios-coolgrey: #9BA9BE;
+  --color-cream: #f5f1e8;
+  --color-paper: #fffdf8;
+  --color-ink: #191933;
+  --color-ink-deep: #0f0f22;
+  --color-solar: #e08a1e;
+  --color-solar-deep: #c97510;
+  --color-sky: #255794;
+  --color-sky-deep: #163a66;
+  --color-emerald: #1f9d68;
+  color-scheme: light;
 }
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-archivo), sans-serif;
   }
-  .font-stats {
-    font-family: var(--font-barlow-condensed), sans-serif;
+  .font-mono-hud {
+    font-family: var(--font-ibm-plex-mono), monospace;
   }
-  .label-caps {
-    font-family: var(--font-inter), sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
+  .display-xl {
+    font-family: var(--font-archivo), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.96;
   }
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  font-size: 17px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4 {
-  font-family: var(--font-space-grotesk), sans-serif;
-  letter-spacing: -0.025em;
-  color: var(--text-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: #F5B82E;
-  color: #070B12;
+  background-color: var(--color-solar);
+  color: #ffffff;
 }
 
-/* Designer Hairline Gradient Divider */
-.hairline-solar {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(245, 184, 46, 0.35) 30%,
-    rgba(36, 201, 141, 0.3) 70%,
-    transparent 100%
-  );
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.link-underline {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #F8FAFC;
-  font-size: 14px;
-  font-weight: 500;
-}
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, #F5B82E, #24C98D);
-  transform: scaleX(0.35);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.link-underline:hover::after {
-  transform: scaleX(1);
+@keyframes cue {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
 }
 
 @keyframes marquee-left {
@@ -110,8 +75,9 @@ h1, h2, h3, h4 {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-left 34s linear infinite;
+  animation: marquee-left 32s linear infinite;
 }
+
 .animate-marquee:hover {
   animation-play-state: paused;
 }
@@ -123,11 +89,12 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #070B12;
+  background: #f5f1e8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1C2A42;
+  background: #c7c0b0;
+  border-radius: 4px;
 }

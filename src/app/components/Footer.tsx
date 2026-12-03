@@ -12,30 +12,30 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#080B11] border-t border-[#1A2436] text-[#94A3B8] py-16">
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <footer className="bg-[#0f0f22] text-white/75 py-14 border-t border-white/10">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="space-y-2 text-left">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/helios-logo.jpg"
               alt="DJS Helios"
-              width={28}
-              height={28}
-              className="rounded-[3px] object-cover"
+              width={30}
+              height={30}
+              className="rounded-full object-cover border border-white/20"
             />
-            <span className="font-display font-semibold text-[#F5F7FA] text-[15px] tracking-[0.04em] uppercase">
+            <span className="font-display font-bold text-white text-[15px] tracking-[0.04em] uppercase">
               DJS Helios
             </span>
           </Link>
-          <p className="text-[14px] text-[#64748B] max-w-md">
-            Official Solar Electric Vehicle Team · Dwarkadas J. Sanghvi College of Engineering, Mumbai
+          <p className="font-mono-hud text-[11px] uppercase tracking-[0.12em] text-white/55">
+            Dwarkadas J. Sanghvi College of Engineering · Mumbai · Go Green, Go Solar
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[14px]">
           <a
             href="mailto:djshelios@gmail.com"
-            className="text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+            className="text-[#E08A1E] hover:underline font-medium"
           >
             djshelios@gmail.com
           </a>
@@ -45,7 +45,7 @@ export default function Footer() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#64748B] hover:text-[#F5F7FA] transition-colors"
+              className="font-mono-hud text-[11px] uppercase tracking-[0.12em] text-white/60 hover:text-white transition-colors"
             >
               {s.name}
             </a>

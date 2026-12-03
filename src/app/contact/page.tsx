@@ -43,31 +43,33 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-[#94A3B8]">
+    <div className="min-h-screen bg-[#f5f1e8] text-[#191933]">
       <SubpageHeader
         label="Contact"
         title="Get in touch with DJS Helios."
-        description="Whether you represent an industry partner, media publication, or fellow collegiate team, reach out to our workshop at DJ Sanghvi."
+        description="Whether you represent an industry partner, media publication, or fellow collegiate team, reach out to our workshop at Dwarkadas J. Sanghvi College of Engineering."
       />
 
-      <section className="w-full bg-[#080B11]">
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-16 py-24 lg:py-36 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+      <section className="w-full bg-[#f5f1e8]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 text-left space-y-10">
             <div>
-              <span className="label-caps text-[#E0A838] block mb-2">Email</span>
+              <span className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] block mb-2">
+                Email
+              </span>
               <a
                 href="mailto:djshelios@gmail.com"
-                className="text-[18px] text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+                className="text-[18px] font-semibold text-[#191933] hover:text-[#E08A1E] transition-colors"
               >
                 djshelios@gmail.com
               </a>
             </div>
 
-            <div className="pt-8 border-t border-[#1A2436]">
-              <span className="label-caps text-[#E0A838] block mb-2">
+            <div className="pt-8 border-t border-[#191933]/10">
+              <span className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] block mb-2">
                 Workshop Address
               </span>
-              <p className="text-[16px] leading-[1.75] text-[#94A3B8]">
+              <p className="text-[16px] leading-[1.75] text-[#191933]/75">
                 DJS Helios, Dwarkadas J. Sanghvi College of Engineering,
                 <br />
                 Plot No. U-15, J.V.P.D. Scheme, Bhaktivedanta Swami Marg,
@@ -76,16 +78,16 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="pt-8 border-t border-[#1A2436]">
-              <span className="label-caps text-[#E0A838] block mb-3">
+            <div className="pt-8 border-t border-[#191933]/10">
+              <span className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] block mb-3">
                 Social Channels
               </span>
-              <div className="flex flex-wrap gap-6 text-[15px]">
+              <div className="flex flex-wrap gap-6 text-[15px] font-medium">
                 <a
                   href="https://www.instagram.com/djs_helios/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+                  className="text-[#191933] hover:text-[#E08A1E] transition-colors"
                 >
                   Instagram
                 </a>
@@ -93,7 +95,7 @@ export default function ContactPage() {
                   href="https://linkedin.com/company/djs-helios"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+                  className="text-[#191933] hover:text-[#E08A1E] transition-colors"
                 >
                   LinkedIn
                 </a>
@@ -101,7 +103,7 @@ export default function ContactPage() {
                   href="https://x.com/djs_helios"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+                  className="text-[#191933] hover:text-[#E08A1E] transition-colors"
                 >
                   X
                 </a>
@@ -109,7 +111,7 @@ export default function ContactPage() {
                   href="https://www.facebook.com/DJSHelios/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F5F7FA] hover:text-[#E0A838] transition-colors"
+                  className="text-[#191933] hover:text-[#E08A1E] transition-colors"
                 >
                   Facebook
                 </a>
@@ -117,11 +119,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 text-left">
-            <span className="label-caps text-[#E0A838] block mb-3">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#fffdf8] border border-[#191933]/10 text-left">
+            <span className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] block mb-3">
               Direct Message
             </span>
-            <h2 className="font-display text-[30px] font-bold text-[#F5F7FA] mb-8">
+            <h2 className="font-display text-[30px] font-bold text-[#191933] mb-8">
               Write to us
             </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -132,7 +134,7 @@ export default function ContactPage() {
                   placeholder="Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-4 py-3.5 rounded-[4px] bg-[#101724] border border-[#1A2436] focus:border-[#E0A838] focus:outline-none text-[#F5F7FA] text-[15px]"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#f5f1e8] border border-[#191933]/15 focus:border-[#E08A1E] focus:outline-none text-[#191933] text-[15px]"
                 />
                 <input
                   type="email"
@@ -140,18 +142,18 @@ export default function ContactPage() {
                   placeholder="Email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-4 py-3.5 rounded-[4px] bg-[#101724] border border-[#1A2436] focus:border-[#E0A838] focus:outline-none text-[#F5F7FA] text-[15px]"
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#f5f1e8] border border-[#191933]/15 focus:border-[#E08A1E] focus:outline-none text-[#191933] text-[15px]"
                 />
               </div>
 
               <select
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
-                className="w-full px-4 py-3.5 rounded-[4px] bg-[#101724] border border-[#1A2436] focus:border-[#E0A838] focus:outline-none text-[#F5F7FA] text-[15px]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#f5f1e8] border border-[#191933]/15 focus:border-[#E08A1E] focus:outline-none text-[#191933] text-[15px]"
               >
                 <option value="Sponsor / Corporate">Sponsor / Corporate</option>
                 <option value="Media / Press">Media / Press</option>
-                <option value="DJSCE Student">DJSCE Student</option>
+                <option value="DJSCE Student">Student</option>
                 <option value="Other">Other</option>
               </select>
 
@@ -161,24 +163,24 @@ export default function ContactPage() {
                 placeholder="Message"
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full px-4 py-3.5 rounded-[4px] bg-[#101724] border border-[#1A2436] focus:border-[#E0A838] focus:outline-none text-[#F5F7FA] text-[15px]"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#f5f1e8] border border-[#191933]/15 focus:border-[#E08A1E] focus:outline-none text-[#191933] text-[15px]"
               />
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="px-7 py-3.5 rounded-[4px] bg-[#E0A838] hover:bg-[#EBB952] text-[#080B11] font-medium text-[14px] transition-colors cursor-pointer disabled:opacity-60"
+                className="rounded-full bg-[#E08A1E] hover:bg-[#C97510] px-7 py-3.5 text-white font-semibold text-[14px] transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "sending" ? "Sending..." : "Send message →"}
               </button>
 
               {status === "sent" && (
-                <p className="text-[14px] text-[#E0A838] pt-2">
+                <p className="text-[14px] text-[#1f9d68] pt-2">
                   Message sent. We will reply shortly.
                 </p>
               )}
               {status === "error" && (
-                <p className="text-[14px] text-red-400 pt-2">
+                <p className="text-[14px] text-red-600 pt-2">
                   Could not send automatically—please email djshelios@gmail.com directly.
                 </p>
               )}

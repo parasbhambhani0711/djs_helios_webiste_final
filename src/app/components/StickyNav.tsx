@@ -11,7 +11,7 @@ export default function StickyNav() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,43 +24,44 @@ export default function StickyNav() {
   const links = [
     { label: "About", href: "/about" },
     { label: "Editions", href: "/cars" },
+    { label: "Subsystems", href: "/#subsystems" },
     { label: "Team", href: "/team" },
-    { label: "Legacy", href: "/legacy-achievements" },
+    { label: "Results", href: "/legacy-achievements" },
     { label: "Gallery", href: "/#gallery" },
     { label: "Partners", href: "/partners" },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? "bg-[#080B11]/95 border-b border-[#1A2436]"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-[#191933]/95 border-b border-white/10"
+          : "bg-transparent"
       }`}
     >
-      <div className="max-w-[1240px] mx-auto px-6 lg:px-16 h-18 flex items-center justify-between">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/helios-logo.jpg"
             alt="DJS Helios"
-            width={30}
-            height={30}
-            className="rounded-[3px] object-cover"
+            width={34}
+            height={34}
+            className="rounded-full object-cover border border-white/20"
           />
-          <span className="font-display font-semibold text-[#F5F7FA] text-[15px] tracking-[0.04em] uppercase">
+          <span className="font-display font-bold text-white text-[15px] tracking-[0.04em] uppercase">
             DJS Helios
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-9">
+        <nav className="hidden lg:flex items-center gap-7">
           {links.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[14px] transition-colors ${
-                  active ? "text-[#F5F7FA] font-medium" : "text-[#94A3B8] hover:text-[#F5F7FA]"
+                className={`font-mono-hud text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                  active ? "text-[#E08A1E]" : "text-white/75 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -71,17 +72,17 @@ export default function StickyNav() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/partners#inquiry"
-            className="px-4 py-2 rounded-[4px] bg-[#E0A838] hover:bg-[#EBB952] text-[#080B11] font-medium text-[13px] transition-colors"
+            href="/partners"
+            className="hidden sm:block rounded-full bg-[#E08A1E] hover:bg-[#C97510] px-5 py-2.5 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
-            Partner with us
+            Partner With Us
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle menu"
-            className="md:hidden w-9 h-9 border border-[#1A2436] flex items-center justify-center text-[#F5F7FA]"
+            aria-label="Open menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white lg:hidden cursor-pointer"
           >
             {mobileOpen ? "✕" : "☰"}
           </button>
@@ -89,16 +90,22 @@ export default function StickyNav() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#1A2436] bg-[#080B11] px-6 py-5 flex flex-col gap-3.5">
+        <div className="lg:hidden border-t border-white/10 bg-[#191933] px-6 py-5 flex flex-col gap-3.5">
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[15px] text-[#94A3B8] hover:text-[#F5F7FA]"
+              className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-white/80 hover:text-white"
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/partners"
+            className="mt-2 rounded-full bg-[#E08A1E] px-5 py-2.5 text-center text-[13px] font-semibold text-white"
+          >
+            Partner With Us
+          </Link>
         </div>
       )}
     </header>
