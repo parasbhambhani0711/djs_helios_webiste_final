@@ -1,9 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import Hero from "./components/Hero";
 import CountUpStat from "./components/CountUpStat";
 import ScrollSectionNav from "./components/ScrollSectionNav";
@@ -40,7 +41,17 @@ const HOME_GALLERY_SHOWCASE = [
 ];
 
 export default function Home() {
-  const featuredCars = EDITIONS.slice(0, 4);
+  const editionsTrackRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollEditions = (direction: "left" | "right") => {
+    const el = editionsTrackRef.current;
+    if (!el) return;
+    const step = Math.max(320, el.clientWidth * 0.72);
+    el.scrollBy({
+      left: direction === "right" ? step : -step,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="w-full flex flex-col text-white">
@@ -65,7 +76,7 @@ export default function Home() {
             <span className="section-eyebrow text-zinc-400 block mb-1.5">
               About Us
             </span>
-            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
+            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
               Mumbai&apos;s <span className="text-[#F2B84B]">Solar Racing</span>{" "}
               Pioneers.
             </h2>
@@ -84,7 +95,7 @@ export default function Home() {
             <div className="mt-8">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 border border-[#F2B84B] px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-colors"
+                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3 text-[12px] font-bold uppercase tracking-[0.14em] text-black transition-colors"
               >
                 View Full Story
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -127,80 +138,94 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. OUR FLEET — EQUAL HEIGHT & WIDTH EDITORIAL FRAMES */}
+      {/* 3. OUR FLEET — ALL 6 EDITIONS IN ONE HORIZONTAL ROW + ARROWS */}
       <section
         id="our-cars"
         className="w-full py-24 lg:py-28 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left max-w-2xl">
               <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Our Fleet
               </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
                 Solar <span className="text-[#F2B84B]">Editions</span>
               </h2>
             </div>
 
-            <Link
-              href="/cars"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
-            >
-              View All Past Cars
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-3 self-start sm:self-end shrink-0">
+              <Link
+                href="/cars"
+                className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+              >
+                Complete Edition Specs
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollEditions("left")}
+                  aria-label="Scroll solar editions left"
+                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-black hover:bg-[#F2B84B] text-white hover:text-black transition-colors cursor-pointer"
+                  style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.25)" }}
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollEditions("right")}
+                  aria-label="Scroll solar editions right"
+                  className="btn-chamfer-sm inline-flex h-10 w-10 items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] text-black transition-colors cursor-pointer"
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            {featuredCars.map((car, idx) => (
+          <div
+            ref={editionsTrackRef}
+            className="flex items-stretch gap-5 overflow-x-auto scroll-smooth pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {EDITIONS.map((car, idx) => (
               <motion.article
                 key={car.edition}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
-                className="group h-full flex flex-col justify-between text-left border border-white/15 bg-black/75 hover:border-[#F2B84B] transition-colors"
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.05, ease: EASE }}
+                className="group w-[285px] sm:w-[310px] shrink-0 flex flex-col text-left border border-white/15 bg-black/80 hover:border-[#F2B84B] transition-colors"
               >
-                <div>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
-                    <Image
-                      src={car.photo}
-                      alt={car.photoAlt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="h-[1px] w-full solar-horizon-line" aria-hidden="true" />
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
-                        {car.seasonTag}
-                      </span>
-                      <span className="text-[11px] font-medium text-zinc-500">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-[20px] font-bold text-white">
-                      {car.edition}
-                    </h3>
-                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 line-clamp-1">
-                      {car.competition}
-                    </p>
-                    <p className="mt-2.5 text-[14px] leading-[1.6] text-zinc-300 line-clamp-3">
-                      {car.summary}
-                    </p>
-                  </div>
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+                  <Image
+                    src={car.photo}
+                    alt={car.photoAlt}
+                    fill
+                    sizes="320px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-
-                <div className="px-5 pb-5 pt-2 border-t border-white/10">
-                  <Link
-                    href="/cars"
-                    className="inline-flex items-center gap-1.5 font-display text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] group-hover:translate-x-1 transition-transform"
-                  >
-                    Edition Details <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                <div className="h-[1px] w-full solar-horizon-line" aria-hidden="true" />
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
+                      {car.seasonTag}
+                    </span>
+                    <span className="text-[11px] font-medium text-zinc-500">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-[20px] font-bold text-white">
+                    {car.edition}
+                  </h3>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 line-clamp-1">
+                    {car.competition}
+                  </p>
+                  <p className="mt-2.5 text-[14px] leading-[1.6] text-zinc-300 line-clamp-3">
+                    {car.summary}
+                  </p>
                 </div>
               </motion.article>
             ))}
@@ -292,25 +317,25 @@ export default function Home() {
 
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
+              className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start sm:self-end"
             >
               View Year-Wise Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Crisp Architectural Perimeter Bracket Frame (Zero Speedsters/Karting Slashes) */}
-          <div className="relative p-3 sm:p-4 border border-white/15 bg-black/50">
+          {/* Tight Polished Gallery Showcase Frame */}
+          <div className="relative p-2 border border-white/15 bg-black/60">
             <span aria-hidden="true" className="hidden sm:block absolute -top-2 -left-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
             <span aria-hidden="true" className="hidden sm:block absolute -top-2 -right-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
             <span aria-hidden="true" className="hidden sm:block absolute -bottom-2 -left-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
             <span aria-hidden="true" className="hidden sm:block absolute -bottom-2 -right-2 text-[#F2B84B] font-mono text-sm select-none">+</span>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
               <Link
                 href="/gallery"
                 aria-label="Open full year-wise gallery"
-                className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[600px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
+                className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[590px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
               >
                 <Image
                   src={HOME_GALLERY_SHOWCASE[0].src}
@@ -321,11 +346,11 @@ export default function Home() {
                 />
               </Link>
 
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
                 <Link
                   href="/gallery"
                   aria-label="Open track runs in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[289px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[1].src}
@@ -338,7 +363,7 @@ export default function Home() {
                 <Link
                   href="/gallery"
                   aria-label="Open SEVC gallery archive"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[290px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[289px] overflow-hidden bg-zinc-950 border border-white/10 hover:border-[#F2B84B] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[2].src}
@@ -425,13 +450,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/team"
-                className="inline-flex items-center gap-2 border border-white/30 hover:border-[#F2B84B] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
+                className="btn-chamfer-sm inline-flex items-center gap-2 bg-black/80 hover:bg-white/10 px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors"
+                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
               >
                 Full Team &amp; Advisor
               </Link>
               <Link
                 href="/team?tab=past"
-                className="inline-flex items-center gap-2 border border-[#F2B84B] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-colors"
+                className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Previous Teams (2022–25)
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -544,14 +570,15 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/partners"
-                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors"
+                className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Partner With Us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 border border-white/35 hover:border-[#F2B84B] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
+                className="btn-chamfer inline-flex items-center gap-2 bg-black/80 hover:bg-white/10 px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white hover:text-[#F2B84B] transition-colors"
+                style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.3)" }}
               >
                 Contact Workshop
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

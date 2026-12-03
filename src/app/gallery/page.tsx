@@ -144,11 +144,11 @@ export default function GalleryPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                   {seasonItems.map((item, idx) => (
                     <article
                       key={item.id}
-                      className={`group flex flex-col text-left ${
+                      className={`group text-left ${
                         idx === 0 && seasonItems.length >= 4
                           ? "sm:col-span-2 lg:col-span-2"
                           : ""
@@ -158,7 +158,7 @@ export default function GalleryPage() {
                         type="button"
                         onClick={(e) => openModal(item.id, e.currentTarget)}
                         aria-label={`Open ${item.title} (${item.yearLabel}) in enlarged viewer`}
-                        className="relative w-full aspect-[16/10] bg-zinc-950 overflow-hidden cursor-pointer block text-left"
+                        className="relative w-full aspect-[16/10] bg-zinc-950 overflow-hidden cursor-pointer block border border-white/10 hover:border-[#F2B84B] transition-colors"
                       >
                         {item.type === "video" ? (
                           <>
@@ -197,23 +197,6 @@ export default function GalleryPage() {
                           <Expand className="h-4 w-4" />
                         </span>
                       </button>
-
-                      <div className="pt-4">
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
-                            {item.category}
-                          </span>
-                          <span className="text-[12px] font-medium text-zinc-500">
-                            {item.yearLabel}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-[18px] font-bold text-white">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-[14px] leading-[1.6] text-zinc-400">
-                          {item.caption}
-                        </p>
-                      </div>
                     </article>
                   ))}
                 </div>

@@ -197,8 +197,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Solar panel encapsulation, charge controller integration, and kill-switch safety",
       "In-house SafeBlink and automated hazard control circuit design",
     ],
-    image: "/archive/electronics-battery-48v.jpg",
-    imageAlt: "DJS Helios customized 48-volt lithium battery pack enclosure",
+    image: "/departments/electronics-real.jpg",
+    imageAlt: "Hand-soldered circuit board, heatsink, and power control assembly",
   },
   {
     id: "autonomous",
@@ -212,8 +212,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Control logic and telemetry data logging across endurance runs",
       "Energy budget pacing balancing solar harvest and battery draw",
     ],
-    image: "/archive/chassis-render-dark.jpg",
-    imageAlt: "DJS Helios dark digital vehicle platform for sensing and vehicle control integration",
+    image: "/departments/autonomous-real.jpg",
+    imageAlt: "Students calibrating optical vision and sensing telemetry hardware in the engineering lab",
   },
   {
     id: "marketing-pr",
@@ -227,8 +227,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Industry partner coordination, procurement support, and event showcase",
       "Brand identity, social documentation, and collegiate outreach",
     ],
-    image: "/gallery/sponsor-banner.jpeg",
-    imageAlt: "DJS Helios trackside sponsor banner and public outreach display",
+    image: "/departments/marketing-real.jpg",
+    imageAlt: "Students reviewing sponsorship strategy and partnership pitch decks together",
   },
 ];
 

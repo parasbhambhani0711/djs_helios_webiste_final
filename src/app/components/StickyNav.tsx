@@ -74,7 +74,7 @@ export default function StickyNav() {
           <div className="flex items-center gap-3">
             <Link
               href="/partners"
-              className="hidden sm:inline-flex items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-black transition-colors"
+              className="btn-chamfer hidden sm:inline-flex items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
             >
               Partner With Us
             </Link>
@@ -87,7 +87,8 @@ export default function StickyNav() {
               aria-expanded={drawerOpen}
               aria-controls="side-navigation-drawer"
               aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex items-center gap-2 border border-white/25 bg-black/75 hover:border-[#F2B84B] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
+              className="btn-chamfer-sm inline-flex items-center gap-2 bg-black/80 hover:bg-white/10 px-4 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
+              style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.24)" }}
             >
               <Menu className="h-4 w-4 text-[#F2B84B]" aria-hidden="true" />
               <span className="hidden xs:inline">Menu</span>

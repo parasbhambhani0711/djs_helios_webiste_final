@@ -44,47 +44,40 @@ export default function AchievementsScrollSection() {
       className="w-full py-24 lg:py-32 border-b border-white/15"
     >
       <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left: Sticky Solar Atelier Readout + 01 ------ 06 Stepper */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 text-left">
-          <span className="section-eyebrow text-zinc-400 block mb-1.5">
+        {/* Left: Compact Sticky Readout + 01 ------ 06 Stepper (fits comfortably inside viewport) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 text-left">
+          <span className="section-eyebrow text-zinc-400 block mb-1">
             Our Achievements
           </span>
-          <h2 className="display-xl uppercase text-[clamp(2.2rem,4vw,3.4rem)] text-white">
+          <h2 className="display-xl italic uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[0.98]">
             National <span className="text-[#F2B84B]">Track Record</span>
           </h2>
 
-          <div className="mt-8 border-l border-[#F2B84B] pl-5 min-h-[250px] transition-all duration-300">
+          <div className="mt-5 border-l-2 border-[#F2B84B] pl-4 min-h-[168px] transition-all duration-300">
             <span className="section-eyebrow text-[#F2B84B] block">
-              {current.edition} · {current.competition}
+              {current.edition} · {current.seasonTag}
             </span>
-            <h3 className="mt-2.5 font-display text-[20px] font-bold text-white inline-flex items-start gap-2">
+            <h3 className="mt-2 font-display text-[18px] font-bold text-white inline-flex items-start gap-2">
               <Award
-                className="h-5 w-5 text-[#F2B84B] shrink-0 mt-0.5"
+                className="h-4 w-4 text-[#F2B84B] shrink-0 mt-1"
                 aria-hidden="true"
               />
               <span>{current.highlight}</span>
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.7] text-zinc-300">
+            <p className="mt-2 text-[14px] leading-[1.6] text-zinc-300 line-clamp-3">
               {current.summary}
             </p>
-            <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3">
-              {current.highlights.map((bullet) => (
-                <li
-                  key={bullet}
-                  className="flex items-start gap-2 text-[13px] text-zinc-300"
-                >
-                  <Check
-                    className="h-3.5 w-3.5 text-[#F2B84B] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center gap-2 text-[12px] text-zinc-300">
+              <Check
+                className="h-3.5 w-3.5 text-[#F2B84B] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="line-clamp-1">{current.highlights[0]}</span>
+            </div>
           </div>
 
           {/* 01 ------ 06 Stepper */}
-          <div className="mt-8 flex items-center gap-3 font-display text-[17px] font-bold tracking-[0.12em]">
+          <div className="mt-5 flex items-center gap-3 font-display text-[16px] font-bold tracking-[0.12em]">
             <span className="text-[#F2B84B]">{currentNum}</span>
             <div aria-hidden="true" className="flex items-center gap-1.5">
               {EDITIONS.map((item, idx) => (
@@ -109,10 +102,10 @@ export default function AchievementsScrollSection() {
             <span className="text-white">{totalNum}</span>
           </div>
 
-          <div className="mt-9">
+          <div className="mt-6">
             <Link
               href="/legacy-achievements"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors"
+              className="btn-chamfer-sm inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
             >
               View All Achievements
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

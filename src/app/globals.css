@@ -35,6 +35,26 @@
       transparent 74%
     );
   }
+  .btn-chamfer {
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+  }
+  .btn-chamfer-sm {
+    clip-path: polygon(
+      7px 0,
+      100% 0,
+      100% calc(100% - 7px),
+      calc(100% - 7px) 100%,
+      0 100%,
+      0 7px
+    );
+  }
   .solar-horizon-line {
     background: linear-gradient(
       90deg,

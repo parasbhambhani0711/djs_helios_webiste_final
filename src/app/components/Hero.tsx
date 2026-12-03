@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ChevronDown, Sun } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 
 const HERO_MEDIA = [
   {
@@ -83,13 +83,12 @@ export default function Hero() {
       {/* Upright Solar Atelier Copy (Distinct from MotoStudent/Speedsters Italics) */}
       <div className="relative z-10 max-w-[1160px] w-full mx-auto px-5 sm:px-7 text-left">
         <div className="max-w-[610px]">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F2B84B] mb-4 animate-rise">
-            <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Solar Electric Vehicle Team · Est. 2015</span>
-          </div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2B84B] mb-3 animate-rise">
+            Solar Electric Vehicle Team · Est. 2015
+          </p>
 
           <h1
-            className="display-xl uppercase text-[clamp(3.1rem,7.2vw,6.3rem)] leading-[0.94] text-white animate-rise"
+            className="display-xl italic uppercase text-[clamp(3.2rem,7.4vw,6.4rem)] leading-[0.94] text-white animate-rise"
             style={{
               textShadow: "0 12px 42px rgba(0,0,0,0.8)",
               animationDelay: "60ms",
@@ -121,15 +120,22 @@ export default function Hero() {
           </p>
 
           <div
-            className="mt-8 animate-rise"
+            className="mt-8 flex flex-wrap items-center gap-3.5 animate-rise"
             style={{ animationDelay: "260ms" }}
           >
             <Link
               href="/partners"
-              className="inline-flex items-center gap-2.5 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-black transition-colors"
+              className="btn-chamfer inline-flex items-center gap-2.5 bg-[#F2B84B] hover:bg-[#DFA232] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-black transition-colors"
             >
               Partner With Us
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/cars"
+              className="btn-chamfer inline-flex items-center gap-2.5 bg-black/75 hover:bg-white/10 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors"
+              style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
+            >
+              View Solar Cars
             </Link>
           </div>
         </div>
@@ -167,7 +173,8 @@ export default function Hero() {
             type="button"
             onClick={prevSlide}
             aria-label="Previous hero video or photo"
-            className="flex h-10 w-10 items-center justify-center border border-white/30 bg-black/50 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
+            className="btn-chamfer-sm flex h-10 w-10 items-center justify-center bg-black/75 hover:bg-[#F2B84B] text-white hover:text-black transition-colors cursor-pointer"
+            style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.28)" }}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -175,7 +182,7 @@ export default function Hero() {
             type="button"
             onClick={nextSlide}
             aria-label="Next hero video or photo"
-            className="flex h-10 w-10 items-center justify-center border border-white/30 bg-black/50 hover:border-[#F2B84B] text-white hover:text-[#F2B84B] transition-colors cursor-pointer"
+            className="btn-chamfer-sm flex h-10 w-10 items-center justify-center bg-[#F2B84B] hover:bg-[#DFA232] text-black transition-colors cursor-pointer"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
