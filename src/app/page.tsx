@@ -163,7 +163,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
             {featuredCars.map((car, idx) => (
               <motion.article
                 key={car.edition}
@@ -173,8 +173,9 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
                 className="group flex flex-col text-left"
               >
-                <div className="relative">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-950 slant-photo">
+                {/* Seamless Aligned Parallelogram Frame + Yellow Nameplate (Screenshot 2) */}
+                <div className="relative overflow-hidden slant-photo bg-zinc-950">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden">
                     <Image
                       src={car.photo}
                       alt={car.photoAlt}
@@ -183,12 +184,11 @@ export default function Home() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  {/* Angled Motorsport Nameplate */}
-                  <div className="relative -mt-6 mx-2 bg-[#FACC15] text-black px-3.5 py-2 slant-photo flex items-center justify-between gap-2 shadow-lg">
+                  <div className="bg-[#FACC15] text-black px-5 py-2.5 flex items-center justify-between gap-2">
                     <span className="font-display italic font-bold text-[15px] uppercase tracking-[0.04em]">
                       {car.edition}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.1em] opacity-80">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.1em] opacity-85">
                       {car.seasonTag}
                     </span>
                   </div>
@@ -269,13 +269,18 @@ export default function Home() {
       {/* 6. OUR ACHIEVEMENTS — IMG 2 STICKY LEFT STEPPER + UP-SCROLLING FRAMES */}
       <AchievementsScrollSection />
 
-      {/* 7. GALLERY — IMG 1 ASYMMETRIC 1+2 SHOWCASE + SPEED-TICK CORNERS (NO NAMES OVERLAY) */}
+      {/* 7. GALLERY — IMG 1 ASYMMETRIC 1+2 SHOWCASE + AMBIENT GLOW + HALFTONE CORNERS */}
       <section
         id="gallery"
-        className="w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
+        className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="text-left mb-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 ambient-solar-glow"
+        />
+
+        <div className="relative max-w-[1160px] mx-auto px-5 sm:px-7">
+          <div className="text-left mb-12">
             <span className="section-eyebrow italic text-zinc-400 block mb-1">
               Visual Archive
             </span>
@@ -285,28 +290,30 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            {/* Top-left & bottom-right motorsport speed-tick corner accents (img 1) */}
+            {/* Top-left & bottom-right halftone dots + speed-tick chevron accents (img 1) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-2 absolute -top-4 -left-4 z-10"
+              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -top-5 -left-6 z-10"
             >
-              <span className="h-3 w-16 speed-ticks" />
-              <span className="h-3 w-4 bg-[#FACC15] slant-photo" />
+              <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
+              <span className="h-4 w-16 speed-ticks" />
+              <span className="h-5 w-14 halftone-dots" />
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden sm:flex items-center gap-2 absolute -bottom-4 -right-4 z-10"
+              className="pointer-events-none hidden sm:flex items-center gap-1.5 absolute -bottom-5 -right-6 z-10"
             >
-              <span className="h-3 w-4 bg-[#FACC15] slant-photo" />
-              <span className="h-3 w-20 speed-ticks" />
+              <span className="h-5 w-16 halftone-dots" />
+              <span className="h-4 w-20 speed-ticks" />
+              <span className="h-4 w-6 bg-[#FACC15] slant-photo" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
               {/* Large Tall Left Feature Frame */}
               <Link
                 href="/gallery"
                 aria-label="Open full year-wise gallery"
-                className="group lg:col-span-7 relative min-h-[340px] sm:min-h-[480px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                className="group lg:col-span-7 relative min-h-[340px] sm:min-h-[480px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
               >
                 <Image
                   src={HOME_GALLERY_SHOWCASE[0].src}
@@ -318,11 +325,11 @@ export default function Home() {
               </Link>
 
               {/* Two Stacked Frames Right */}
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                 <Link
                   href="/gallery"
                   aria-label="Open workshop builds in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[230px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[232px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[3].src}
@@ -335,7 +342,7 @@ export default function Home() {
                 <Link
                   href="/gallery"
                   aria-label="Open track & trophy archive in gallery"
-                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[230px] overflow-hidden bg-zinc-950 frame-chamfer border border-white/15 hover:border-[#FACC15] transition-colors block"
+                  className="group relative aspect-[16/10] lg:aspect-auto lg:min-h-[232px] overflow-hidden bg-zinc-950 rounded-sm border border-white/15 hover:border-[#FACC15] transition-colors block"
                 >
                   <Image
                     src={HOME_GALLERY_SHOWCASE[5].src}
@@ -349,7 +356,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="mt-12 flex flex-wrap items-center gap-6">
             <Link
               href="/gallery"
               className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
@@ -450,14 +457,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7">
             {CURRENT_SQUAD.map((member, idx) => (
               <Link
                 key={member.name}
                 href="/team"
-                className="group relative flex flex-col items-center text-center"
+                className="group relative flex flex-col items-center text-center border-t border-white/15 pt-4 hover:border-[#FACC15] transition-colors"
               >
-                <div className="w-full flex items-center justify-between text-[11px] font-display font-bold text-zinc-500 mb-3 px-1">
+                <div className="w-full flex items-center justify-between text-[12px] font-display italic font-bold text-[#FACC15] mb-3">
                   <span>0{idx + 1}</span>
                   <ArrowUpRight
                     className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#FACC15] transition-colors"

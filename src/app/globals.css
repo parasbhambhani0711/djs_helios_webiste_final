@@ -54,10 +54,24 @@
   .speed-ticks {
     background-image: repeating-linear-gradient(
       -55deg,
-      rgba(250, 204, 21, 0.75) 0px,
-      rgba(250, 204, 21, 0.75) 5px,
-      transparent 5px,
-      transparent 12px
+      rgba(250, 204, 21, 0.85) 0px,
+      rgba(250, 204, 21, 0.85) 6px,
+      transparent 6px,
+      transparent 13px
+    );
+  }
+  .halftone-dots {
+    background-image: radial-gradient(
+      rgba(250, 204, 21, 0.55) 1.35px,
+      transparent 1.35px
+    );
+    background-size: 7px 7px;
+  }
+  .ambient-solar-glow {
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      rgba(250, 204, 21, 0.09) 0%,
+      transparent 72%
     );
   }
 }
