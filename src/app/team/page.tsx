@@ -20,7 +20,7 @@ function TeamPageInner() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Team & Past Squads"
         title="The students building DJS Helios."

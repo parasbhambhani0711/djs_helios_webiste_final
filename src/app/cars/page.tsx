@@ -8,7 +8,7 @@ import { EDITIONS, VISION_2027 } from "@/data/helios";
 
 export default function CarsPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Vehicle Editions"
         title="Every DJS Helios solar electric car, from 2017 to 2026."

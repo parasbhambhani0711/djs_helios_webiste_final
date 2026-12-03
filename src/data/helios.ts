@@ -38,7 +38,7 @@ export interface PastCohort {
 
 export interface PartnerBrand {
   name: string;
-  role: string;
+  logo: string;
 }
 
 export interface PressClipping {
@@ -63,10 +63,9 @@ export const SITE_META = {
     role: "Faculty Advisor",
     department: "Mechanical Engineering, Dwarkadas J. Sanghvi College of Engineering",
   },
-  brochurePath: "/sponsors/helios-sponsorship-brochure.pdf",
   socials: [
     { name: "Instagram", href: "https://www.instagram.com/djs_helios/" },
-    { name: "LinkedIn", href: "https://linkedin.com/company/djs-helios" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/company/djs-helios/posts/?feedView=all" },
     { name: "X", href: "https://x.com/djs_helios" },
     { name: "Facebook", href: "https://www.facebook.com/DJSHelios/" },
   ],
@@ -177,10 +176,10 @@ export const KEY_HIGHLIGHTS = [
 
 export const DIVISIONS: SubsystemDivision[] = [
   {
-    id: "mechanical-chassis",
+    id: "chassis",
     number: "01",
-    title: "Mechanical & Chassis",
-    subtitle: "Structural frame, ergonomics & composite bodywork",
+    title: "Chassis",
+    subtitle: "Structure & safety",
     summary:
       "Designs, simulates, and fabricates the chromoly spaceframe chassis, roll cage safety structure, driver cockpit ergonomics, and lightweight solar-carrying aero shell.",
     focusAreas: [
@@ -189,13 +188,13 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Aerodynamic bodywork packaging engineered to carry full surface solar panels",
     ],
     image: "/departments/chassis.png",
-    imageAlt: "DJS Helios Mechanical and Chassis team working on the solar electric vehicle spaceframe",
+    imageAlt: "DJS Helios Chassis division working on the solar electric vehicle spaceframe",
   },
   {
-    id: "suspension-steering-brakes",
+    id: "ssb",
     number: "02",
-    title: "Suspension, Steering & Brakes",
-    subtitle: "Vehicle dynamics, handling & stopping performance",
+    title: "SSB",
+    subtitle: "Suspension · Steering · Braking",
     summary:
       "Engineers the complete kinematic geometry, double-wishbone front and swing-arm rear suspension, precision steering linkage, and dual-circuit hydraulic braking system.",
     focusAreas: [
@@ -204,67 +203,67 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Calibrated hydraulic disc braking tested to a 5.7-metre stopping benchmark",
     ],
     image: "/departments/ssb.jpg",
-    imageAlt: "Suspension, Steering and Brakes assembly on the DJS Helios solar electric vehicle",
+    imageAlt: "Suspension, Steering and Braking assembly on the DJS Helios solar electric vehicle",
   },
   {
     id: "powertrain",
     number: "03",
     title: "Powertrain",
-    subtitle: "Electric motor drive, lithium battery pack & efficiency",
+    subtitle: "Motor · Transmission · Integration",
     summary:
-      "Selects, integrates, and validates the 4.5 kilowatt Brushless DC hub motor, Field Oriented Control inverter, and 48-volt 6.96 kilowatt-hour lithium iron phosphate battery pack.",
+      "Selects, integrates, and validates the 4.5 kilowatt Brushless DC hub motor, Field Oriented Control inverter, and drivetrain packaging for maximum endurance efficiency.",
     focusAreas: [
-      "Custom spot-welded battery modules with active temperature and current sensing",
+      "Direct hub-drive integration and drivetrain torque calibration",
       "Maximum Power Point Tracking solar integration feeding traction storage",
       "Regenerative braking calibration and thermal endurance profiling",
     ],
     image: "/departments/powertrain.jpg",
-    imageAlt: "DJS Helios Powertrain engineering division integrating the electric motor and battery system",
+    imageAlt: "DJS Helios Powertrain division integrating the electric motor and transmission",
   },
   {
-    id: "electronics-solar",
+    id: "electronics",
     number: "04",
-    title: "Electronics & Solar",
-    subtitle: "Solar encapsulation, circuit boards & safety telemetry",
+    title: "Electronics",
+    subtitle: "Battery · BMS · Power Distribution",
     summary:
-      "Builds the monocrystalline solar array layout, low-voltage harness, custom STM32 control boards, SafeBlink signal modules, and live driver telemetry instrumentation.",
+      "Builds the customized 48-volt lithium battery pack, Battery Management System monitoring, power distribution harness, SafeBlink modules, and solar array wiring.",
     focusAreas: [
-      "Monocrystalline silicon cell soldering, series-parallel stringing, and encapsulation",
-      "Custom printed circuit boards for battery cooling, hazard control, and fault interlocks",
-      "High-voltage isolation checks, emergency shutdown switches, and data logging",
+      "Monocrystalline silicon cell soldering, stringing, and encapsulation",
+      "Custom printed circuit boards for battery cooling, hazard control, and BMS interlocks",
+      "High-voltage isolation checks, emergency shutdown switches, and telemetry",
     ],
     image: "/departments/electronics.jpg",
-    imageAlt: "DJS Helios Electronics and Solar team testing wiring harness and circuit boards",
+    imageAlt: "DJS Helios Electronics team testing battery management and power distribution",
   },
   {
-    id: "automation-strategy",
+    id: "autonomous",
     number: "05",
-    title: "Automation & Strategy",
-    subtitle: "Autonomous driver assistance, energy pacing & race telemetry",
+    title: "Autonomous",
+    subtitle: "Sensing · Control · Vehicle Assistance",
     summary:
-      "Develops vision-based lane detection, obstacle alerting, and real-time solar energy budgeting algorithms that help the driver pace long endurance stints efficiently.",
+      "Develops vision-based lane detection, obstacle alerting, sensor fusion, and solar energy pacing strategies that assist the driver across long endurance stints.",
     focusAreas: [
       "Level 2 autonomous assistance and forward-facing perception testing",
       "Live state-of-charge versus solar irradiance forecasting for race strategy",
       "Custom telemetry dashboards tracking motor temperature and energy consumption",
     ],
     image: "/departments/autonomous.jpg",
-    imageAlt: "DJS Helios Automation and Strategy division testing sensors and software",
+    imageAlt: "DJS Helios Autonomous division testing sensors and control software",
   },
   {
-    id: "marketing-management",
+    id: "marketing-pr",
     number: "06",
-    title: "Marketing & Management",
-    subtitle: "Industry partnerships, cost evaluation & business plan",
+    title: "Marketing & PR",
+    subtitle: "Outreach · Communication · Team Identity",
     summary:
-      "Manages corporate sponsorships, supplier logistics, cost-report documentation, media outreach, and the Business Plan presentation judged at national solar championships.",
+      "Leads corporate sponsorships, supplier partnerships, cost-report documentation, media outreach, and the Business Plan presentation judged at national championships.",
     focusAreas: [
       "2x consecutive National Winners in Business Plan & Cost Evaluation (2018 & 2019)",
       "Technical partnership coordination with simulation, solar, and machining sponsors",
-      "Competition logistics, media documentation, and campus engineering outreach",
+      "Public relations, media coverage, and campus engineering outreach",
     ],
     image: "/departments/marketing.jpg",
-    imageAlt: "DJS Helios Marketing and Management team presenting and coordinating partnerships",
+    imageAlt: "DJS Helios Marketing and PR team presenting and coordinating partnerships",
   },
 ];
 
@@ -281,8 +280,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
       "In-house SafeBlink, thermal cooling, and automated hazard electronics",
     ],
-    photo: "/archive/sevc-2026-side.jpg",
-    photoAlt: "DJS Helios 2025–26 solar electric vehicle during SEVC 2026 track testing",
+    photo: "/hall-of-fame/timeline/2026.jpg",
+    photoAlt: "DJS Helios 2025–26 solar electric vehicle edition built for SEVC 2026",
   },
   {
     edition: "2024–25 Edition",
@@ -296,8 +295,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "6th Place overall at Electric Solar Vehicle Championship 2025",
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
-    photo: "/hall-of-fame/timeline/2026.jpg",
-    photoAlt: "DJS Helios 2024–25 solar electric vehicle edition on competition display",
+    photo: "/hall-of-fame/timeline/2024&2025.jpg",
+    photoAlt: "DJS Helios 2024–25 solar electric vehicle edition",
   },
   {
     edition: "2022–23 Edition",
@@ -311,8 +310,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "4th place in Design Report prelims and 6th in Innovation Round",
       "8th overall finish across the national endurance field",
     ],
-    photo: "/hall-of-fame/timeline/2024&2025.jpg",
-    photoAlt: "DJS Helios 2022–23 solar electric vehicle edition during scrutineering and track testing",
+    photo: "/archive/esvc-blue-12-autocross.jpg",
+    photoAlt: "DJS Helios 2022–23 solar electric vehicle during autocross evaluation",
   },
   {
     edition: "2019 Edition",
@@ -326,7 +325,7 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd place in Acceleration and Pre-virtual evaluations",
       "7th overall finish out of 120 participating collegiate teams",
     ],
-    photo: "/hall-of-fame/timeline/2019.jpg",
+    photo: "/archive/esvc-red-track-4k.jpg",
     photoAlt: "DJS Helios 2019 solar electric race vehicle on competition track",
   },
   {
@@ -379,9 +378,9 @@ export const CURRENT_SQUAD: TeamMember[] = [
   {
     name: "Siya Rozani",
     initials: "SR",
-    role: "Electronics Head",
+    role: "Electronics & Automation Head",
     division: "Electronics, Solar & Automation",
-    focus: "Solar array integration, low-voltage harness architecture, and embedded control.",
+    focus: "Solar array integration, Battery Management System, power distribution, and automation.",
   },
   {
     name: "Sameeksha Khadpe",
@@ -400,7 +399,7 @@ export const CURRENT_SQUAD: TeamMember[] = [
   {
     name: "Shubham Bhise",
     initials: "SB",
-    role: "Team Member",
+    role: "Mechanical Team Member",
     division: "Mechanical Engineering",
     focus: "Fabrication support, component machining, and trackside pit operations.",
   },
@@ -456,14 +455,14 @@ export const PAST_COHORTS: PastCohort[] = [
 ];
 
 export const PARTNERS: PartnerBrand[] = [
-  { name: "Waaree", role: "Solar Energy Partner" },
-  { name: "Victron Energy", role: "Power Electronics Partner" },
-  { name: "SolidWorks", role: "Computer-Aided Design Partner" },
-  { name: "NN Control", role: "Controls & Electrical Partner" },
-  { name: "GOAT Autocare", role: "Automotive Care Partner" },
-  { name: "Forbro", role: "Engineering Partner" },
-  { name: "Stokes Club", role: "Performance Partner" },
-  { name: "VMTC", role: "Manufacturing Partner" },
+  { name: "Waaree", logo: "/sponsors/waaree.png" },
+  { name: "Victron Energy", logo: "/sponsors/victron.png" },
+  { name: "SolidWorks", logo: "/sponsors/solidworks.png" },
+  { name: "NN Control", logo: "/sponsors/nn-control.png" },
+  { name: "GOAT Autocare", logo: "/sponsors/autocare.png" },
+  { name: "Forbro", logo: "/sponsors/forbro.png" },
+  { name: "Stokes Club", logo: "/sponsors/stokes-club.png" },
+  { name: "VMTC", logo: "/sponsors/vmtc.png" },
 ];
 
 export const PRESS_CLIPPINGS: PressClipping[] = [

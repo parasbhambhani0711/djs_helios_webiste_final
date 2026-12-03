@@ -35,7 +35,7 @@ const AWARD_PHOTOS = [
 
 export default function LegacyAchievementsPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Results & Heritage"
         title="Every achievement earned on track and in front of judges."

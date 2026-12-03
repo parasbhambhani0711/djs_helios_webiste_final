@@ -27,7 +27,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Our Complete Story"
         title="How DJS Helios started, and what we are building today."

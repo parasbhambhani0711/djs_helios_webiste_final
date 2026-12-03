@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { FileDown, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
 import { PARTNERS, SITE_META } from "@/data/helios";
 
 const WHY_PARTNER = [
   {
     title: "Proven national record",
-    desc: "Dual overall champions at the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge in 2018, through 5th overall at Bharat Solar Vehicle Challenge 2024.",
+    desc: "Dual overall champions at the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge in 2018, through 5th overall at Bharat Solar Vehicle Challenge 2024 and SEVC 2026.",
   },
   {
     title: "Vehicle & event visibility",
@@ -24,39 +25,6 @@ const WHY_PARTNER = [
   },
 ];
 
-const TIER_ROWS = [
-  {
-    feature: "Contribution type",
-    title: "Primary financial partnership",
-    gold: "Major financial or hybrid support",
-    technical: "Components, fabrication, or software in-kind",
-  },
-  {
-    feature: "Vehicle livery placement",
-    title: "Prime nosecone & solar canopy placement",
-    gold: "Prominent side-pod placement",
-    technical: "Subsystem / side panel branding",
-  },
-  {
-    feature: "Team uniforms & pit backdrop",
-    title: "Primary chest / sleeve & main pit backdrop",
-    gold: "Included on team apparel & pit banner",
-    technical: "Pit banner inclusion",
-  },
-  {
-    feature: "Digital & media features",
-    title: "Dedicated rollout & partner spotlight",
-    gold: "Featured across season updates",
-    technical: "Technical credit & acknowledgement",
-  },
-  {
-    feature: "Season impact report",
-    title: "Included with campus showcase session",
-    gold: "Included",
-    technical: "Included",
-  },
-];
-
 const FAQS = [
   {
     q: "Where does sponsorship funding go?",
@@ -64,11 +32,11 @@ const FAQS = [
   },
   {
     q: "Do you accept in-kind components, machining, or software licenses?",
-    a: "Yes. Many partners support us through Computer Numeric Controlled machining, simulation software licenses, solar cells, fasteners, or electrical instrumentation under our Technical tier.",
+    a: "Yes. Many partners support us through Computer Numeric Controlled machining, simulation software licenses, solar cells, fasteners, or electrical instrumentation.",
   },
   {
-    q: "How are tier deliverables finalized?",
-    a: "Once you submit an inquiry, we share our sponsorship brochure and align livery placement, campus showcase dates, and digital credits to match your organization's priorities.",
+    q: "How are deliverables finalized?",
+    a: "Once you submit an inquiry, our team aligns livery placement, campus showcase dates, and digital credits directly with your organization.",
   },
 ];
 
@@ -128,31 +96,37 @@ export default function PartnersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Partnerships"
         title="Put your name on a solar electric car that races."
         description={`DJS Helios is a student-run, non-profit solar electric vehicle team at ${SITE_META.college}. Partner support translates directly into vehicle hardware, testing, and our road to SEVC 2027.`}
       />
 
-      {/* Sponsors Clear Typographic Showcase + Value */}
+      {/* Sponsors Clear Transparent Logos + Names Only */}
       <section className="w-full border-b border-white/15">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
           <div className="pb-14 border-b border-white/15">
-            <span className="section-eyebrow text-[#FACC15] block mb-4 text-left">
-              Supported By Industry Partners
+            <span className="section-eyebrow text-[#FACC15] block mb-8 text-left">
+              Our Sponsors
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-8 gap-x-6 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-10 gap-x-8">
               {PARTNERS.map((p) => (
                 <div
                   key={p.name}
-                  className="text-left border-l border-white/15 pl-4"
+                  className="flex flex-col items-center justify-center text-center"
                 >
-                  <span className="font-display text-[22px] sm:text-[26px] font-bold uppercase tracking-[0.04em] text-white block">
+                  <div className="h-14 flex items-center justify-center mb-3">
+                    <Image
+                      src={p.logo}
+                      alt={p.name}
+                      width={160}
+                      height={52}
+                      className="max-h-12 w-auto object-contain"
+                    />
+                  </div>
+                  <span className="font-display text-[14px] font-bold uppercase tracking-[0.12em] text-zinc-200">
                     {p.name}
-                  </span>
-                  <span className="text-[11px] uppercase tracking-[0.12em] text-zinc-400">
-                    {p.role}
                   </span>
                 </div>
               ))}
@@ -180,72 +154,6 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* Partnership Tiers Table */}
-      <section className="w-full border-b border-white/15">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-            <div className="text-left">
-              <span className="section-eyebrow text-[#FACC15] block mb-2">
-                Deliverables
-              </span>
-              <h2 className="display-xl text-[32px] text-white">
-                Partnership Tiers
-              </h2>
-            </div>
-            <a
-              href={SITE_META.brochurePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
-            >
-              <FileDown className="h-4 w-4" aria-hidden="true" />
-              Download Sponsorship Brochure (PDF)
-            </a>
-          </div>
-
-          <div className="overflow-x-auto border border-white/15">
-            <table className="w-full text-left border-collapse text-[15px]">
-              <caption className="sr-only">
-                Comparison of Title, Gold, and Technical partnership deliverables
-              </caption>
-              <thead>
-                <tr className="border-b border-white/15 bg-zinc-950 text-white text-[12px] font-semibold uppercase tracking-[0.12em]">
-                  <th scope="col" className="py-4 px-6">
-                    Deliverable
-                  </th>
-                  <th scope="col" className="py-4 px-6 text-[#FACC15]">
-                    Title Partner
-                  </th>
-                  <th scope="col" className="py-4 px-6">
-                    Gold Partner
-                  </th>
-                  <th scope="col" className="py-4 px-6 text-zinc-300">
-                    Technical Partner
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {TIER_ROWS.map((r) => (
-                  <tr key={r.feature} className="align-top">
-                    <th
-                      scope="row"
-                      className="py-4 px-6 font-semibold text-white"
-                    >
-                      {r.feature}
-                    </th>
-                    <td className="py-4 px-6 font-medium text-zinc-200">
-                      {r.title}
-                    </td>
-                    <td className="py-4 px-6 text-zinc-300">{r.gold}</td>
-                    <td className="py-4 px-6 text-zinc-300">{r.technical}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ & Accessible Inquiry Form */}
       <section id="inquiry" className="w-full py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
@@ -268,7 +176,7 @@ export default function PartnersPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-8 sm:p-10 border border-white/15 bg-black text-left">
+          <div className="lg:col-span-7 p-8 sm:p-10 border border-white/15 bg-black/75 text-left">
             <span className="section-eyebrow text-[#FACC15] block mb-2">
               Start a Conversation
             </span>

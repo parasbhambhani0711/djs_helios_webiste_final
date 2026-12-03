@@ -19,17 +19,17 @@ export default function Hero() {
         loop
         playsInline
         aria-label="DJS Helios solar electric vehicle driving on the race track"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-75"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
       />
 
-      {/* Balanced Pure Black Vignette (zero blue tint, crisp legibility) */}
+      {/* Lighter Pure Black Vignette (zero blue tint, video clearly visible) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.72)_75%,#000000_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.58)_78%,#000000_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black"
       />
 
       {/* Centered Identity + Catchy Sponsor Subtitle */}

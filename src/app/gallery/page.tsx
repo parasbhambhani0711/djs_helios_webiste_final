@@ -71,7 +71,7 @@ export default function GalleryPage() {
   }, [activeIndex, visibleItems.length]);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Year-Wise Archive"
         title="Gallery across every DJS Helios season."

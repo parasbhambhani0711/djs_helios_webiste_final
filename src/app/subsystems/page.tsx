@@ -8,7 +8,7 @@ import { DIVISIONS } from "@/data/helios";
 
 export default function SubsystemsPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen text-white">
       <SubpageHeader
         label="Engineering Subsystems"
         title="Six engineering divisions building one solar electric car."

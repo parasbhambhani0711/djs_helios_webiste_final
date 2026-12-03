@@ -44,8 +44,8 @@ const ABOUT_COLLAGE = [
     alt: "Chromoly spaceframe welding inside the DJS Helios workshop",
   },
   {
-    src: "/archive/sevc-2026-side.jpg",
-    alt: "DJS Helios solar car #11 competing on track at SEVC 2026",
+    src: "/archive/esvc-red-track-4k.jpg",
+    alt: "DJS Helios solar electric race car on national track",
   },
   {
     src: "/archive/champions-2018-trophies.jpg",
@@ -60,12 +60,15 @@ export default function Home() {
   ).slice(0, 10);
 
   return (
-    <div className="w-full flex flex-col bg-black text-white">
+    <div className="w-full flex flex-col text-white">
       {/* Thin Right-Side Scroll Line with Small White Section Names */}
       <ScrollSectionNav sections={SCROLL_SECTIONS} />
 
       {/* 1. CENTERED HERO WITH LIGHTER RACE/CAR VIDEO */}
       <Hero />
+
+      {/* Content wrapper with guaranteed right clearance for the scroll-line nav */}
+      <div className="w-full xl:pr-36">
 
       {/* 2. ABOUT US + SIDE PHOTOS + VIEW FULL STORY */}
       <section
@@ -417,22 +420,28 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Continuous Clear-Background Sponsor Name Marquee */}
+        {/* Continuous Clear-Background Sponsor Logos + Names Marquee */}
         <div
           aria-label="Rotating list of DJS Helios sponsors"
-          className="relative w-full overflow-hidden py-6 border-y border-white/10"
+          className="relative w-full overflow-hidden py-8 border-y border-white/10"
         >
           <div className="animate-marquee-slow items-center">
             {[...PARTNERS, ...PARTNERS].map((sponsor, idx) => (
               <div
                 key={`${sponsor.name}-${idx}`}
-                className="group flex flex-col items-start justify-center px-10 sm:px-14 border-r border-white/10"
+                className="group flex flex-col items-center justify-center px-10 sm:px-14 border-r border-white/10"
               >
-                <span className="font-display text-[26px] sm:text-[34px] font-bold uppercase tracking-[0.06em] text-white group-hover:text-[#FACC15] transition-colors whitespace-nowrap drop-shadow-[0_2px_14px_rgba(255,255,255,0.12)]">
+                <div className="h-12 flex items-center justify-center mb-2.5">
+                  <Image
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    width={160}
+                    height={48}
+                    className="max-h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="font-display text-[13px] font-bold uppercase tracking-[0.12em] text-zinc-200 group-hover:text-[#FACC15] transition-colors whitespace-nowrap">
                   {sponsor.name}
-                </span>
-                <span className="text-[11px] uppercase tracking-[0.14em] text-zinc-400 group-hover:text-zinc-200 transition-colors whitespace-nowrap">
-                  {sponsor.role}
                 </span>
               </div>
             ))}
@@ -440,7 +449,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. ROTATING GALLERY STRIP + LINK TO FULL YEAR-WISE GALLERY */}
+      {/* 9. ROTATING GALLERY STRIP (TALLER FRAMES, NO NAMES OVERLAY) + LINK TO FULL YEAR-WISE GALLERY */}
       <section
         id="gallery"
         className="w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
@@ -464,35 +473,24 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Smooth Auto-Rotating Photo Strip */}
+        {/* Smooth Auto-Rotating Taller Photo Strip (No Text Overlays) */}
         <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee-gallery gap-4">
+          <div className="animate-marquee-gallery">
             {[...rotatingGalleryPhotos, ...rotatingGalleryPhotos].map(
               (item, idx) => (
                 <Link
                   key={`${item.id}-${idx}`}
                   href="/gallery"
-                  className="group relative w-[300px] sm:w-[360px] aspect-[16/10] shrink-0 overflow-hidden bg-zinc-950 mr-4 block"
+                  aria-label="Open full year-wise gallery"
+                  className="group relative w-[250px] sm:w-[290px] h-[360px] sm:h-[420px] shrink-0 overflow-hidden bg-zinc-950 mr-4 block"
                 >
                   <Image
                     src={item.src}
-                    alt={`${item.title} (${item.yearLabel})`}
+                    alt={item.title}
                     fill
-                    sizes="360px"
+                    sizes="300px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"
-                  />
-                  <div className="absolute bottom-3 left-4 right-4 text-left">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FACC15] block">
-                      {item.yearLabel}
-                    </span>
-                    <span className="font-display text-[15px] font-bold text-white">
-                      {item.title}
-                    </span>
-                  </div>
                 </Link>
               )
             )}
@@ -618,6 +616,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

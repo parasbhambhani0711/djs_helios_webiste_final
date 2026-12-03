@@ -13,7 +13,7 @@ export default function SubpageHeader({
   description,
 }: SubpageHeaderProps) {
   return (
-    <section className="relative w-full overflow-hidden bg-black text-white pt-32 pb-16 border-b border-white/15">
+    <section className="relative w-full overflow-hidden text-white pt-32 pb-16 border-b border-white/15">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-[#FACC15] via-white/25 to-transparent"
