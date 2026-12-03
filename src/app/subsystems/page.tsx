@@ -8,7 +8,7 @@ import { DIVISIONS } from "@/data/helios";
 
 export default function SubsystemsPage() {
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SubpageHeader
         label="Engineering Subsystems"
         title="Six engineering divisions building one solar electric car."
@@ -16,7 +16,7 @@ export default function SubsystemsPage() {
       />
 
       <section className="w-full py-20 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 divide-y divide-white/10">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 divide-y divide-white/15">
           {DIVISIONS.map((division, idx) => (
             <article
               key={division.id}
@@ -26,7 +26,7 @@ export default function SubsystemsPage() {
               <div
                 className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}
               >
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0C121E] border border-white/15 shadow-lg">
+                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
                   <Image
                     src={division.image}
                     alt={division.imageAlt}
@@ -42,27 +42,27 @@ export default function SubsystemsPage() {
                   idx % 2 === 1 ? "lg:order-1" : ""
                 }`}
               >
-                <span className="section-eyebrow text-[#FBBF24] block mb-2">
+                <span className="section-eyebrow text-[#FACC15] block mb-2">
                   Division {division.number}
                 </span>
                 <h2 className="font-display text-[30px] sm:text-[34px] font-bold text-white leading-tight">
                   {division.title}
                 </h2>
-                <p className="mt-1.5 text-[15px] font-semibold text-[#34D399]">
+                <p className="mt-1.5 text-[15px] font-semibold text-zinc-400">
                   {division.subtitle}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.75] text-slate-300">
+                <p className="mt-4 text-[16px] leading-[1.75] text-zinc-300">
                   {division.summary}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
                   {division.focusAreas.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-slate-200"
+                      className="flex items-start gap-2.5 text-[14px] leading-[1.6] text-zinc-200"
                     >
                       <CheckCircle2
-                        className="h-4 w-4 text-[#34D399] shrink-0 mt-1"
+                        className="h-4 w-4 text-[#FACC15] shrink-0 mt-1"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -75,19 +75,19 @@ export default function SubsystemsPage() {
         </div>
       </section>
 
-      <section className="w-full border-t border-white/10 py-16">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="w-full border-t border-white/15 py-16">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="text-left">
             <h2 className="font-display text-[24px] font-bold text-white">
               See how these divisions come together on track.
             </h2>
-            <p className="mt-1 text-[15px] text-slate-300">
+            <p className="mt-1 text-[15px] text-zinc-300">
               Browse every competition vehicle edition from 2017 to 2026.
             </p>
           </div>
           <Link
             href="/cars"
-            className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[14px] font-bold text-[#06090F] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0"
           >
             Explore Solar Editions
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -38,7 +38,6 @@ export interface PastCohort {
 
 export interface PartnerBrand {
   name: string;
-  logo: string;
   role: string;
 }
 
@@ -119,25 +118,11 @@ export const COUNT_UP_STATS = [
 ] as const;
 
 export const VISION_2027 = {
-  eyebrow: "Vision & Future Roadmap",
+  eyebrow: "Vision & SEVC 2027",
   headline: "Built for Tomorrow's Grid. Preparing for SEVC 2027.",
   summary:
-    "Our mission goes beyond finishing endurance laps—DJS Helios exists to prove that lightweight, student-built solar electric mobility can perform reliably under real Indian driving conditions while training clean-energy engineers at Dwarkadas J. Sanghvi College of Engineering.",
+    "We are engineering a lighter, more efficient solar electric vehicle for the Solar Electric Vehicle Championship (SEVC) 2027—advancing solar canopy capture, battery thermal reliability, and student-built clean mobility at Dwarkadas J. Sanghvi College of Engineering.",
   targetEvent: "Solar Electric Vehicle Championship (SEVC) 2027",
-  pillars: [
-    {
-      title: "Next-Generation Chassis & Aero",
-      detail: "Refining chromoly spaceframe stiffness-to-weight and solar canopy aerodynamics for the 2027 competition regulations.",
-    },
-    {
-      title: "High-Efficiency Solar & Pack Integration",
-      detail: "Advancing monocrystalline array encapsulation, Maximum Power Point Tracking, and active thermal monitoring.",
-    },
-    {
-      title: "Industry-Ready Clean Mobility Talent",
-      detail: "Equipping 45+ undergraduates with hands-on electric vehicle testing, telemetry, and manufacturing discipline.",
-    },
-  ],
 } as const;
 
 export const STORY_CHAPTERS = [
@@ -456,11 +441,14 @@ export const PAST_COHORTS: PastCohort[] = [
 ];
 
 export const PARTNERS: PartnerBrand[] = [
-  { name: "ANSYS", logo: "/sponsors/ansys.png", role: "Simulation Partner" },
-  { name: "SolidWorks", logo: "/sponsors/solidworks.png", role: "Computer-Aided Design Partner" },
-  { name: "Waaree", logo: "/sponsors/waaree-logo.png", role: "Solar Energy Partner" },
-  { name: "Autocare", logo: "/sponsors/autocare.png", role: "Automotive Support Partner" },
-  { name: "NN Control", logo: "/sponsors/nncontrol.png", role: "Controls & Electrical Partner" },
+  { name: "Waaree", role: "Solar Energy Partner" },
+  { name: "Victron Energy", role: "Power Electronics Partner" },
+  { name: "SolidWorks", role: "Computer-Aided Design Partner" },
+  { name: "NN Control", role: "Controls & Electrical Partner" },
+  { name: "GOAT Autocare", role: "Automotive Care Partner" },
+  { name: "Forbro", role: "Engineering Partner" },
+  { name: "Stokes Club", role: "Performance Partner" },
+  { name: "VMTC", role: "Manufacturing Partner" },
 ];
 
 export const PRESS_CLIPPINGS: PressClipping[] = [

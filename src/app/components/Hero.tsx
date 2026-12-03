@@ -6,10 +6,11 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 export default function Hero() {
   return (
     <section
+      id="hero"
       aria-label="DJS Helios Hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#06090F] px-6 pt-24 pb-20 text-center border-b border-white/10"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 pt-24 pb-20 text-center border-b border-white/15"
     >
-      {/* Full-bleed Race & Track Background Video */}
+      {/* Lighter Race & Track Background Video */}
       <video
         src="/gallery/hero-track-mp4.mp4"
         poster="/gallery/hero-track.png"
@@ -18,33 +19,33 @@ export default function Hero() {
         loop
         playsInline
         aria-label="DJS Helios solar electric vehicle driving on the race track"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-75"
       />
 
-      {/* Cinematic Dark Vignette for Sharp Foreground Contrast */}
+      {/* Balanced Pure Black Vignette (zero blue tint, crisp legibility) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,9,15,0.45)_0%,rgba(6,9,15,0.82)_72%,#06090F_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.72)_75%,#000000_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06090F]/75 via-transparent to-[#06090F]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black"
       />
 
       {/* Centered Identity + Catchy Sponsor Subtitle */}
       <div className="relative z-10 mx-auto max-w-[960px]">
-        <p className="section-eyebrow text-[#FBBF24] mb-4 animate-rise">
+        <p className="section-eyebrow text-[#FACC15] mb-4 animate-rise">
           Dwarkadas J. Sanghvi College of Engineering · Mumbai
         </p>
 
         <h1
-          className="display-xl text-[clamp(3.2rem,9.5vw,7.4rem)] uppercase tracking-[-0.02em] text-white animate-rise"
+          className="display-xl text-[clamp(3.2rem,9.5vw,7.6rem)] uppercase tracking-[-0.02em] text-white animate-rise"
           style={{
-            textShadow: "0 14px 48px rgba(0,0,0,0.65)",
+            textShadow: "0 14px 48px rgba(0,0,0,0.75)",
             animationDelay: "60ms",
           }}
         >
-          DJS <span className="text-[#FBBF24]">Helios</span>
+          DJS <span className="text-[#FACC15]">Helios</span>
         </h1>
 
         <p
@@ -55,7 +56,7 @@ export default function Hero() {
         </p>
 
         <p
-          className="mx-auto mt-4 max-w-[54ch] text-[15px] sm:text-[16px] leading-relaxed text-slate-200 animate-rise"
+          className="mx-auto mt-4 max-w-[54ch] text-[15px] sm:text-[16px] leading-relaxed text-zinc-200 animate-rise"
           style={{ animationDelay: "210ms" }}
         >
           India&apos;s student-driven Solar Electric Vehicle committee—turning
@@ -69,25 +70,25 @@ export default function Hero() {
         >
           <Link
             href="/partners"
-            className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-7 py-3.5 text-[14px] font-bold text-[#06090F] transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
           >
             Partner With Us
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
             href="#about-us"
-            className="inline-flex items-center rounded-full border border-white/35 bg-[#06090F]/50 hover:border-[#FBBF24] px-7 py-3.5 text-[14px] font-semibold text-white transition-colors"
+            className="inline-flex items-center border border-white/40 bg-black/45 hover:border-[#FACC15] hover:text-[#FACC15] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors"
           >
-            Explore Our Story
+            Explore Story
           </a>
         </div>
       </div>
 
-      {/* Minimal Scroll Hint */}
+      {/* Minimal Scroll Cue */}
       <a
         href="#about-us"
         aria-label="Scroll down to About Us"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 hover:text-[#FBBF24] transition-colors"
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 hover:text-[#FACC15] transition-colors"
       >
         <span>Scroll</span>
         <ChevronDown className="h-4 w-4 animate-bounce" aria-hidden="true" />

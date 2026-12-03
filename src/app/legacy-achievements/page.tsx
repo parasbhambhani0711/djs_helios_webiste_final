@@ -35,16 +35,16 @@ const AWARD_PHOTOS = [
 
 export default function LegacyAchievementsPage() {
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SubpageHeader
         label="Results & Heritage"
         title="Every achievement earned on track and in front of judges."
         description="From completing every dynamic round on national debut in 2017 to holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles simultaneously in 2018."
       />
 
-      {/* Count-Up Milestones */}
-      <section className="w-full border-b border-white/10 py-16">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* Open Count-Up Milestones */}
+      <section className="w-full border-b border-white/15 py-16">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
           {COUNT_UP_STATS.map((stat) => (
             <CountUpStat
               key={stat.label}
@@ -58,8 +58,8 @@ export default function LegacyAchievementsPage() {
       </section>
 
       {/* Season-by-Season Record */}
-      <section className="w-full border-b border-white/10 py-20 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 divide-y divide-white/10">
+      <section className="w-full border-b border-white/15 py-20 lg:py-24">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 divide-y divide-white/15">
           {EDITIONS.map((item, idx) => (
             <motion.article
               key={item.edition}
@@ -67,34 +67,34 @@ export default function LegacyAchievementsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
-              className="py-14 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-3 text-left">
-                <span className="font-display text-[32px] font-bold text-[#FBBF24] leading-none block">
+                <span className="font-display text-[32px] font-bold text-[#FACC15] leading-none block">
                   {item.edition}
                 </span>
-                <span className="text-[13px] font-semibold text-slate-300 mt-2 block">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-zinc-400 mt-2 block">
                   {item.competition}
                 </span>
               </div>
 
-              <div className="lg:col-span-5 text-left">
-                <p className="inline-flex items-center gap-2 text-[16px] font-bold text-[#34D399]">
-                  <Award className="h-4 w-4 shrink-0 text-[#FBBF24]" aria-hidden="true" />
+              <div className="lg:col-span-6 text-left">
+                <p className="inline-flex items-center gap-2 text-[17px] font-bold text-white">
+                  <Award className="h-4 w-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
                   {item.highlight}
                 </p>
-                <p className="mt-2.5 text-[15px] leading-[1.7] text-slate-300">
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-zinc-300">
                   {item.summary}
                 </p>
               </div>
 
-              <div className="lg:col-span-4">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0C121E] border border-white/15">
+              <div className="lg:col-span-3">
+                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950">
                   <Image
                     src={item.photo}
                     alt={item.photoAlt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    sizes="(max-width: 1024px) 100vw, 25vw"
                     className="object-cover"
                   />
                 </div>
@@ -105,11 +105,11 @@ export default function LegacyAchievementsPage() {
       </section>
 
       {/* Trophy & Inspection Documentation */}
-      <section className="w-full border-b border-white/10 py-20">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
+      <section className="w-full border-b border-white/15 py-20">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow text-[#FBBF24] block mb-2">
+              <span className="section-eyebrow text-[#FACC15] block mb-2">
                 Trophies &amp; Scrutineering
               </span>
               <h2 className="font-display text-[30px] font-bold text-white">
@@ -118,7 +118,7 @@ export default function LegacyAchievementsPage() {
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#FBBF24] hover:underline"
+              className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#FACC15] hover:text-white border-b border-[#FACC15] pb-1"
             >
               Open Complete Year-Wise Gallery
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -127,11 +127,8 @@ export default function LegacyAchievementsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {AWARD_PHOTOS.map((photo) => (
-              <figure
-                key={photo.src}
-                className="rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 text-left"
-              >
-                <div className="relative aspect-[4/3] bg-[#06090F]">
+              <figure key={photo.src} className="text-left">
+                <div className="relative aspect-[4/3] bg-zinc-950 overflow-hidden">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -140,7 +137,7 @@ export default function LegacyAchievementsPage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="p-4 text-[14px] font-semibold text-white">
+                <figcaption className="pt-3 text-[14px] font-semibold text-white">
                   {photo.title}
                 </figcaption>
               </figure>
@@ -151,8 +148,8 @@ export default function LegacyAchievementsPage() {
 
       {/* Press & Media Highlights */}
       <section className="w-full py-20">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
-          <span className="section-eyebrow text-[#34D399] block mb-2 text-left">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <span className="section-eyebrow text-[#FACC15] block mb-2 text-left">
             Media Recognition
           </span>
           <h2 className="font-display text-[30px] font-bold text-white mb-10 text-left">
@@ -161,11 +158,8 @@ export default function LegacyAchievementsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {PRESS_CLIPPINGS.map((clip) => (
-              <figure
-                key={clip.image}
-                className="rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 text-left flex flex-col"
-              >
-                <div className="relative aspect-[4/3] bg-[#06090F]">
+              <figure key={clip.image} className="text-left flex flex-col">
+                <div className="relative aspect-[4/3] bg-zinc-950 overflow-hidden">
                   <Image
                     src={clip.image}
                     alt={clip.alt}
@@ -174,8 +168,8 @@ export default function LegacyAchievementsPage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="p-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FBBF24] block">
+                <figcaption className="pt-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15] block">
                     {clip.year} · {clip.outlet}
                   </span>
                   <p className="mt-1 text-[13px] font-semibold text-white leading-snug">

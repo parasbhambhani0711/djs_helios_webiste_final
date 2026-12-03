@@ -71,7 +71,7 @@ export default function GalleryPage() {
   }, [activeIndex, visibleItems.length]);
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SubpageHeader
         label="Year-Wise Archive"
         title="Gallery across every DJS Helios season."
@@ -81,9 +81,9 @@ export default function GalleryPage() {
       {/* Year Filter Bar */}
       <section
         aria-label="Filter gallery by academic year"
-        className="w-full bg-[#0C121E]/95 backdrop-blur-md border-b border-white/10 sticky top-20 z-30"
+        className="w-full bg-black/95 backdrop-blur-md border-b border-white/15 sticky top-20 z-30"
       >
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-4">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-4">
           <div
             role="tablist"
             aria-label="Academic season tabs"
@@ -101,10 +101,10 @@ export default function GalleryPage() {
                     setActiveIndex(null);
                     setSelectedYear(group.key);
                   }}
-                  className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                  className={`px-4 py-2 text-[12px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#F59E0B] text-[#06090F]"
-                      : "bg-[#06090F] text-slate-300 border border-white/10 hover:border-[#FBBF24]/50 hover:text-white"
+                      ? "bg-[#FACC15] text-black"
+                      : "bg-black text-zinc-300 border border-white/20 hover:border-[#FACC15] hover:text-white"
                   }`}
                 >
                   {group.shortLabel}
@@ -117,7 +117,7 @@ export default function GalleryPage() {
 
       {/* Year-Wise Sections */}
       <section className="w-full py-16 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 space-y-20">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 space-y-20">
           {visibleYearGroups.map((group) => {
             const seasonItems = GALLERY_ITEMS.filter(
               (item) => item.yearKey === group.key
@@ -128,17 +128,17 @@ export default function GalleryPage() {
               <div key={group.key} className="space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5">
                   <div className="text-left">
-                    <span className="section-eyebrow text-[#FBBF24] block mb-1">
+                    <span className="section-eyebrow text-[#FACC15] block mb-1">
                       Academic Season
                     </span>
                     <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
                       {group.label}
                     </h2>
-                    <p className="mt-1.5 text-[15px] text-slate-300 max-w-2xl">
+                    <p className="mt-1.5 text-[15px] text-zinc-400 max-w-2xl">
                       {group.description}
                     </p>
                   </div>
-                  <span className="inline-flex items-center rounded-full bg-[#0C121E] border border-white/15 px-4 py-1.5 text-[12px] font-semibold text-[#34D399] shrink-0">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FACC15] shrink-0">
                     {seasonItems.length}{" "}
                     {seasonItems.length === 1 ? "Entry" : "Entries"}
                   </span>
@@ -148,7 +148,7 @@ export default function GalleryPage() {
                   {seasonItems.map((item, idx) => (
                     <article
                       key={item.id}
-                      className={`group rounded-2xl overflow-hidden bg-[#0C121E] border border-white/10 hover:border-[#F59E0B]/50 transition-colors flex flex-col ${
+                      className={`group flex flex-col text-left ${
                         idx === 0 && seasonItems.length >= 4
                           ? "sm:col-span-2 lg:col-span-2"
                           : ""
@@ -158,7 +158,7 @@ export default function GalleryPage() {
                         type="button"
                         onClick={(e) => openModal(item.id, e.currentTarget)}
                         aria-label={`Open ${item.title} (${item.yearLabel}) in enlarged viewer`}
-                        className="relative w-full aspect-[16/10] bg-[#06090F] overflow-hidden cursor-pointer block text-left"
+                        className="relative w-full aspect-[16/10] bg-zinc-950 overflow-hidden cursor-pointer block text-left"
                       >
                         {item.type === "video" ? (
                           <>
@@ -172,7 +172,7 @@ export default function GalleryPage() {
                               aria-label={item.title}
                               className="h-full w-full object-cover"
                             />
-                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#06090F]/85 border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FBBF24]">
+                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-black/85 border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
                               <Film className="h-3.5 w-3.5" aria-hidden="true" />
                               Video
                             </span>
@@ -192,29 +192,27 @@ export default function GalleryPage() {
                         )}
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#06090F]/85 border border-white/15 text-white group-hover:bg-[#F59E0B] group-hover:text-[#06090F] transition-colors"
+                          className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center bg-black/85 border border-white/20 text-white group-hover:bg-[#FACC15] group-hover:text-black transition-colors"
                         >
                           <Expand className="h-4 w-4" />
                         </span>
                       </button>
 
-                      <div className="p-5 text-left flex-1 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-1.5">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#34D399]">
-                              {item.category}
-                            </span>
-                            <span className="text-[12px] font-medium text-slate-400">
-                              {item.yearLabel}
-                            </span>
-                          </div>
-                          <h3 className="font-display text-[18px] font-bold text-white">
-                            {item.title}
-                          </h3>
-                          <p className="mt-1.5 text-[14px] leading-[1.6] text-slate-300">
-                            {item.caption}
-                          </p>
+                      <div className="pt-4">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
+                            {item.category}
+                          </span>
+                          <span className="text-[12px] font-medium text-zinc-500">
+                            {item.yearLabel}
+                          </span>
                         </div>
+                        <h3 className="font-display text-[18px] font-bold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-[14px] leading-[1.6] text-zinc-400">
+                          {item.caption}
+                        </p>
                       </div>
                     </article>
                   ))}
@@ -231,16 +229,16 @@ export default function GalleryPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="gallery-modal-title"
-          className="fixed inset-0 z-[95] bg-[#06090F]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[95] bg-black/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={closeModal}
         >
           <div
-            className="relative w-full max-w-4xl rounded-2xl bg-[#0C121E] border border-white/15 overflow-hidden text-white shadow-2xl"
+            className="relative w-full max-w-4xl bg-black border border-white/20 overflow-hidden text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
               <div className="text-left">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FBBF24]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FACC15]">
                   {activeItem.yearLabel} · {activeItem.category}
                 </span>
                 <h2
@@ -255,13 +253,13 @@ export default function GalleryPage() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close media viewer"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#FBBF24] hover:text-[#FBBF24] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] hover:text-[#FACC15] cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative bg-[#06090F] aspect-[16/10] w-full flex items-center justify-center">
+            <div className="relative bg-black aspect-[16/10] w-full flex items-center justify-center">
               {activeItem.type === "video" ? (
                 <video
                   src={activeItem.src}
@@ -282,8 +280,8 @@ export default function GalleryPage() {
               )}
             </div>
 
-            <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
-              <p className="text-[14px] text-slate-300 text-left">
+            <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/15">
+              <p className="text-[14px] text-zinc-300 text-left">
                 {activeItem.caption}
               </p>
               <div className="flex items-center gap-2 shrink-0">
@@ -296,11 +294,11 @@ export default function GalleryPage() {
                     )
                   }
                   aria-label="Previous gallery item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#FBBF24] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] cursor-pointer"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
-                <span className="text-[12px] text-slate-400 px-2">
+                <span className="text-[12px] text-zinc-400 px-2">
                   {activeIndex + 1} / {visibleItems.length}
                 </span>
                 <button
@@ -309,7 +307,7 @@ export default function GalleryPage() {
                     setActiveIndex((activeIndex + 1) % visibleItems.length)
                   }
                   aria-label="Next gallery item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#FBBF24] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] cursor-pointer"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

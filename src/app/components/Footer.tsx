@@ -15,7 +15,7 @@ const FOOTER_ROUTES = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#06090F] text-slate-300 border-t border-white/10">
+    <footer className="bg-black text-zinc-400 border-t border-white/15">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
@@ -28,7 +28,7 @@ export default function Footer() {
                 className="h-11 w-auto object-contain"
               />
             </Link>
-            <p className="text-[14px] leading-relaxed text-slate-300 max-w-md">
+            <p className="text-[14px] leading-relaxed text-zinc-400 max-w-md">
               Official student-run solar electric vehicle team of{" "}
               {SITE_META.college}, {SITE_META.city}. Designing, fabricating, and
               racing zero-emission solar cars since {SITE_META.founded}.
@@ -36,15 +36,15 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="section-eyebrow text-[#FBBF24] mb-4">
-              Explore
+            <h2 className="section-eyebrow text-[#FACC15] mb-4">
+              Navigation
             </h2>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px]">
               {FOOTER_ROUTES.map((route) => (
                 <li key={route.href}>
                   <Link
                     href={route.href}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="text-zinc-300 hover:text-[#FACC15] transition-colors"
                   >
                     {route.label}
                   </Link>
@@ -54,16 +54,16 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-4">
-            <h2 className="section-eyebrow text-[#FBBF24]">
-              Connect
+            <h2 className="section-eyebrow text-[#FACC15]">
+              Workshop &amp; Contact
             </h2>
-            <p className="text-[14px] leading-relaxed text-slate-300">
+            <p className="text-[14px] leading-relaxed text-zinc-400">
               {SITE_META.address}
             </p>
             <p>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[14px] font-semibold text-[#FBBF24] hover:underline"
+                className="text-[14px] font-semibold text-white hover:text-[#FACC15] transition-colors"
               >
                 {SITE_META.email}
               </a>
@@ -76,7 +76,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`DJS Helios on ${s.name} (opens in new tab)`}
-                  className="text-[13px] font-medium text-slate-300 hover:text-[#34D399] transition-colors"
+                  className="text-[13px] font-medium text-zinc-300 hover:text-[#FACC15] transition-colors"
                 >
                   {s.name}
                 </a>
@@ -85,12 +85,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-zinc-500">
           <p>
             DJS Helios · {SITE_META.college}, {SITE_META.city}
           </p>
-          <p className="text-[#34D399] font-medium">
-            Solar Electric Is The Future · Built Since {SITE_META.founded}
+          <p className="text-zinc-300 font-medium">
+            Solar Electric Is The Future · Engineered Since {SITE_META.founded}
           </p>
         </div>
       </div>

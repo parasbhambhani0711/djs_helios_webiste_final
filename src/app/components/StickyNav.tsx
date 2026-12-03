@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
-const SIDE_LINKS = [
+const NAV_ROUTES = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Editions", href: "/cars" },
@@ -44,15 +44,14 @@ export default function StickyNav() {
 
   return (
     <>
-      {/* Ultra-Clean Top Header: Logo Only on Left, Partner CTA + Side Drawer Trigger on Right */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           scrolled || pathname !== "/"
-            ? "bg-[#06090F]/90 backdrop-blur-md border-b border-white/10"
-            : "bg-gradient-to-b from-[#06090F]/80 to-transparent"
+            ? "bg-black/90 backdrop-blur-md border-b border-white/10"
+            : "bg-gradient-to-b from-black/75 to-transparent"
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="DJS Helios Home"
@@ -71,7 +70,7 @@ export default function StickyNav() {
           <div className="flex items-center gap-3">
             <Link
               href="/partners"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-5 py-2.5 text-[13px] font-bold text-[#06090F] transition-colors"
+              className="hidden sm:inline-flex items-center justify-center bg-[#FACC15] hover:bg-[#EAB308] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
             >
               Partner With Us
             </Link>
@@ -83,58 +82,25 @@ export default function StickyNav() {
               }
               aria-expanded={drawerOpen}
               aria-controls="side-navigation-drawer"
-              aria-label={drawerOpen ? "Close navigation menu" : "Open side navigation menu"}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0C121E]/85 hover:border-[#FBBF24] px-4 py-2.5 text-[13px] font-semibold text-white transition-colors cursor-pointer"
+              aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex items-center gap-2 border border-white/25 bg-black/80 hover:border-[#FACC15] px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
             >
-              <Menu className="h-4 w-4 text-[#FBBF24]" aria-hidden="true" />
+              <Menu className="h-4 w-4 text-[#FACC15]" aria-hidden="true" />
               <span className="hidden xs:inline">Menu</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Slim Desktop Side Navigation Rail (Links Shifted to the Right Edge) */}
-      <nav
-        aria-label="Side route navigation"
-        className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-1.5 rounded-2xl border border-white/10 bg-[#0C121E]/85 backdrop-blur-md px-3 py-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
-      >
-        {SIDE_LINKS.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={`group flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                active
-                  ? "text-[#FBBF24] bg-white/5"
-                  : "text-slate-300 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <span>{item.label}</span>
-              <span
-                aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                  active
-                    ? "bg-[#FBBF24]"
-                    : "bg-slate-600 group-hover:bg-[#34D399]"
-                }`}
-              />
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* Slide-Out Full Side Navigation Drawer (All Screen Sizes) */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-[80] bg-[#06090F]/75 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex justify-end"
           onClick={() => setOpenedPath(null)}
         >
           <aside
             id="side-navigation-drawer"
-            aria-label="Side navigation panel"
-            className="w-full max-w-sm h-full bg-[#0C121E] border-l border-white/15 px-7 py-7 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            aria-label="Website navigation menu"
+            className="w-full max-w-sm h-full bg-black border-l border-white/15 px-7 py-7 flex flex-col justify-between shadow-2xl overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
@@ -150,29 +116,29 @@ export default function StickyNav() {
                   ref={closeBtnRef}
                   type="button"
                   onClick={() => setOpenedPath(null)}
-                  aria-label="Close side navigation"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#FBBF24] hover:text-[#FBBF24] cursor-pointer"
+                  aria-label="Close navigation menu"
+                  className="flex h-10 w-10 items-center justify-center border border-white/25 text-white hover:border-[#FACC15] hover:text-[#FACC15] cursor-pointer"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav aria-label="All website pages" className="mt-6 flex flex-col gap-1.5">
-                {SIDE_LINKS.map((item, idx) => {
+              <nav aria-label="All website pages" className="mt-6 flex flex-col gap-1">
+                {NAV_ROUTES.map((item, idx) => {
                   const active = pathname === item.href;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 text-[14px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                         active
-                          ? "bg-[#F59E0B]/15 text-[#FBBF24] border border-[#F59E0B]/30"
-                          : "text-slate-200 hover:bg-white/5 hover:text-white"
+                          ? "bg-[#FACC15]/10 text-[#FACC15] border-l-2 border-[#FACC15]"
+                          : "text-zinc-300 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-display text-[11px] text-slate-400">
+                        <span className="font-display text-[11px] text-zinc-500">
                           0{idx + 1}
                         </span>
                         {item.label}
@@ -185,15 +151,15 @@ export default function StickyNav() {
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-3 text-left">
-              <p className="text-[12px] uppercase tracking-[0.12em] text-[#34D399] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#FACC15] font-semibold">
                 Road to SEVC 2027
               </p>
-              <p className="text-[13px] text-slate-300 leading-relaxed">
+              <p className="text-[13px] text-zinc-400 leading-relaxed">
                 Dwarkadas J. Sanghvi College of Engineering, Mumbai.
               </p>
               <Link
                 href="/partners"
-                className="inline-flex w-full justify-center rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-5 py-3 text-[14px] font-bold text-[#06090F] transition-colors"
+                className="inline-flex w-full justify-center bg-[#FACC15] hover:bg-[#EAB308] px-5 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
               >
                 Partner With Us
               </Link>

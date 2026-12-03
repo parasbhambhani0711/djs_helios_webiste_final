@@ -45,18 +45,15 @@ export default function CountUpStat({
   const renderedValue = prefersReducedMotion ? target : displayValue;
 
   return (
-    <div
-      ref={ref}
-      className="rounded-2xl bg-[#0C121E] border border-white/10 p-6 sm:p-7 text-left hover:border-[#F59E0B]/40 transition-colors"
-    >
-      <div className="font-display text-[44px] sm:text-[52px] font-bold leading-none text-[#FBBF24] tabular-nums">
+    <div ref={ref} className="px-0 lg:px-7 first:pl-0 last:pr-0 py-6 lg:py-2 text-left">
+      <div className="font-display text-[48px] sm:text-[56px] font-bold leading-none text-white tabular-nums">
         {renderedValue}
-        <span className="text-[#34D399]">{suffix}</span>
+        {suffix && <span className="text-[#FACC15]">{suffix}</span>}
       </div>
-      <h3 className="mt-3 font-display text-[17px] font-bold text-white">
+      <h3 className="mt-3 font-display text-[17px] font-semibold text-[#FACC15]">
         {label}
       </h3>
-      <p className="mt-1.5 text-[13px] leading-[1.6] text-slate-300">
+      <p className="mt-1.5 text-[14px] leading-[1.6] text-zinc-400">
         {detail}
       </p>
     </div>

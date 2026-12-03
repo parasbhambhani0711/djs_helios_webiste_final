@@ -2,49 +2,46 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
 import { EDITIONS, VISION_2027 } from "@/data/helios";
 
 export default function CarsPage() {
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SubpageHeader
         label="Vehicle Editions"
         title="Every DJS Helios solar electric car, from 2017 to 2026."
         description="Each edition is engineered for that competition season's technical rulebook—validated through static design audits and on-track endurance runs."
       />
 
-      {/* Upcoming SEVC 2027 Banner */}
-      <section className="w-full border-b border-white/10 py-14">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7">
-          <div className="rounded-2xl bg-[#0C121E] border border-[#F59E0B]/35 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="text-left max-w-2xl">
-              <span className="inline-flex items-center gap-2 section-eyebrow text-[#34D399] mb-2">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                In Development
-              </span>
-              <h2 className="font-display text-[24px] font-bold text-white">
-                {VISION_2027.targetEvent}
-              </h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
-                {VISION_2027.summary}
-              </p>
-            </div>
-            <Link
-              href="/partners"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] px-6 py-3.5 text-[14px] font-bold text-[#06090F] transition-colors shrink-0"
-            >
-              Sponsor Next Build
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+      {/* Upcoming SEVC 2027 Editorial Band */}
+      <section className="w-full border-b border-white/15 py-14">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-l-2 border-[#FACC15] pl-6">
+          <div className="text-left max-w-2xl">
+            <span className="section-eyebrow text-[#FACC15] block mb-2">
+              In Active Development
+            </span>
+            <h2 className="font-display text-[24px] font-bold text-white">
+              {VISION_2027.targetEvent}
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-zinc-300">
+              {VISION_2027.summary}
+            </p>
           </div>
+          <Link
+            href="/partners"
+            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors shrink-0 self-start lg:self-center"
+          >
+            Sponsor Next Build
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
       {/* Complete Past to Current Lineup */}
       <section className="w-full py-20 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-7 divide-y divide-white/10">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 divide-y divide-white/15">
           {EDITIONS.map((item, idx) => (
             <article
               key={item.edition}
@@ -53,7 +50,7 @@ export default function CarsPage() {
               <div
                 className={`lg:col-span-6 ${idx % 2 === 1 ? "lg:order-2" : ""}`}
               >
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#0C121E] border border-white/15 shadow-lg">
+                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
                   <Image
                     src={item.photo}
                     alt={item.photoAlt}
@@ -70,10 +67,10 @@ export default function CarsPage() {
                 }`}
               >
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="section-eyebrow text-[#FBBF24]">
+                  <span className="section-eyebrow text-[#FACC15]">
                     {item.seasonTag}
                   </span>
-                  <span className="text-[12px] font-semibold text-[#34D399]">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
                     {item.competition}
                   </span>
                 </div>
@@ -81,21 +78,21 @@ export default function CarsPage() {
                 <h2 className="font-display text-[32px] font-bold text-white">
                   {item.edition}
                 </h2>
-                <p className="mt-2 text-[15px] font-semibold text-[#34D399]">
+                <p className="mt-2 text-[15px] font-semibold text-[#FACC15]">
                   {item.highlight}
                 </p>
-                <p className="mt-4 text-[16px] leading-[1.75] text-slate-300">
+                <p className="mt-4 text-[16px] leading-[1.75] text-zinc-300">
                   {item.summary}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
                   {item.highlights.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2.5 text-[14px] text-slate-200"
+                      className="flex items-start gap-2.5 text-[14px] text-zinc-200"
                     >
                       <CheckCircle2
-                        className="h-4 w-4 text-[#34D399] shrink-0 mt-1"
+                        className="h-4 w-4 text-[#FACC15] shrink-0 mt-1"
                         aria-hidden="true"
                       />
                       <span>{point}</span>

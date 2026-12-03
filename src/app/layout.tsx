@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Chakra_Petch, Plus_Jakarta_Sans } from "next/font/google";
+import { Chakra_Petch, Outfit } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import StickyNav from "./components/StickyNav";
 import Footer from "./components/Footer";
@@ -13,10 +13,10 @@ const chakraPetch = Chakra_Petch({
   weight: ["500", "600", "700"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -50,9 +50,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${chakraPetch.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${chakraPetch.variable} ${outfit.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative bg-[#06090F] text-slate-50">
+      <body className="min-h-full flex flex-col relative bg-black text-white">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
