@@ -112,16 +112,19 @@ function TeamPageInner() {
                 Current Leadership &amp; Members
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                {CURRENT_SQUAD.map((member) => (
+                {CURRENT_SQUAD.map((member, idx) => (
                   <article
                     key={member.name}
                     className="flex flex-col items-center text-center"
                   >
+                    <span className="font-display text-[12px] font-bold tracking-[0.16em] text-zinc-500 mb-3">
+                      0{idx + 1}
+                    </span>
                     <div
                       aria-hidden="true"
                       className="h-36 w-36 rounded-full border-2 border-[#FACC15]/80 bg-zinc-950 flex flex-col items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.1)]"
                     >
-                      <span className="font-display text-[34px] font-bold text-white leading-none">
+                      <span className="font-display italic text-[34px] font-bold text-white leading-none">
                         {member.initials}
                       </span>
                     </div>

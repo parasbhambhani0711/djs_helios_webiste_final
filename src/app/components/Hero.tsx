@@ -32,6 +32,12 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black"
       />
 
+      {/* Subtle Motorsport Speed-Tick Corner Accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-6 sm:right-12 h-2.5 w-24 speed-ticks opacity-75"
+      />
+
       {/* Centered Identity + Catchy Sponsor Subtitle */}
       <div className="relative z-10 mx-auto max-w-[960px]">
         <p className="section-eyebrow text-[#FACC15] mb-4 animate-rise">
@@ -39,7 +45,7 @@ export default function Hero() {
         </p>
 
         <h1
-          className="display-xl text-[clamp(3.2rem,9.5vw,7.6rem)] uppercase tracking-[-0.02em] text-white animate-rise"
+          className="display-xl italic text-[clamp(3.2rem,9.5vw,7.6rem)] uppercase tracking-[-0.02em] text-white animate-rise"
           style={{
             textShadow: "0 14px 48px rgba(0,0,0,0.75)",
             animationDelay: "60ms",
@@ -76,14 +82,14 @@ export default function Hero() {
         >
           <Link
             href="/partners"
-            className="inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
+            className="btn-chamfer inline-flex items-center gap-2 bg-[#FACC15] hover:bg-[#EAB308] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-black transition-colors"
           >
             Partner With Us
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
             href="#about-us"
-            className="inline-flex items-center border border-white/50 bg-black/45 hover:border-[#FACC15] hover:text-[#FACC15] px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors"
+            className="btn-chamfer inline-flex items-center border border-white/50 bg-black/45 hover:border-[#FACC15] hover:text-[#FACC15] px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors"
           >
             Explore Story
           </a>

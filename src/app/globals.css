@@ -28,6 +28,38 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
+  /* Motorsport chamfered sharp corners (PDKART-inspired) */
+  .btn-chamfer {
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+  }
+  .frame-chamfer {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      0 100%
+    );
+  }
+  .slant-photo {
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  }
+  .speed-ticks {
+    background-image: repeating-linear-gradient(
+      -55deg,
+      rgba(250, 204, 21, 0.75) 0px,
+      rgba(250, 204, 21, 0.75) 5px,
+      transparent 5px,
+      transparent 12px
+    );
+  }
 }
 
 html {

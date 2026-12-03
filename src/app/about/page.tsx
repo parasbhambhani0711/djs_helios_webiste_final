@@ -43,10 +43,20 @@ export default function AboutPage() {
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start border-t border-white/15 pt-12 first:border-t-0 first:pt-0"
             >
               <div className="lg:col-span-4 lg:sticky lg:top-28 text-left">
+                <div className="flex items-center gap-2.5 font-display text-[13px] font-bold tracking-[0.14em] mb-3">
+                  <span className="text-[#FACC15]">0{idx + 1}</span>
+                  <span className="h-px w-10 bg-white/25 relative overflow-hidden">
+                    <span
+                      className="absolute inset-y-0 left-0 bg-[#FACC15]"
+                      style={{ width: `${((idx + 1) / STORY_CHAPTERS.length) * 100}%` }}
+                    />
+                  </span>
+                  <span className="text-zinc-500">0{STORY_CHAPTERS.length}</span>
+                </div>
                 <span className="section-eyebrow text-[#FACC15] block mb-2">
-                  Chapter 0{idx + 1} · {chapter.era}
+                  {chapter.era}
                 </span>
-                <h2 className="font-display text-[28px] sm:text-[32px] font-bold text-white leading-tight">
+                <h2 className="font-display italic uppercase text-[28px] sm:text-[32px] font-bold text-white leading-tight">
                   {chapter.title}
                 </h2>
               </div>
