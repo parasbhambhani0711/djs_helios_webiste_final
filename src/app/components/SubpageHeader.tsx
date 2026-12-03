@@ -1,6 +1,5 @@
-"use client";
-
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 interface SubpageHeaderProps {
   label: string;
@@ -14,30 +13,37 @@ export default function SubpageHeader({
   description,
 }: SubpageHeaderProps) {
   return (
-    <section
-      className="w-full text-white pt-32 pb-20 border-b border-white/10"
-      style={{
-        background:
-          "radial-gradient(120% 90% at 50% 8%, #2b6cb0 0%, #1c4a7d 45%, #191933 88%)",
-      }}
-    >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 text-left">
+    <section className="relative w-full overflow-hidden bg-[#070B12] text-white pt-32 pb-20 border-b border-white/10 solar-cell-grid">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#F59E0B]/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#F59E0B] via-[#34D399] to-transparent"
+      />
+
+      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-7 text-left">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-[0.14em] text-white/70 hover:text-white transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-300 hover:text-[#FBBF24] transition-colors mb-7"
         >
-          <span>←</span> Back to Home
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to Home
         </Link>
 
-        <div className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] mb-3">
-          {label}
+        <div className="flex items-center gap-2.5 mb-3">
+          <span className="inline-block h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true" />
+          <span className="section-eyebrow text-[#FBBF24]">
+            {label}
+          </span>
         </div>
 
-        <h1 className="display-xl text-[clamp(2.4rem,5.4vw,4.4rem)] text-white max-w-3xl">
+        <h1 className="display-xl text-[clamp(2.25rem,5vw,4rem)] text-white max-w-4xl">
           {title}
         </h1>
 
-        <p className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-white/80">
+        <p className="mt-5 max-w-[62ch] text-[17px] leading-relaxed text-slate-300">
           {description}
         </p>
       </div>

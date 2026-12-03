@@ -1,242 +1,196 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { Suspense } from "react";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Award } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
-
-const SOLO_PORTRAITS = [
-  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=480&q=80",
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=480&q=80",
-  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=480&q=80",
-  "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=480&q=80",
-  "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=480&q=80",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=480&q=80",
-];
-
-const CURRENT_SQUAD = [
-  {
-    name: "Ved Singh",
-    role: "Team Captain",
-    division: "Leadership & Mechanical Engineering",
-    photo: SOLO_PORTRAITS[0],
-  },
-  {
-    name: "Kavyal Vegad",
-    role: "Vice Captain",
-    division: "Leadership & Operations",
-    photo: SOLO_PORTRAITS[1],
-  },
-  {
-    name: "Siya Rozani",
-    role: "Electronics Head",
-    division: "Electronics, Solar & Artificial Intelligence",
-    photo: SOLO_PORTRAITS[2],
-  },
-  {
-    name: "Sameeksha Khadpe",
-    role: "Mechanical Head",
-    division: "Mechanical Engineering & Chassis",
-    photo: SOLO_PORTRAITS[3],
-  },
-  {
-    name: "Person X",
-    role: "Team Manager",
-    division: "Management, Sponsorships & Logistics",
-    photo: SOLO_PORTRAITS[4],
-  },
-  {
-    name: "Shubham Bhise",
-    role: "Team Member",
-    division: "Mechanical Engineering",
-    photo: SOLO_PORTRAITS[5],
-  },
-];
-
-const PAST_COHORTS = [
-  {
-    season: "Academic Year 2024–2025",
-    achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design)",
-    groupPhoto: "/gallery/proof-1.jpeg",
-    members: [
-      { name: "Rupesh Bag", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 4th Year" },
-      { name: "Mayank Gupta", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Pradyun More", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Jay Jethva", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Nehal Govekar", detail: "Mechanical Engineering · 3rd Year" },
-      { name: "Kartik Panchal", detail: "Electronics & Telecommunication · 3rd Year" },
-    ],
-  },
-  {
-    season: "Academic Year 2023–2024",
-    achievement: "Vehicle Design & Fabrication Cohort",
-    groupPhoto: "/hall-of-fame/timeline/2019.jpg",
-    members: [
-      { name: "Yash Sharma", detail: "Mechanical Engineering · 3rd Year" },
-      { name: "Rishab Panchal", detail: "Mechanical Engineering · 3rd Year" },
-      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 3rd Year" },
-      { name: "Virti Shah", detail: "Information Technology · 3rd Year" },
-      { name: "Riya Parekh", detail: "Computer Science (ICB) · 3rd Year" },
-      { name: "Manav Sanghvi", detail: "Mechanical Engineering · 2nd Year" },
-      { name: "Chitresh Purohit", detail: "Mechanical Engineering · 3rd Year" },
-    ],
-  },
-  {
-    season: "Academic Year 2022–2023",
-    achievement: "Electric Solar Vehicle Championship 3000 · 8th Overall & Go Green Future Award",
-    groupPhoto: "/hall-of-fame/timeline/2018.png",
-    members: [
-      { name: "Hitharth Gandhi", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Chinmay Dalal", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Rugved Mahulkar", detail: "Mechanical Engineering · 4th Year" },
-      { name: "Nipun Menon", detail: "Electronics & Telecommunication · 3rd Year" },
-      { name: "Riya Parekh", detail: "Computer Science (ICB) · 2nd Year" },
-      { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 2nd Year" },
-      { name: "Virti Shah", detail: "Information Technology · 2nd Year" },
-      { name: "Yash Sharma", detail: "Mechanical Engineering · 2nd Year" },
-    ],
-  },
-];
+import { CURRENT_SQUAD, PAST_COHORTS, SITE_META } from "@/data/helios";
 
 function TeamPageInner() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<"current" | "past">(
-    searchParams.get("tab") === "past" ? "past" : "current"
-  );
+  const activeTab: "current" | "past" =
+    searchParams.get("tab") === "past" ? "past" : "current";
 
-  useEffect(() => {
-    setActiveTab(searchParams.get("tab") === "past" ? "past" : "current");
-  }, [searchParams]);
+  const setActiveTab = (tab: "current" | "past") => {
+    router.replace(tab === "past" ? "/team?tab=past" : "/team", {
+      scroll: false,
+    });
+  };
 
   return (
-    <div className="min-h-screen bg-[#f5f1e8] text-[#191933]">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#0B121E]">
       <SubpageHeader
         label="Team & Past Squads"
         title="The students building DJS Helios."
-        description="Led under Faculty Advisor Dr. Bronin Cyriac at Dwarkadas J. Sanghvi College of Engineering, Mumbai."
+        description={`Guided by ${SITE_META.facultyAdvisor.name} at ${SITE_META.college}, ${SITE_META.city}.`}
       />
 
-      <section className="w-full border-b border-[#191933]/10 bg-[#fffdf8]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 flex items-center gap-10">
+      <section
+        aria-label="Team cohort switcher"
+        className="w-full border-b border-[#0B121E]/10 bg-white sticky top-20 z-30"
+      >
+        <div
+          role="tablist"
+          aria-label="Team roster views"
+          className="max-w-[1280px] mx-auto px-5 sm:px-7 flex items-center gap-8"
+        >
           <button
             type="button"
+            role="tab"
+            id="tab-current"
+            aria-selected={activeTab === "current"}
+            aria-controls="panel-current"
             onClick={() => setActiveTab("current")}
-            className={`py-5 font-mono-hud text-[11px] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
+            className={`py-4 text-[13px] font-semibold uppercase tracking-[0.1em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "current"
-                ? "border-[#E08A1E] text-[#191933] font-semibold"
-                : "border-transparent text-[#191933]/50 hover:text-[#191933]"
+                ? "border-[#B45309] text-[#0B121E]"
+                : "border-transparent text-[#475569] hover:text-[#0B121E]"
             }`}
           >
-            Current Team
+            Current Squad
           </button>
           <button
             type="button"
+            role="tab"
+            id="tab-past"
+            aria-selected={activeTab === "past"}
+            aria-controls="panel-past"
             onClick={() => setActiveTab("past")}
-            className={`py-5 font-mono-hud text-[11px] uppercase tracking-[0.14em] border-b-2 transition-colors cursor-pointer ${
+            className={`py-4 text-[13px] font-semibold uppercase tracking-[0.1em] border-b-2 transition-colors cursor-pointer ${
               activeTab === "past"
-                ? "border-[#E08A1E] text-[#191933] font-semibold"
-                : "border-transparent text-[#191933]/50 hover:text-[#191933]"
+                ? "border-[#B45309] text-[#0B121E]"
+                : "border-transparent text-[#475569] hover:text-[#0B121E]"
             }`}
           >
-            Past Squads (2022–2025)
+            Past Cohorts (2022–2025)
           </button>
         </div>
       </section>
 
       {activeTab === "current" ? (
-        <section className="w-full bg-[#f5f1e8]">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 space-y-16">
-            <div className="p-8 rounded-2xl bg-[#fffdf8] border border-[#191933]/10 text-left">
-              <span className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-[#E08A1E]">
-                Faculty Advisor
+        <section
+          id="panel-current"
+          role="tabpanel"
+          aria-labelledby="tab-current"
+          className="w-full bg-[#F7F6F2]"
+        >
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 space-y-14">
+            <div className="rounded-2xl bg-[#070B12] text-white p-8 border border-white/10 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <span className="section-eyebrow text-[#FBBF24]">
+                  {SITE_META.facultyAdvisor.role}
+                </span>
+                <h2 className="mt-1.5 font-display text-[28px] font-bold">
+                  {SITE_META.facultyAdvisor.name}
+                </h2>
+                <p className="mt-1 text-[15px] text-slate-300">
+                  {SITE_META.facultyAdvisor.department}
+                </p>
+              </div>
+              <span className="text-[13px] font-medium text-[#34D399]">
+                Faculty Mentor &amp; Institutional Advisor
               </span>
-              <h2 className="mt-2 font-display text-[26px] font-bold text-[#191933]">
-                Dr. Bronin Cyriac
-              </h2>
-              <p className="mt-1 text-[15px] text-[#191933]/70">
-                Department of Mechanical Engineering · Dwarkadas J. Sanghvi College of Engineering
-              </p>
             </div>
 
             <div>
-              <h2 className="display-xl text-[32px] text-[#191933] mb-10 text-left">
-                Current Team
+              <h2 className="display-xl text-[32px] text-[#0B121E] mb-8 text-left">
+                Current Leadership &amp; Members
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {CURRENT_SQUAD.map((member) => (
-                  <div key={member.name} className="text-left group">
-                    <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 mb-4 shadow-sm">
-                      <Image
-                        src={member.photo}
-                        alt={member.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        quality={82}
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      />
+                  <article
+                    key={member.name}
+                    className="rounded-2xl bg-white border border-[#0B121E]/10 p-7 text-left shadow-sm flex flex-col justify-between"
+                  >
+                    <div>
+                      <div
+                        aria-hidden="true"
+                        className="mb-6 aspect-[4/3] rounded-xl bg-[#0E1624] solar-cell-grid border border-white/10 flex flex-col items-center justify-center relative overflow-hidden"
+                      >
+                        <div className="h-20 w-20 rounded-full bg-[#070B12] border-2 border-[#FBBF24] flex items-center justify-center font-display text-[26px] font-bold text-[#FBBF24]">
+                          {member.initials}
+                        </div>
+                        <span className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+                          {member.role}
+                        </span>
+                      </div>
+
+                      <span className="section-eyebrow text-[#B45309] block">
+                        {member.role}
+                      </span>
+                      <h3 className="mt-1 font-display text-[22px] font-bold text-[#0B121E]">
+                        {member.name}
+                      </h3>
+                      <p className="text-[14px] font-medium text-[#047857] mt-0.5">
+                        {member.division}
+                      </p>
                     </div>
-                    <span className="font-mono-hud text-[10px] uppercase tracking-[0.14em] text-[#E08A1E] block">
-                      {member.role}
-                    </span>
-                    <h3 className="mt-1 text-[20px] font-bold text-[#191933]">
-                      {member.name}
-                    </h3>
-                    <p className="text-[14px] text-[#191933]/65 mt-0.5">
-                      {member.division}
+
+                    <p className="mt-4 pt-4 border-t border-[#0B121E]/10 text-[14px] leading-[1.6] text-[#475569]">
+                      {member.focus}
                     </p>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
       ) : (
-        <section className="w-full bg-[#f5f1e8]">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 divide-y divide-[#191933]/10">
+        <section
+          id="panel-past"
+          role="tabpanel"
+          aria-labelledby="tab-past"
+          className="w-full bg-[#F7F6F2]"
+        >
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 divide-y divide-[#0B121E]/10">
             {PAST_COHORTS.map((cohort) => (
-              <div
+              <article
                 key={cohort.season}
-                className="py-20 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+                className="py-16 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
               >
                 <div className="lg:col-span-6">
-                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 shadow-[0_18px_40px_rgba(25,25,51,0.1)]">
+                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#070B12] border border-[#0B121E]/10 shadow-md">
                     <Image
                       src={cohort.groupPhoto}
-                      alt={cohort.season}
+                      alt={cohort.groupPhotoAlt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      quality={82}
                       className="object-cover"
                     />
                   </div>
                 </div>
 
                 <div className="lg:col-span-6 text-left">
-                  <span className="font-mono-hud text-[11px] uppercase tracking-[0.14em] text-[#E08A1E] block mb-2">
+                  <span className="section-eyebrow text-[#B45309] block mb-2">
                     {cohort.season}
                   </span>
-                  <h3 className="font-display text-[26px] font-bold text-[#191933] leading-snug">
-                    {cohort.achievement}
+                  <h3 className="font-display text-[26px] font-bold text-[#0B121E] leading-snug inline-flex items-start gap-2">
+                    <Award
+                      className="h-5 w-5 text-[#047857] shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <span>{cohort.achievement}</span>
                   </h3>
 
-                  <div className="mt-8 border-t border-[#191933]/10 divide-y divide-[#191933]/10">
+                  <ul className="mt-6 border-t border-[#0B121E]/10 divide-y divide-[#0B121E]/10">
                     {cohort.members.map((person) => (
-                      <div
+                      <li
                         key={person.name}
-                        className="py-3 flex items-center justify-between gap-4 text-[15px]"
+                        className="py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
                       >
-                        <span className="font-semibold text-[#191933]">
+                        <span className="font-semibold text-[#0B121E]">
                           {person.name}
                         </span>
-                        <span className="text-[#191933]/60 text-[14px]">
+                        <span className="text-[#475569] text-[14px]">
                           {person.detail}
                         </span>
-                      </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
@@ -247,7 +201,7 @@ function TeamPageInner() {
 
 export default function TeamPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f5f1e8]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F7F6F2]" />}>
       <TeamPageInner />
     </Suspense>
   );

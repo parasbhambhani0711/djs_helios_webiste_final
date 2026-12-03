@@ -1,153 +1,184 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { Award, ArrowRight } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
-import SplitFlapBoard from "../components/SplitFlapBoard";
+import { EDITIONS, KEY_HIGHLIGHTS, PRESS_CLIPPINGS } from "@/data/helios";
 
-const LEGACY_SEASONS = [
+const AWARD_PHOTOS = [
   {
-    year: "2024",
-    event: "Bharat Solar Vehicle Challenge · Season 1 (Coimbatore)",
-    headline: "5th of 12 Overall · 3rd Cost Evaluation · 4th Design Evaluation",
-    summary:
-      "Competed against 12 national solar vehicle teams in Coimbatore (October 2024), securing All India Rank 4 in Design Evaluation, All India Rank 3 in Cost Evaluation, and 5th place overall.",
-    photo: "/hall-of-fame/timeline/2026.jpg",
+    src: "/gallery/trophy-1.jpeg",
+    title: "2018 Overall Championship Trophy",
+    alt: "DJS Helios 2018 overall national solar championship trophy",
   },
   {
-    year: "2022–23",
-    event: "Electric Solar Vehicle Championship 3000",
-    headline: "8th Overall · Go Green – Future Award",
-    summary:
-      "Earned the Go Green – Future Award alongside 4th in Design Report prelims and 6th in the Innovation Round.",
-    photo: "/hall-of-fame/timeline/2024&2025.jpg",
+    src: "/gallery/trophy-2.jpeg",
+    title: "Endurance & Acceleration Trophies",
+    alt: "Collection of DJS Helios national podium trophies",
   },
   {
-    year: "2019",
-    event: "Electric Solar Vehicle Championship 2019",
-    headline: "7th of 120 Teams · 1st in Business Plan & Cost Report",
-    summary:
-      "Returned as defending champions against 120 national squads—winning 1st in Business Plan & Cost Report and 2nd in Acceleration.",
-    photo: "/hall-of-fame/timeline/2019.jpg",
+    src: "/gallery/cleared-sticker.jpeg",
+    title: "Technical Scrutineering Clearance",
+    alt: "Technical inspection clearance sticker mounted on chassis",
   },
   {
-    year: "2018",
-    event: "Electric Solar Vehicle Championship & Indo-Asian Solar Challenge",
-    headline: "Champions of Asia · All India Rank 1 Adventure Class",
-    summary:
-      "Became the only team ever to simultaneously hold both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles—winning 1st in Acceleration, Hill Climb, Business Plan, Endurance, and Design.",
-    photo: "/hall-of-fame/timeline/2018.png",
+    src: "/gallery/proof-3.jpeg",
+    title: "Pit Lane Preparation",
+    alt: "Students preparing solar electric vehicle in pit lane",
   },
-  {
-    year: "2017",
-    event: "Electric Solar Vehicle Championship 2017",
-    headline: "22nd of 137 Teams · Go Green Award",
-    summary:
-      "Completed all dynamic rounds in our debut national solar championship and won the Go Green Award plus People's Choice runner-up.",
-    photo: "/hall-of-fame/timeline/2017.jpg",
-  },
-];
-
-const BOARD_ROWS = [
-  { year: "2024", competition: "Bharat Solar Challenge", location: "Coimbatore", result: "5th Overall", podium: true },
-  { year: "2024", competition: "BSVC Cost Evaluation", location: "Coimbatore", result: "3rd All India", podium: true },
-  { year: "2024", competition: "BSVC Design Evaluation", location: "Coimbatore", result: "4th All India", podium: false },
-  { year: "2022", competition: "ESVC 3000", location: "National", result: "Go Green Future", podium: true },
-  { year: "2019", competition: "ESVC Business & Cost", location: "National", result: "1st Place", podium: true },
-  { year: "2018", competition: "ESVC & IASC", location: "National", result: "Overall Champs", podium: true },
-  { year: "2017", competition: "ESVC Debut", location: "National", result: "Go Green Award", podium: true },
-];
-
-const GALLERY_PHOTOS = [
-  { src: "/gallery/trophy-1.jpeg", caption: "2018 Overall Championship Trophy" },
-  { src: "/gallery/trophy-2.jpeg", caption: "Endurance & Overall Podium Trophies" },
-  { src: "/gallery/cleared-sticker.jpeg", caption: "Technical Scrutineering Clearance" },
-  { src: "/gallery/proof-3.jpeg", caption: "Pit Lane Preparation" },
 ];
 
 export default function LegacyAchievementsPage() {
   return (
-    <div className="min-h-screen bg-[#f5f1e8] text-[#191933]">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#0B121E]">
       <SubpageHeader
-        label="Legacy & Track Record"
+        label="Results & Heritage"
         title="Every result earned on track and in front of judges."
-        description="From our maiden prototype in 2017 to holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles simultaneously in 2018."
+        description="From completing every dynamic round on national debut in 2017 to holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles simultaneously in 2018."
       />
 
-      <section className="w-full bg-[#191933] px-5 py-20 sm:px-7">
-        <div className="max-w-[1280px] mx-auto">
-          <div className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] mb-4">
-            Complete Board
-          </div>
-          <SplitFlapBoard rows={BOARD_ROWS} />
-        </div>
-      </section>
-
-      <section className="w-full border-b border-[#191933]/10 bg-[#f5f1e8]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 divide-y divide-[#191933]/10">
-          {LEGACY_SEASONS.map((item) => (
+      {/* Highlights Band */}
+      <section className="w-full bg-[#0E1624] text-white border-b border-white/10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {KEY_HIGHLIGHTS.map((stat) => (
             <div
-              key={item.year}
-              className="py-16 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+              key={stat.label}
+              className="rounded-2xl bg-[#070B12] border border-white/10 p-6 text-left"
             >
-              <div className="lg:col-span-2 text-left">
-                <span className="font-display text-[40px] font-extrabold leading-none text-[#191933]">
-                  {item.year}
-                </span>
-                <span className="block font-mono-hud text-[11px] uppercase tracking-[0.12em] text-[#E08A1E] mt-2">
-                  {item.event}
-                </span>
+              <div className="font-display text-[38px] font-bold text-[#FBBF24] leading-none">
+                {stat.value}
               </div>
-
-              <div className="lg:col-span-5 text-left">
-                <h2 className="font-display text-[26px] font-bold text-[#191933] leading-snug">
-                  {item.headline}
-                </h2>
-                <p className="mt-3 text-[16px] leading-[1.75] text-[#191933]/75">
-                  {item.summary}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#fffdf8] border border-[#191933]/10 shadow-sm">
-                  <Image
-                    src={item.photo}
-                    alt={`${item.year} — ${item.event}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    quality={80}
-                    className="object-cover"
-                  />
-                </div>
-              </div>
+              <p className="mt-3 text-[14px] leading-[1.6] text-slate-300">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="w-full bg-[#fffdf8]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-24 lg:py-32 text-left">
-          <span className="font-mono-hud text-[11px] uppercase tracking-[0.16em] text-[#E08A1E] block mb-4">
-            Archive
-          </span>
-          <h2 className="display-xl text-[32px] text-[#191933] mb-12">
-            Trophies &amp; Scrutineering Moments
-          </h2>
+      {/* Season-by-Season Record */}
+      <section className="w-full border-b border-[#0B121E]/10 bg-[#F7F6F2]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20 lg:py-28 divide-y divide-[#0B121E]/10">
+          {EDITIONS.map((item) => (
+            <article
+              key={item.edition}
+              className="py-14 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            >
+              <div className="lg:col-span-3 text-left">
+                <span className="font-display text-[34px] font-bold text-[#0B121E] leading-none block">
+                  {item.edition}
+                </span>
+                <span className="text-[13px] font-semibold text-[#B45309] mt-2 block">
+                  {item.competition}
+                </span>
+              </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {GALLERY_PHOTOS.map((g) => (
-              <div key={g.src} className="group">
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#f5f1e8] border border-[#191933]/10 mb-3">
+              <div className="lg:col-span-5 text-left">
+                <p className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#047857]">
+                  <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {item.highlight}
+                </p>
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-[#475569]">
+                  {item.summary}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#070B12] border border-[#0B121E]/10">
                   <Image
-                    src={g.src}
-                    alt={g.caption}
+                    src={item.photo}
+                    alt={item.photoAlt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    quality={78}
-                    className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover"
                   />
                 </div>
-                <p className="text-[14px] text-[#191933]/75">{g.caption}</p>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Trophy & Inspection Documentation */}
+      <section className="w-full bg-white border-b border-[#0B121E]/10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7 py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="text-left">
+              <span className="section-eyebrow text-[#B45309] block mb-2">
+                Trophies &amp; Scrutineering
+              </span>
+              <h2 className="font-display text-[30px] font-bold text-[#0B121E]">
+                Proof from the paddock
+              </h2>
+            </div>
+            <Link
+              href="/gallery"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#B45309] hover:underline"
+            >
+              Open Complete Year-Wise Gallery
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {AWARD_PHOTOS.map((photo) => (
+              <figure
+                key={photo.src}
+                className="rounded-2xl overflow-hidden bg-[#F7F6F2] border border-[#0B121E]/10 text-left"
+              >
+                <div className="relative aspect-[4/3] bg-[#070B12]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-4 text-[14px] font-semibold text-[#0B121E]">
+                  {photo.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Press & Media Highlights */}
+      <section className="w-full bg-[#F7F6F2] py-20">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-7">
+          <span className="section-eyebrow text-[#047857] block mb-2 text-left">
+            Media Recognition
+          </span>
+          <h2 className="font-display text-[30px] font-bold text-[#0B121E] mb-10 text-left">
+            Press coverage across seasons
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {PRESS_CLIPPINGS.map((clip) => (
+              <figure
+                key={clip.image}
+                className="rounded-2xl overflow-hidden bg-white border border-[#0B121E]/10 text-left flex flex-col"
+              >
+                <div className="relative aspect-[4/3] bg-[#070B12]">
+                  <Image
+                    src={clip.image}
+                    alt={clip.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="p-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B45309] block">
+                    {clip.year} · {clip.outlet}
+                  </span>
+                  <p className="mt-1 text-[13px] font-semibold text-[#0B121E] leading-snug">
+                    {clip.title}
+                  </p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
