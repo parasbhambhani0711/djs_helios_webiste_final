@@ -49,7 +49,7 @@ export default function AchievementsScrollSection() {
           <span className="section-eyebrow text-zinc-400 block mb-1">
             Our Achievements
           </span>
-          <h2 className="display-xl italic uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[0.98]">
+          <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[0.98]">
             National <span className="text-[#F2B84B]">Track Record</span>
           </h2>
 
@@ -156,7 +156,7 @@ export default function AchievementsScrollSection() {
                     <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B] block mb-0.5">
                       {item.competition}
                     </span>
-                    <h3 className="font-display italic text-[24px] sm:text-[28px] font-bold text-white leading-tight">
+                    <h3 className="font-display text-[24px] sm:text-[28px] font-bold text-white leading-tight">
                       {item.edition}
                     </h3>
                   </div>

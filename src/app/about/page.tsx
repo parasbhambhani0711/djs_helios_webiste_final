@@ -28,7 +28,7 @@ export default function AboutPage() {
           <span className="section-eyebrow text-[#F2B84B] block mb-3">
             Prologue · Est. 2015
           </span>
-          <blockquote className="font-display italic text-[clamp(1.6rem,3.4vw,2.6rem)] font-bold leading-[1.22] text-white border-l-2 border-[#F2B84B] pl-6">
+          <blockquote className="font-display text-[clamp(1.6rem,3.4vw,2.6rem)] font-bold leading-[1.22] text-white border-l-2 border-[#F2B84B] pl-6">
             &ldquo;No purchased rolling chassis, no shortcuts—every chromoly weld,
             battery busbar, and solar array is conceptualized, machined, and tested
             between college lectures.&rdquo;
@@ -63,7 +63,7 @@ export default function AboutPage() {
                     <span className="text-zinc-400">{chapter.era}</span>
                   </div>
 
-                  <h2 className="display-xl italic uppercase text-[clamp(1.8rem,3vw,2.5rem)] text-white leading-[1.06]">
+                  <h2 className="display-xl uppercase text-[clamp(1.8rem,3vw,2.5rem)] text-white leading-[1.06]">
                     {chapter.title}
                   </h2>
 
@@ -123,7 +123,7 @@ export default function AboutPage() {
             <span className="section-eyebrow text-[#F2B84B] block">
               Next Chapter · SEVC 2027
             </span>
-            <h2 className="display-xl italic uppercase text-[28px] sm:text-[32px] font-bold text-white leading-tight">
+            <h2 className="display-xl uppercase text-[28px] sm:text-[32px] font-bold text-white leading-tight">
               {VISION_2027.headline}
             </h2>
             <p className="text-[15px] leading-[1.8] text-zinc-300">

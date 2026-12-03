@@ -64,7 +64,7 @@ function SeasonAchievementRow({
     >
       <div className="lg:col-span-6 text-left space-y-4">
         <div>
-          <span className="font-display italic text-[34px] sm:text-[40px] font-bold text-[#F2B84B] leading-none block">
+          <span className="font-display text-[34px] sm:text-[40px] font-bold text-[#F2B84B] leading-none block">
             {item.edition}
           </span>
           <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-400 mt-2 block">
@@ -219,7 +219,7 @@ export default function LegacyAchievementsPage() {
               <span className="section-eyebrow text-[#F2B84B] block mb-2">
                 Trophies &amp; Scrutineering
               </span>
-              <h2 className="font-display italic uppercase text-[30px] font-bold text-white">
+              <h2 className="font-display uppercase text-[30px] font-bold text-white">
                 Proof from the paddock
               </h2>
             </div>
@@ -259,7 +259,7 @@ export default function LegacyAchievementsPage() {
           <span className="section-eyebrow text-[#F2B84B] block mb-2 text-left">
             Media Recognition
           </span>
-          <h2 className="font-display italic uppercase text-[30px] font-bold text-white mb-10 text-left">
+          <h2 className="font-display uppercase text-[30px] font-bold text-white mb-10 text-left">
             Press coverage across seasons
           </h2>
 

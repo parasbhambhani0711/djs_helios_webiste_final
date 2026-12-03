@@ -22,7 +22,10 @@ export default function CountUpStat({
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      const raf = requestAnimationFrame(() => setDisplayValue(target));
+      return () => cancelAnimationFrame(raf);
+    }
     if (!inView) {
       return;
     }
@@ -45,11 +48,7 @@ export default function CountUpStat({
     return () => cancelAnimationFrame(rafId);
   }, [inView, target, prefersReducedMotion]);
 
-  const renderedValue = prefersReducedMotion
-    ? target
-    : inView
-      ? displayValue
-      : 0;
+  const renderedValue = inView || prefersReducedMotion ? displayValue : 0;
 
   return (
     <div ref={ref} className="px-0 lg:px-7 first:pl-0 last:pr-0 py-6 lg:py-2 text-left">

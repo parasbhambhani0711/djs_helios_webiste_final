@@ -87,7 +87,7 @@ export default function Hero() {
         </p>
 
         <h1
-          className="display-xl italic uppercase text-[clamp(3.3rem,8.4vw,6.8rem)] leading-[0.92] text-white animate-rise"
+          className="display-xl uppercase text-[clamp(3.3rem,8.4vw,6.8rem)] leading-[0.92] text-white animate-rise"
           style={{
             textShadow: "0 14px 44px rgba(0,0,0,0.85)",
             animationDelay: "60ms",

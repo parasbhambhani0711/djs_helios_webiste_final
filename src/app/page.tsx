@@ -76,7 +76,7 @@ export default function Home() {
             <span className="section-eyebrow text-zinc-400 block mb-1.5">
               About Us
             </span>
-            <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3rem)] text-white">
               Mumbai&apos;s <span className="text-[#F2B84B]">Solar Racing</span>{" "}
               Pioneers.
             </h2>
@@ -140,7 +140,7 @@ export default function Home() {
               <span className="section-eyebrow text-zinc-400 block mb-1.5">
                 Our Fleet
               </span>
-              <h2 className="display-xl italic uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
                 Solar <span className="text-[#F2B84B]">Editions</span>
               </h2>
             </div>
@@ -178,7 +178,7 @@ export default function Home() {
 
           <div
             ref={editionsTrackRef}
-            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x px-2 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x px-4 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {EDITIONS.map((car, idx) => (
               <motion.article
@@ -210,7 +210,7 @@ export default function Home() {
                       0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="font-display italic text-[20px] font-bold text-white">
+                  <h3 className="font-display text-[20px] font-bold text-white">
                     {car.edition}
                   </h3>
                   <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 line-clamp-1">
@@ -390,10 +390,10 @@ export default function Home() {
 
             <Link
               href="/subsystems"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
+              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300 shrink-0 self-start sm:self-end"
             >
               Explore All Subsystems
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
 
@@ -508,10 +508,10 @@ export default function Home() {
 
           <Link
             href="/partners"
-            className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B] pb-1 transition-colors shrink-0 self-start sm:self-end"
+            className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300 shrink-0 self-start sm:self-end"
           >
             Become a Partner
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </div>
 

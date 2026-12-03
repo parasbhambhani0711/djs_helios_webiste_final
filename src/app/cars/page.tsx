@@ -29,7 +29,7 @@ export default function CarsPage() {
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="text-left">
-              <span className="section-eyebrow italic text-[#F2B84B] block mb-1">
+              <span className="section-eyebrow text-[#F2B84B] block mb-1">
                 {activeEdition.seasonTag} · {activeEdition.competition}
               </span>
               <h2 className="display-xl uppercase text-[clamp(2rem,4vw,3.2rem)] text-white">
@@ -102,7 +102,7 @@ export default function CarsPage() {
       <section className="w-full border-b border-white/15 py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="text-left mb-12">
-            <span className="section-eyebrow italic text-zinc-400 block mb-1">
+            <span className="section-eyebrow text-zinc-400 block mb-1">
               Complete Fleet
             </span>
             <h2 className="display-xl uppercase text-[clamp(1.9rem,3.6vw,2.8rem)] text-white">
