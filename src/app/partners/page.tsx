@@ -20,23 +20,23 @@ const WHY_PARTNER = [
     desc: "Connect directly with Dwarkadas J. Sanghvi College of Engineering undergraduates trained in structural analysis, embedded electronics, battery packs, and fabrication.",
   },
   {
-    title: "100% hardware & track allocation",
-    desc: "Every corporate or technical contribution funds monocrystalline solar cells, battery packs, chassis materials, safety components, and competition transport.",
+    title: "100% allocated directly into the car",
+    desc: "Every monetary contribution and in-kind sponsorship goes exclusively into building, testing, and racing the solar electric car—never overhead.",
   },
 ];
 
 const FAQS = [
   {
-    q: "Where does sponsorship funding go?",
-    a: "Directly into composite materials, chromoly tubing, monocrystalline solar cells, lithium battery modules, power electronics, and national competition transport.",
+    q: "What forms of sponsorship and support do you accept?",
+    a: "We welcome monetary support as well as all forms of in-kind support: workshop tools, machining & fabrication, CAD/CAE software licenses, electrical & battery components, mechanical hardware, and vehicle transport.",
   },
   {
-    q: "Do you accept in-kind components, machining, or software licenses?",
-    a: "Yes. Many partners support us through Computer Numeric Controlled machining, simulation software licenses, solar cells, fasteners, or electrical instrumentation.",
+    q: "How is sponsorship used?",
+    a: "100% of every monetary and in-kind contribution is used directly in the solar car—funding chromoly tubing, solar cells, battery packs, electronics, safety systems, manufacturing, and competition transport.",
   },
   {
     q: "How are deliverables finalized?",
-    a: "Once you submit an inquiry, our team aligns livery placement, campus showcase dates, and digital credits directly with your organization.",
+    a: "Once you submit an inquiry, our team aligns livery placement on the car, campus showcase dates, and digital credits directly with your organization.",
   },
 ];
 

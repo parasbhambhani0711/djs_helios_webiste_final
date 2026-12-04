@@ -1,6 +1,7 @@
 export type GalleryYearKey =
   | "all"
-  | "2025-26-and-2026-27"
+  | "2026-27"
+  | "2025-26"
   | "2024-25"
   | "2023-24"
   | "2022-23"
@@ -34,10 +35,16 @@ export const GALLERY_YEAR_GROUPS: {
     description: "Verified track runs, workshop fabrication, technical clearances, and national competition milestones.",
   },
   {
-    key: "2025-26-and-2026-27",
-    label: "2025–26 & 2026–27",
-    shortLabel: "25–26 / 26–27",
-    description: "SEVC 2026 All India Rank 5 campaign, workshop welding, pit operations, and SEVC 2027 preparation.",
+    key: "2026-27",
+    label: "2026–27 · Current Season",
+    shortLabel: "26–27",
+    description: "Active 2026–27 season testing, chassis integration, and preparation for competition at the start of 2027.",
+  },
+  {
+    key: "2025-26",
+    label: "2025–26 · SEVC 2026",
+    shortLabel: "25–26",
+    description: "SEVC 2026 All India Rank 5 (BEV/SEV) campaign, workshop welding, pit operations, and trophies.",
   },
   {
     key: "2024-25",
@@ -87,8 +94,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   // 2026-27 Current Season & 2025-26
   {
     id: "27-current-squad-01",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "image",
     src: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Active Squad at DJSCE",
@@ -97,8 +104,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-current-squad-03",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "image",
     src: "/gallery/seasons/2026-27/photo-03.jpeg",
     title: "Season 2026–27 Full Team Portrait",
@@ -107,8 +114,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-01",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-01.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -118,8 +125,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-02",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-02.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -129,8 +136,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-03",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-03.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -140,8 +147,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-04",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-04.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -151,8 +158,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-05",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-05.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -162,8 +169,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "27-vid-06",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2026-27",
+    yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-06.mp4",
     poster: "/gallery/seasons/2026-27/photo-01.jpeg",
@@ -173,8 +180,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-04",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-04.mp4",
     poster: "/gallery/seasons/2025-26/team-track-01.jpeg",
@@ -184,8 +191,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-05",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-05.mp4",
     poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
@@ -195,8 +202,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-06",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-06.mp4",
     poster: "/gallery/seasons/2025-26/photo-02.png",
@@ -206,8 +213,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-07",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-07.mp4",
     poster: "/gallery/seasons/2025-26/photo-25.jpeg",
@@ -217,8 +224,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-track-run",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/hero-track-mp4.mp4",
     poster: "/gallery/hero-track.png",
@@ -228,8 +235,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-workshop-film",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/workshop.mp4",
     poster: "/archive/workshop-welding-2.jpg",
@@ -239,8 +246,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-edition",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/hall-of-fame/timeline/2026.jpg",
     title: "SEVC 2026 Track Edition",
@@ -249,8 +256,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-team-campus",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/team-2025-26.jpg",
     title: "Season 2025–26 Squad",
@@ -259,8 +266,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-team-pit",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/team-pit-2026.jpg",
     title: "Trackside Pit Crew & Driver",
@@ -269,8 +276,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-cockpit-driver",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/cockpit-driver.jpg",
     title: "Cockpit Harness & Safety Check",
@@ -279,8 +286,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sparks-welding",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/workshop-welding-sparks.jpg",
     title: "Chromoly Roll Cage Fabrication",
@@ -289,8 +296,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-welding-2",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/workshop-welding-2.jpg",
     title: "Spaceframe Welding Bay",
@@ -299,8 +306,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-workshop-briefing",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/workshop-briefing.jpg",
     title: "Workshop Engineering Briefing",
@@ -309,8 +316,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-hero-still",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/hero-track.png",
     title: "Trackside Solar Profile",
@@ -319,8 +326,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-chassis-cad-dark",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/chassis-frame-dark.jpg",
     title: "Tubular Chromoly Spaceframe CAD",
@@ -329,8 +336,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-vehicle-studio-render",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/chassis-render-dark.jpg",
     title: "SEVC 2026 Digital Vehicle Model",
@@ -339,8 +346,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-steering-brakes-real",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/steering-brakes-real.jpg",
     title: "Dual-Circuit Braking & Steering Rack",
@@ -349,8 +356,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-hub-motor-mount",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/powertrain-hub-motor.jpg",
     title: "Rear BLDC Hub Motor Integration",
@@ -359,8 +366,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-battery-48v",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/archive/electronics-battery-48v.jpg",
     title: "Customized 48V Lithium Battery Pack",
@@ -369,8 +376,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-chassis-cad",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/departments/chassis.png",
     title: "Spaceframe CAD Validation",
@@ -379,8 +386,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-ssb-setup",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/departments/ssb.jpg",
     title: "Double-Wishbone Suspension Assembly",
@@ -389,8 +396,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-team-track-01",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/team-track-01.jpeg",
     title: "Paddock Chassis & Bodywork Assembly",
@@ -399,8 +406,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-team-track-02",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/team-track-02.jpeg",
     title: "SEVC 2026 Pit Crew & Vehicle #11",
@@ -409,8 +416,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-collage",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/photo-02.png",
     title: "SEVC 2026 Dynamic Pit & Scrutineering",
@@ -419,8 +426,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-trophies-adiyogi",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/photo-25.jpeg",
     title: "SEVC 2026 National Awards & Trophies",
@@ -429,8 +436,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-chassis-cad-slide",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/photo-11.png",
     title: "Tubular Chromoly Spaceframe Engineering",
@@ -439,8 +446,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-01",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-01.mp4",
     poster: "/gallery/seasons/2025-26/team-track-01.jpeg",
@@ -450,8 +457,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-02",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-02.mp4",
     poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
@@ -461,8 +468,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-run-vid-03",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-03.mp4",
     poster: "/gallery/seasons/2025-26/photo-02.png",
@@ -472,8 +479,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-extra-14",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/photo-14.png",
     title: "2025–26 Fabrication & Assembly",
@@ -482,8 +489,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-sevc-extra-38",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/photo-38.png",
     title: "2025–26 Trackside Moments",
@@ -492,8 +499,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
   },
   {
     id: "26-powertrain-gears",
-    yearKey: "2025-26-and-2026-27",
-    yearLabel: "2025–26 & 2026–27",
+    yearKey: "2025-26",
+    yearLabel: "2025–26",
     type: "image",
     src: "/departments/powertrain.jpg",
     title: "Drivetrain Gear Assembly",

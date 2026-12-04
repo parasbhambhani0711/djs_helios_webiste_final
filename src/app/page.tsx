@@ -108,20 +108,20 @@ export default function Home() {
             <div className="flex flex-col">
               <div className="relative w-[92%] sm:w-[84%] ml-auto aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <Image
-                  src="/gallery/seasons/2025-26/team-track-02.jpeg"
-                  alt="DJS Helios 2025–26 competition squad behind Vehicle #11"
+                  src="/gallery/seasons/2026-27/photo-01.jpeg"
+                  alt="DJS Helios 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering"
                   fill
                   sizes="(max-width: 1024px) 92vw, 48vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_38%] scale-[1.18]"
                 />
               </div>
               <div className="relative w-[86%] sm:w-[78%] mr-auto -mt-10 sm:-mt-16 aspect-[16/10] overflow-hidden bg-zinc-950 border-2 border-[#F2B84B]/75 shadow-[0_28px_65px_rgba(0,0,0,0.92)] rotate-1 z-10 transition-transform duration-500 hover:rotate-0">
                 <Image
-                  src="/archive/champions-2018-trophies.jpg"
-                  alt="DJS Helios championship squad holding national trophies beside solar car"
+                  src="/gallery/seasons/2025-26/team-track-02.jpeg"
+                  alt="DJS Helios 2025–26 competition squad behind Vehicle #11"
                   fill
                   sizes="(max-width: 1024px) 86vw, 44vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_40%]"
                 />
               </div>
             </div>
@@ -461,11 +461,11 @@ export default function Home() {
           {/* Current 2026-27 Team Group Photograph */}
           <div className="mb-12 relative aspect-[21/9] w-full overflow-hidden bg-zinc-950 border border-white/15">
             <Image
-              src="/gallery/seasons/2026-27/photo-01.jpeg"
+              src="/gallery/seasons/2026-27/photo-03.jpeg"
               alt="DJS Helios 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering"
               fill
               sizes="(max-width: 1160px) 100vw, 1160px"
-              className="object-cover"
+              className="object-cover object-[50%_35%]"
             />
             <div
               aria-hidden="true"
@@ -481,7 +481,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-7">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-7">
             {CURRENT_SQUAD.map((member, idx) => (
               <Link
                 key={member.name}

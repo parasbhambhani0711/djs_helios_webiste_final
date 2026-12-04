@@ -18,7 +18,7 @@ import { GALLERY_ITEMS, type GalleryYearKey } from "@/data/gallery";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const EDITION_YEAR_KEY: Record<string, Exclude<GalleryYearKey, "all">> = {
-  "2025–26 Edition": "2025-26-and-2026-27",
+  "2025–26 Edition": "2025-26",
   "2024–25 Edition": "2024-25",
   "2022–23 Edition": "2022-23",
   "2019–20 Edition": "2019-20",

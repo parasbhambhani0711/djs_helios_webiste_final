@@ -75,10 +75,10 @@ export const SITE_META = {
 
 export const COUNT_UP_STATS = [
   {
-    target: 2,
-    suffix: "",
-    label: "National Titles Held Simultaneously",
-    detail: "Overall champions at both ESVC and IASC in 2018",
+    target: 94,
+    suffix: "+ km",
+    label: "Single-Run Highway Endurance",
+    detail: "Car Merlin ran 94+ km in 2 hours at IASC 2018 with 30% charge left",
   },
   {
     target: 11,
@@ -245,8 +245,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
       "In-house SafeBlink, thermal cooling, and automated hazard electronics",
     ],
-    photo: "/hall-of-fame/timeline/2026.jpg",
-    photoAlt: "DJS Helios 2025–26 solar electric vehicle built for SEVC 2026",
+    photo: "/gallery/seasons/2025-26/photo-25.jpeg",
+    photoAlt: "DJS Helios SEVC 2026 national trophies and awards",
   },
   {
     edition: "2024–25 Edition",
@@ -260,8 +260,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "ESVC 2025: 6th Place overall across the national solar grid",
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
-    photo: "/archive/esvc-25-car.jpg",
-    photoAlt: "DJS Helios ESVC-25-E-04 solar electric competition vehicle",
+    photo: "/gallery/seasons/2024-25/photo-09.png",
+    photoAlt: "DJS Helios 2024–25 squad holding national podium trophies at DJSCE",
   },
   {
     edition: "2022–23 Edition",
@@ -290,8 +290,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Business Plan and 2nd Place in Acceleration",
       "Only national solar challenge held in 2020 prior to pandemic lockdown",
     ],
-    photo: "/gallery/seasons/2019-20/photo-10.png",
-    photoAlt: "DJS Helios Car #12 competing at NSVC 2020 in VNIT Nagpur",
+    photo: "/gallery/seasons/2019-20/photo-14.png",
+    photoAlt: "DJS Helios squad holding NSVC 2020 Business Plan Runner-Up check and trophy",
   },
   {
     edition: "2018–19 Edition",
@@ -320,8 +320,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "IASC (Merlin): Overall Champions (53 teams) — 1st Endurance (94+ km / 2h / 30% left) & Design; 2nd Solar Performance, Innovations & Business Plan; 3rd Acceleration & Auto-Cross",
       "First collegiate team ever to hold Champions of IASC 2018 and Champions of Asia 2018 together",
     ],
-    photo: "/gallery/seasons/2017-18/photo-02.jpg",
-    photoAlt: "DJS Helios championship car Merlin with 2017–18 crew",
+    photo: "/gallery/seasons/2017-18/photo-08.png",
+    photoAlt: "DJS Helios 2017–18 championship squad holding overall trophies and winner check",
   },
   {
     edition: "2016–17 Edition",
@@ -368,13 +368,6 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Mechanical Head",
     division: "Mechanical Engineering & Chassis",
     focus: "Spaceframe design, structural simulations, and vehicle assembly quality.",
-  },
-  {
-    name: "Person X",
-    initials: "PX",
-    role: "Team Manager",
-    division: "Marketing, Sponsorships & Logistics",
-    focus: "Corporate partnerships, budgeting, cost documentation, and transport logistics.",
   },
   {
     name: "Shubham Bhise",

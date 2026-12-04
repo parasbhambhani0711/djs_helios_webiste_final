@@ -150,10 +150,9 @@ export async function POST(request: Request) {
 
     const resend = new Resend(apiKey);
     const recipient =
-      process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
-      "parasbhambhani07@gmail.com";
+      process.env.CONTACT_RECIPIENT_EMAIL?.trim() || "djshelios@gmail.com";
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "DJS Helios Website <onboarding@resend.dev>",
       to: [recipient],
       replyTo: email,
@@ -176,6 +175,13 @@ export async function POST(request: Request) {
         </div>
       `,
     });
+
+    if (error) {
+      return NextResponse.json(
+        { error: error.message || "Unable to send inquiry right now." },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch {
