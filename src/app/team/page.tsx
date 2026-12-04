@@ -98,8 +98,8 @@ function TeamPageInner() {
               </div>
               <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
                 <Image
-                  src="/archive/team-2025-26.jpg"
-                  alt="DJS Helios Season 2025–26 full squad outside Dwarkadas J. Sanghvi College of Engineering"
+                  src="/gallery/seasons/2026-27/photo-01.jpeg"
+                  alt="DJS Helios Season 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
@@ -109,10 +109,10 @@ function TeamPageInner() {
 
             <div>
               <h2 className="display-xl text-[32px] text-white mb-2 text-left">
-                Current Leadership &amp; Members (2025–26)
+                Current Season Leadership &amp; Members (2026–27)
               </h2>
               <p className="text-[14px] text-zinc-400 mb-10 text-left">
-                Active 2025–26 full squad roster; prior seasons (2022–25) archive leadership and subsystem heads.
+                Active 2026–27 squad preparing for competition at the start of 2027; prior cohorts (2022–25) archive leadership and subsystem heads.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                 {CURRENT_SQUAD.map((member, idx) => (

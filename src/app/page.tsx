@@ -25,7 +25,7 @@ const SCROLL_SECTIONS = [
   { id: "about-us", label: "About Us" },
   { id: "our-cars", label: "Our Cars" },
   { id: "vision", label: "Vision" },
-  { id: "numbers", label: "Numbers" },
+  { id: "metrics", label: "Metrics" },
   { id: "achievements", label: "Achievements" },
   { id: "gallery", label: "Gallery" },
   { id: "departments", label: "Departments" },
@@ -108,8 +108,8 @@ export default function Home() {
             <div className="flex flex-col">
               <div className="relative w-[92%] sm:w-[84%] ml-auto aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <Image
-                  src="/archive/team-2025-26.jpg"
-                  alt="DJS Helios Season 2025–26 full squad outside Dwarkadas J. Sanghvi College of Engineering"
+                  src="/gallery/seasons/2026-27/photo-01.jpeg"
+                  alt="DJS Helios Season 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering"
                   fill
                   sizes="(max-width: 1024px) 92vw, 48vw"
                   className="object-cover"
@@ -255,18 +255,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. BY THE NUMBERS (NAMED SECTION + SCROLL-TRIGGERED MOVING COUNT-UP) */}
+      {/* 5. METRICS (NAMED SECTION + SCROLL-TRIGGERED MOVING COUNT-UP) */}
       <section
-        id="numbers"
+        id="metrics"
         className="w-full py-24 lg:py-28 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <div className="text-left mb-12">
             <span className="section-eyebrow text-zinc-400 block mb-1.5">
-              Team Metrics
+              DJS Helios Overview
             </span>
             <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-              By The <span className="text-[#F2B84B]">Numbers</span>
+              Team <span className="text-[#F2B84B]">Metrics</span>
             </h2>
           </div>
 

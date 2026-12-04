@@ -101,11 +101,11 @@ export const COUNT_UP_STATS = [
 ] as const;
 
 export const VISION_2027 = {
-  eyebrow: "Vision & SEVC 2027",
-  headline: "Built for Tomorrow's Grid. Preparing for SEVC 2027.",
+  eyebrow: "Current Season 2026–27 · SEVC 2027",
+  headline: "Built for Tomorrow's Grid. Competing Early 2027.",
   summary:
-    "We are engineering a lighter, more reliable solar electric vehicle for the Solar Electric Vehicle Championship (SEVC) 2027—advancing solar canopy efficiency, custom battery cooling, and practical student clean-mobility engineering at Dwarkadas J. Sanghvi College of Engineering.",
-  targetEvent: "Solar Electric Vehicle Championship (SEVC) 2027",
+    "2026–27 is our active engineering season as we prepare to compete at the start of 2027 in the Solar Electric Vehicle Championship (SEVC 2027)—advancing solar canopy efficiency, custom battery cooling, and practical student clean-mobility engineering at Dwarkadas J. Sanghvi College of Engineering.",
+  targetEvent: "Solar Electric Vehicle Championship (SEVC) · Start of 2027",
 } as const;
 
 export const STORY_CHAPTERS = [
@@ -132,10 +132,10 @@ export const STORY_CHAPTERS = [
   },
   {
     era: "2022 – 2027",
-    title: "Endurance Return, Coimbatore Podiums & Road to SEVC 2027",
-    body: "Following the pandemic break, DJS Helios returned at ESVC 3000 winning the Go Green – Future Award. At Bharat Solar Vehicle Challenge Season 1 in Coimbatore (October 2024), the team secured 5th overall, 3rd All India in Cost Evaluation, and 4th in Design Evaluation, followed by 6th Place at ESVC 2025 and All India Rank 5 (BEV/SEV) at SEVC 2026. Our six student divisions are now engineering next-season upgrades targeting SEVC 2027.",
-    photo: "/archive/team-2025-26.jpg",
-    photoAlt: "DJS Helios Season 2025–26 squad outside Dwarkadas J. Sanghvi College of Engineering",
+    title: "Endurance Return, Coimbatore Podiums & 2026–27 Season",
+    body: "Following the pandemic break, DJS Helios returned at ESVC 2022–23 winning the Go Green – Future Award. At Bharat Solar Vehicle Challenge in Coimbatore, the team secured 5th overall, 3rd in Cost Evaluation, and 4th in Design Evaluation, followed by 6th Place at ESVC 2025 and All India Rank 5 (BEV/SEV) at SEVC 2026. Our 2026–27 squad across six student divisions is now engineering upgrades for competition at the start of 2027.",
+    photo: "/gallery/seasons/2026-27/photo-01.jpeg",
+    photoAlt: "DJS Helios Season 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering",
   },
 ] as const;
 
