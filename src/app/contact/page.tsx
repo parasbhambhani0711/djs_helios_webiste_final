@@ -12,46 +12,19 @@ export default function ContactPage() {
     role: "Sponsor / Corporate",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
-  const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    setErrorMessage("");
-    try {
-      const res = await fetch("/api/partnership-inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: form.name,
-          email: form.email,
-          organization: form.role,
-          category: form.role,
-          message: form.message,
-        }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        throw new Error(data?.error || "Unable to send message.");
-      }
-      setStatus("sent");
-      setForm({
-        name: "",
-        email: "",
-        role: "Sponsor / Corporate",
-        message: "",
-      });
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : `Unable to send right now. Please write directly to ${SITE_META.email}.`
-      );
-    }
+    const subject = encodeURIComponent(
+      `DJS Helios Inquiry (${form.role}) — ${form.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nInquiry Type: ${form.role}\n\n${form.message}`
+    );
+    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
+    setStatus("sent");
   };
 
   return (
@@ -220,12 +193,14 @@ export default function ContactPage() {
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
                   <p className="text-[14px] font-medium text-[#F2B84B]">
-                    Message sent. We will respond within 2–3 working days.
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="text-[14px] font-medium text-red-400">
-                    {errorMessage}
+                    Opening your email app addressed to{" "}
+                    <a
+                      href={`mailto:${SITE_META.email}`}
+                      className="underline hover:text-white"
+                    >
+                      {SITE_META.email}
+                    </a>
+                    .
                   </p>
                 )}
               </div>

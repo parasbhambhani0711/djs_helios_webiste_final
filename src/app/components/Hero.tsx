@@ -6,24 +6,24 @@ import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 
 const HERO_MEDIA = [
   {
-    src: "/gallery/hero-track-reel-1080p.mp4",
+    src: "/gallery/hero-track-mp4.mp4",
     poster: "/archive/esvc-red-track-4k.jpg",
-    label: "DJS Helios solar electric vehicle running on track",
+    label: "DJS Helios solar electric vehicle racing on track",
+  },
+  {
+    src: "/gallery/campus-car-run.mp4",
+    poster: "/gallery/hero-track.png",
+    label: "DJS Helios solar car dynamic run",
   },
   {
     src: "/gallery/workshop-action-1080p.mp4",
     poster: "/archive/workshop-welding-2.jpg",
-    label: "DJS Helios workshop chassis welding and car fabrication",
+    label: "DJS Helios chassis welding, CNC milling, and fabrication",
   },
   {
-    src: "/gallery/seasons-reel.mp4",
-    poster: "/gallery/seasons/2017-18/photo-03.jpg",
-    label: "DJS Helios solar race cars in national competition",
-  },
-  {
-    src: "/gallery/car-build-reel-1080p.mp4",
-    poster: "/archive/workshop-welding-sparks.jpg",
-    label: "Building the solar electric race car by hand",
+    src: "/gallery/seasons/2025-26/video-04.mp4",
+    poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
+    label: "DJS Helios crew cheering and supporting the vehicle at track",
   },
 ];
 

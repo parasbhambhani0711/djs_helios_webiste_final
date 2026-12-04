@@ -109,10 +109,10 @@ export default function Home() {
               <div className="relative w-[92%] sm:w-[84%] ml-auto aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <Image
                   src="/gallery/seasons/2026-27/photo-01.jpeg"
-                  alt="DJS Helios 2026–27 active squad outside Dwarkadas J. Sanghvi College of Engineering"
+                  alt="DJS Helios 2026–27 complete squad outside Dwarkadas J. Sanghvi College of Engineering"
                   fill
                   sizes="(max-width: 1024px) 92vw, 48vw"
-                  className="object-cover object-[50%_38%] scale-[1.18]"
+                  className="object-cover object-center"
                 />
               </div>
               <div className="relative w-[86%] sm:w-[78%] mr-auto -mt-10 sm:-mt-16 aspect-[16/10] overflow-hidden bg-zinc-950 border-2 border-[#F2B84B]/75 shadow-[0_28px_65px_rgba(0,0,0,0.92)] rotate-1 z-10 transition-transform duration-500 hover:rotate-0">
@@ -410,13 +410,13 @@ export default function Home() {
                   />
                 </div>
                 <span className="section-eyebrow text-[#F2B84B]">
-                  Division {div.number}
+                  Division {div.number} · {div.subtitle}
                 </span>
                 <h3 className="mt-1 font-display text-[20px] font-bold text-white">
                   {div.title}
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-[1.6] text-zinc-400">
-                  {div.subtitle}
+                <p className="mt-2 text-[14px] leading-[1.65] text-zinc-300">
+                  {div.summary}
                 </p>
               </article>
             ))}

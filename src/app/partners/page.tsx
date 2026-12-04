@@ -49,50 +49,19 @@ export default function PartnersPage() {
     category: "Title Partner",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
-  const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    setErrorMessage("");
-    try {
-      const res = await fetch("/api/partnership-inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: form.fullName,
-          email: form.email,
-          organization: form.organization,
-          category: form.category,
-          message: form.phone
-            ? `Phone: ${form.phone}\n\n${form.message}`
-            : form.message,
-        }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        throw new Error(data?.error || "Unable to submit inquiry.");
-      }
-      setStatus("sent");
-      setForm({
-        fullName: "",
-        organization: "",
-        email: "",
-        phone: "",
-        category: "Title Partner",
-        message: "",
-      });
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : `Unable to send right now. Please write directly to ${SITE_META.email}.`
-      );
-    }
+    const subject = encodeURIComponent(
+      `DJS Helios Partnership (${form.category}) — ${form.organization || form.fullName}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${form.fullName}\nOrganization: ${form.organization || "Not provided"}\nEmail: ${form.email}${form.phone ? `\nPhone: ${form.phone}` : ""}\nTier / Support Type: ${form.category}\n\n${form.message}`
+    );
+    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
+    setStatus("sent");
   };
 
   return (
@@ -326,12 +295,14 @@ export default function PartnersPage() {
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
                   <p className="text-[14px] font-medium text-[#F2B84B]">
-                    Thank you. Our team will reply within 2–3 working days.
-                  </p>
-                )}
-                {status === "error" && (
-                  <p className="text-[14px] font-medium text-red-400">
-                    {errorMessage}
+                    Opening your email app addressed to{" "}
+                    <a
+                      href={`mailto:${SITE_META.email}`}
+                      className="underline hover:text-white"
+                    >
+                      {SITE_META.email}
+                    </a>
+                    .
                   </p>
                 )}
               </div>
