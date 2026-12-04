@@ -93,10 +93,10 @@ export const COUNT_UP_STATS = [
     detail: "Chassis, SSB, Powertrain, Electronics, Autonomous & Marketing",
   },
   {
-    target: 8,
-    suffix: "+",
+    target: 9,
+    suffix: "",
     label: "National Competition Campaigns",
-    detail: "Tracked across ESVC, IASC, NSVC, BSVC, and SEVC since 2017",
+    detail: "ESVC (2017–25), IASC (2018), NSVC (2020), BSVC & SEVC (2026)",
   },
 ] as const;
 

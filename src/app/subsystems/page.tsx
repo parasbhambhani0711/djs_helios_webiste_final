@@ -36,13 +36,15 @@ export default function SubsystemsPage() {
 
       <section className="w-full py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 divide-y divide-white/15">
-          {DIVISIONS.map((division) => (
+          {DIVISIONS.map((division, idx) => {
+            const reverse = idx % 2 === 1;
+            return (
             <article
               key={division.id}
               id={division.id}
-              className="py-16 first:pt-0 last:pb-0 scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+              className="py-16 first:pt-0 last:pb-0 scroll-mt-36 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
             >
-              <div className="lg:col-span-5 text-left">
+              <div className={`lg:col-span-5 text-left ${reverse ? "lg:order-2" : "lg:order-1"}`}>
                 <span className="section-eyebrow text-[#F2B84B] block mb-2">
                   Division {division.number}
                 </span>
@@ -72,8 +74,8 @@ export default function SubsystemsPage() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 border-b border-white/15">
+              <div className={`lg:col-span-7 ${reverse ? "lg:order-1" : "lg:order-2"}`}>
+                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/15">
                   <Image
                     src={division.image}
                     alt={division.imageAlt}
@@ -84,7 +86,8 @@ export default function SubsystemsPage() {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

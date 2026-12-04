@@ -9,21 +9,25 @@ const HERO_MEDIA = [
     src: "/gallery/hero-track-mp4.mp4",
     poster: "/archive/esvc-red-track-4k.jpg",
     label: "DJS Helios solar electric vehicle racing on track",
+    objectPos: "object-center",
   },
   {
     src: "/gallery/campus-car-run.mp4",
     poster: "/gallery/hero-track.png",
     label: "DJS Helios solar car dynamic run",
+    objectPos: "object-[50%_20%]",
   },
   {
     src: "/gallery/workshop-action-1080p.mp4",
     poster: "/archive/workshop-welding-2.jpg",
     label: "DJS Helios chassis welding, CNC milling, and fabrication",
+    objectPos: "object-center",
   },
   {
     src: "/gallery/seasons/2025-26/video-04.mp4",
     poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
     label: "DJS Helios crew cheering and supporting the vehicle at track",
+    objectPos: "object-[50%_40%]",
   },
 ];
 
@@ -67,7 +71,7 @@ export default function Hero() {
         playsInline
         preload="auto"
         aria-label={current.label}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85 transition-opacity duration-500"
+        className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${current.objectPos} opacity-85 transition-opacity duration-500`}
       />
 
       {/* Centered Radial + Linear Readability Scrim */}
