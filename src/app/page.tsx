@@ -415,9 +415,6 @@ export default function Home() {
                 <h3 className="mt-1 font-display text-[20px] font-bold text-white">
                   {div.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.65] text-zinc-300">
-                  {div.summary}
-                </p>
               </article>
             ))}
           </div>
@@ -445,7 +442,7 @@ export default function Home() {
                 href="/team"
                 className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-zinc-200 hover:text-[#F2B84B] border-b border-white/30 hover:border-[#F2B84B] pb-1 transition-all duration-300"
               >
-                Full Team &amp; Advisor
+                Full Team
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
@@ -464,8 +461,9 @@ export default function Home() {
               src="/gallery/seasons/2026-27/photo-01.jpeg"
               alt="DJS Helios 2026–27 complete squad outside Dwarkadas J. Sanghvi College of Engineering"
               fill
+              quality={95}
               sizes="(max-width: 1160px) 100vw, 1160px"
-              className="object-cover object-[50%_38%]"
+              className="object-cover object-[50%_38%] scale-110"
             />
             <div
               aria-hidden="true"
@@ -474,9 +472,6 @@ export default function Home() {
             <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-left">
               <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-[#F2B84B]">
                 2026–27 Active Season · Competition at Start of 2027
-              </span>
-              <span className="text-[12px] text-zinc-300">
-                Guided by {SITE_META.facultyAdvisor.name}
               </span>
             </div>
           </div>
