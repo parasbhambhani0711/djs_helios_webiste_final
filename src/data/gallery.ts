@@ -81,16 +81,6 @@ export const GALLERY_YEAR_GROUPS: {
     shortLabel: "16–17",
     description: "Maiden Version 01 campaign: 22nd of 137 teams at pan-Asian ESVC, Go Green Award & Runners Up in People's Choice.",
   },
-  {
-    id: "17-media-collage",
-    yearKey: "2016-17",
-    yearLabel: "2016–17",
-    type: "image",
-    src: "/gallery/seasons/media-coverage.png",
-    title: "Regional & National Press Coverage",
-    caption: "Newspaper and print features highlighting DJS Helios's inaugural solar car and accolades.",
-    category: "Press & Media",
-  },
 ];
 
 export const GALLERY_ITEMS: GalleryMediaItem[] = [
