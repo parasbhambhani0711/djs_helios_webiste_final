@@ -250,14 +250,14 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2024–25 Edition",
-    seasonTag: "BSVC & ESVC 25",
-    competition: "Bharat Solar Vehicle Challenge 2024 & ESVC 2025",
-    highlight: "5th Overall at BSVC 2024 (3rd Cost, 4th Design) · 6th Place at ESVC 2025",
+    seasonTag: "BSVC & ESVC",
+    competition: "Bharat Solar Vehicle Challenge & ESVC 2025",
+    highlight: "5th Overall at BSVC (3rd Cost, 4th Design) · 6th Place at ESVC 2025",
     summary:
-      "Competed in Coimbatore (October 2024) securing All India Rank 3 in Cost Evaluation, Rank 4 in Design Evaluation, and 5th overall, followed by 6th place at Electric Solar Vehicle Championship 2025.",
+      "At the Bharat Solar Vehicle Challenge (Coimbatore), DJS Helios earned 5th Overall, 3rd in Cost Evaluation, and 4th in Design Evaluation—followed by 6th Place overall at ESVC 2025.",
     highlights: [
-      "All India Rank 3 in Cost Evaluation and Rank 4 in Design Evaluation (2024)",
-      "6th Place overall at Electric Solar Vehicle Championship 2025",
+      "BSVC: Overall 5th rank · 3rd in Cost Evaluation · 4th in Design Evaluation",
+      "ESVC 2025: 6th Place overall across the national solar grid",
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
     photo: "/archive/esvc-25-car.jpg",
@@ -265,18 +265,18 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2022–23 Edition",
-    seasonTag: "ESVC 3000",
-    competition: "Electric Solar Vehicle Championship 3000",
+    seasonTag: "ESVC 2022–23",
+    competition: "Electric Solar Vehicle Championship (ESVC) 2022–23",
     highlight: "8th Overall · Go Green – Future Award",
     summary:
-      "Marked the team's return to national solar endurance competition with upgraded solar encapsulation, securing 4th place in Design Report preliminary evaluations and 6th in the Innovation Round.",
+      "Marked DJS Helios's post-pandemic return to the national grid—placing 8th overall, 4th in Design Report prelims, 6th in Innovation Round, 9th in B-Plan & Cost Report, and winning the Go Green – Future Award.",
     highlights: [
-      "Awarded the Go Green – Future Award for sustainable engineering design",
-      "4th place in Design Report prelims and 6th in Innovation Round",
-      "8th overall finish across the national endurance field",
+      "Overall Rank 8th & Go Green – Future Award winner",
+      "Design Report: 4th rank (prelims) · Innovation Round: 6th rank",
+      "B-Plan and Cost Report: 9th rank",
     ],
     photo: "/archive/esvc-solar-canopy-top.jpg",
-    photoAlt: "DJS Helios solar canopy prototype built for national solar competition",
+    photoAlt: "DJS Helios 2022–23 solar canopy prototype at ESVC",
   },
   {
     edition: "2019–20 Edition",
@@ -418,9 +418,9 @@ export const PAST_COHORTS: PastCohort[] = [
   },
   {
     season: "Academic Year 2022–2023",
-    achievement: "Electric Solar Vehicle Championship 3000 · 8th Overall & Go Green Future Award",
-    groupPhoto: "/hall-of-fame/timeline/2018.png",
-    groupPhotoAlt: "DJS Helios 2022–2023 team and vehicle cohort",
+    achievement: "Electric Solar Vehicle Championship · 8th Overall & Go Green – Future Award",
+    groupPhoto: "/gallery/proof-2.jpeg",
+    groupPhotoAlt: "DJS Helios 2022–2023 team and vehicle cohort on track",
     members: [
       { name: "Hitharth Gandhi", detail: "Mechanical Engineering · 4th Year" },
       { name: "Chinmay Dalal", detail: "Mechanical Engineering · 4th Year" },

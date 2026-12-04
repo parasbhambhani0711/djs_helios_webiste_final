@@ -108,9 +108,12 @@ function TeamPageInner() {
             </div>
 
             <div>
-              <h2 className="display-xl text-[32px] text-white mb-10 text-left">
-                Current Leadership &amp; Members
+              <h2 className="display-xl text-[32px] text-white mb-2 text-left">
+                Current Leadership &amp; Members (2025–26)
               </h2>
+              <p className="text-[14px] text-zinc-400 mb-10 text-left">
+                Active 2025–26 full squad roster; prior seasons (2022–25) archive leadership and subsystem heads.
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                 {CURRENT_SQUAD.map((member, idx) => (
                   <article
