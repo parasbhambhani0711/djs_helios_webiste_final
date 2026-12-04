@@ -452,9 +452,32 @@ export default function Home() {
                 href="/team?tab=past"
                 className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300"
               >
-                Previous Teams (2022–25)
+                Previous Teams (2022–26)
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
+            </div>
+          </div>
+
+          {/* Recent Squad Feature Photograph */}
+          <div className="mb-12 relative aspect-[21/9] w-full overflow-hidden bg-zinc-950 border border-white/15">
+            <Image
+              src="/gallery/seasons/2025-26/team-track-02.jpeg"
+              alt="DJS Helios recent competition squad posing behind Vehicle #11"
+              fill
+              sizes="(max-width: 1160px) 100vw, 1160px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20"
+            />
+            <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-left">
+              <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-[#F2B84B]">
+                2026–27 Active Season · Competition at Start of 2027
+              </span>
+              <span className="text-[12px] text-zinc-300">
+                Guided by {SITE_META.facultyAdvisor.name}
+              </span>
             </div>
           </div>
 

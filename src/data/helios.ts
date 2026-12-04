@@ -385,7 +385,40 @@ export const CURRENT_SQUAD: TeamMember[] = [
   },
 ];
 
+export const CURRENT_JUNIORS_2026_27: { name: string; initials: string }[] = [
+  { name: "Arnav Kanabar", initials: "AK" },
+  { name: "Adeep Poojary", initials: "AP" },
+  { name: "Bhoomi Krunal Parmar", initials: "BP" },
+  { name: "Khushal Prasad Jain", initials: "KJ" },
+  { name: "Manthan Dave", initials: "MD" },
+  { name: "Om Sandeep Kashid", initials: "OK" },
+  { name: "Pratham Bhavsar", initials: "PB" },
+  { name: "Siddh Raval", initials: "SR" },
+  { name: "Trushti Girish Mehta", initials: "TM" },
+  { name: "Paras Bhambhani", initials: "PB" },
+];
+
 export const PAST_COHORTS: PastCohort[] = [
+  {
+    season: "Academic Year 2025–2026",
+    achievement: "SEVC 2026 · All India Rank 5 (BEV/SEV) & VAP Clearance",
+    groupPhoto: "/gallery/seasons/2025-26/team-track-02.jpeg",
+    groupPhotoAlt: "DJS Helios 2025–2026 full competition squad behind Vehicle #11",
+    members: [
+      { name: "Nehal Govekar", detail: "Captain" },
+      { name: "Kartik Panchal", detail: "Vice Captain" },
+      { name: "Kavyal Vegad", detail: "Team Member" },
+      { name: "Kaustubh Hire", detail: "Team Member" },
+      { name: "Manav Makwana", detail: "Team Member" },
+      { name: "Dhriti Ruparelia", detail: "Team Member" },
+      { name: "Palak Soni", detail: "Team Member" },
+      { name: "Janvi Shah", detail: "Team Member" },
+      { name: "Shreya Newaskar", detail: "Team Member" },
+      { name: "Siya Rozani", detail: "Team Member" },
+      { name: "Shubham Bhise", detail: "Team Member" },
+      { name: "Punya Mehta", detail: "Team Member" },
+    ],
+  },
   {
     season: "Academic Year 2024–2025",
     achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design) & ESVC 2025 6th Place",

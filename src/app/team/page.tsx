@@ -5,7 +5,12 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Award } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
-import { CURRENT_SQUAD, PAST_COHORTS, SITE_META } from "@/data/helios";
+import {
+  CURRENT_JUNIORS_2026_27,
+  CURRENT_SQUAD,
+  PAST_COHORTS,
+  SITE_META,
+} from "@/data/helios";
 
 function TeamPageInner() {
   const router = useRouter();
@@ -64,7 +69,7 @@ function TeamPageInner() {
                 : "border-transparent text-zinc-400 hover:text-white"
             }`}
           >
-            Past Cohorts (2022–2025)
+            Past Cohorts (2022–2026)
           </button>
         </div>
       </section>
@@ -109,10 +114,10 @@ function TeamPageInner() {
 
             <div>
               <h2 className="display-xl text-[32px] text-white mb-2 text-left">
-                Current Season Leadership &amp; Members (2026–27)
+                Current Season Leadership &amp; Heads (2026–27)
               </h2>
               <p className="text-[14px] text-zinc-400 mb-10 text-left">
-                Active 2026–27 squad preparing for competition at the start of 2027; prior cohorts (2022–25) archive leadership and subsystem heads.
+                Active 2026–27 leadership preparing for competition at the start of 2027; prior cohorts (2022–26) are archived in Past Cohorts.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                 {CURRENT_SQUAD.map((member, idx) => (
@@ -145,6 +150,30 @@ function TeamPageInner() {
                       {member.focus}
                     </p>
                   </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-white/15 pt-14">
+              <span className="section-eyebrow text-[#F2B84B] block mb-2 text-left">
+                2026–27 Cohort
+              </span>
+              <h2 className="display-xl text-[28px] text-white mb-8 text-left">
+                Junior Team Members (2026–27)
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                {CURRENT_JUNIORS_2026_27.map((junior, idx) => (
+                  <div
+                    key={junior.name}
+                    className="p-4 border border-white/15 bg-black/60 text-left hover:border-[#F2B84B] transition-colors"
+                  >
+                    <span className="font-display text-[11px] font-bold tracking-[0.14em] text-[#F2B84B] block mb-1">
+                      {String(idx + 1).padStart(2, "0")} · Junior Member
+                    </span>
+                    <p className="font-display text-[16px] font-bold text-white">
+                      {junior.name}
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
