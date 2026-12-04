@@ -21,9 +21,10 @@ const EDITION_YEAR_KEY: Record<string, Exclude<GalleryYearKey, "all">> = {
   "2025–26 Edition": "2025-26-and-2026-27",
   "2024–25 Edition": "2024-25",
   "2022–23 Edition": "2022-23",
-  "2019 Edition": "2019-20",
-  "2018 Edition": "2018-19",
-  "2017 Edition": "2017-18",
+  "2019–20 Edition": "2019-20",
+  "2018–19 Edition": "2018-19",
+  "2017–18 Edition": "2017-18",
+  "2016–17 Edition": "2016-17",
 };
 
 function SeasonAchievementRow({
