@@ -69,7 +69,7 @@ function TeamPageInner() {
                 : "border-transparent text-zinc-400 hover:text-white"
             }`}
           >
-            Past Cohorts (2022–2026)
+            Past Cohorts (2016–2026)
           </button>
         </div>
       </section>
@@ -216,21 +216,27 @@ function TeamPageInner() {
                     <span>{cohort.achievement}</span>
                   </h3>
 
-                  <ul className="mt-6 border-t border-white/15 divide-y divide-white/10">
-                    {cohort.members.map((person) => (
-                      <li
-                        key={person.name}
-                        className="py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
-                      >
-                        <span className="font-semibold text-white">
-                          {person.name}
-                        </span>
-                        <span className="text-zinc-400 text-[14px]">
-                          {person.detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  {cohort.members.length > 0 ? (
+                    <ul className="mt-6 border-t border-white/15 divide-y divide-white/10">
+                      {cohort.members.map((person) => (
+                        <li
+                          key={person.name}
+                          className="py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
+                        >
+                          <span className="font-semibold text-white">
+                            {person.name}
+                          </span>
+                          <span className="text-zinc-400 text-[14px]">
+                            {person.detail}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-5 pt-4 border-t border-white/15 text-[14px] text-zinc-400">
+                      Official season team photograph from the DJS Helios competition archive.
+                    </p>
+                  )}
                 </div>
               </article>
             ))}

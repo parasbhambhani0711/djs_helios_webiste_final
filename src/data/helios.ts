@@ -213,7 +213,7 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Energy budget pacing balancing solar harvest and battery draw",
     ],
     image: "/departments/autonomous-real.jpg",
-    imageAlt: "Optical LiDAR perception sensor and control circuit board hardware",
+    imageAlt: "Embedded perception processor and sensor control microchip hardware",
   },
   {
     id: "marketing-pr",
@@ -228,7 +228,7 @@ export const DIVISIONS: SubsystemDivision[] = [
       "Brand identity, social documentation, and collegiate outreach",
     ],
     image: "/departments/marketing-real.jpg",
-    imageAlt: "Official DJS Helios @djs_helios Instagram feature showcasing SEVC 2026 race car",
+    imageAlt: "Marketing strategy network connecting sponsorships, outreach, and brand identity",
   },
 ];
 
@@ -422,8 +422,8 @@ export const PAST_COHORTS: PastCohort[] = [
   {
     season: "Academic Year 2024–2025",
     achievement: "Bharat Solar Vehicle Challenge · 5th Overall (3rd Cost, 4th Design) & ESVC 2025 6th Place",
-    groupPhoto: "/archive/bsvc-2024-banner-squad.jpg",
-    groupPhotoAlt: "DJS Helios 2024–2025 squad at Bharat Solar Vehicle Challenge in Coimbatore",
+    groupPhoto: "/gallery/seasons/2024-25/photo-09.png",
+    groupPhotoAlt: "DJS Helios 2024–2025 squad at DJSCE campus celebrating national podium trophies",
     members: [
       { name: "Rupesh Bag", detail: "Mechanical Engineering · 4th Year" },
       { name: "Manjiri Kale", detail: "Electronics & Telecommunication · 4th Year" },
@@ -436,9 +436,9 @@ export const PAST_COHORTS: PastCohort[] = [
   },
   {
     season: "Academic Year 2023–2024",
-    achievement: "Vehicle Design & Fabrication Cohort",
-    groupPhoto: "/archive/team-red-jackets-2025.jpg",
-    groupPhotoAlt: "DJS Helios 2023–2024 engineering cohort in team jackets on track",
+    achievement: "Vehicle Design & Fabrication Cohort · BSVC Coimbatore Prep",
+    groupPhoto: "/gallery/seasons/2023-24/photo-01.png",
+    groupPhotoAlt: "DJS Helios 2023–2024 engineering cohort in blue varsity jackets at BSVC",
     members: [
       { name: "Yash Sharma", detail: "Mechanical Engineering · 3rd Year" },
       { name: "Rishab Panchal", detail: "Mechanical Engineering · 3rd Year" },
@@ -452,8 +452,8 @@ export const PAST_COHORTS: PastCohort[] = [
   {
     season: "Academic Year 2022–2023",
     achievement: "Electric Solar Vehicle Championship · 8th Overall & Go Green – Future Award",
-    groupPhoto: "/gallery/proof-2.jpeg",
-    groupPhotoAlt: "DJS Helios 2022–2023 team and vehicle cohort on track",
+    groupPhoto: "/archive/esvc-solar-canopy-top.jpg",
+    groupPhotoAlt: "DJS Helios 2022–2023 ESVC solar vehicle Car #40",
     members: [
       { name: "Hitharth Gandhi", detail: "Mechanical Engineering · 4th Year" },
       { name: "Chinmay Dalal", detail: "Mechanical Engineering · 4th Year" },
@@ -464,6 +464,34 @@ export const PAST_COHORTS: PastCohort[] = [
       { name: "Virti Shah", detail: "Information Technology · 2nd Year" },
       { name: "Yash Sharma", detail: "Mechanical Engineering · 2nd Year" },
     ],
+  },
+  {
+    season: "Academic Year 2019–2020",
+    achievement: "NSVC 2020 (VNIT Nagpur) · 1st Pre-virtuals, 2nd Business Plan & Acceleration",
+    groupPhoto: "/gallery/seasons/2019-20/photo-01.png",
+    groupPhotoAlt: "DJS Helios 2019–2020 contingent at National Solar Vehicle Challenge, VNIT Nagpur",
+    members: [],
+  },
+  {
+    season: "Academic Year 2018–2019",
+    achievement: "ESVC 2019 · 1st Cost Event & Business Report, 2nd Acceleration & Pre-virtuals",
+    groupPhoto: "/gallery/seasons/2018-19/photo-02.png",
+    groupPhotoAlt: "DJS Helios 2018–2019 squad in red and black hoodies behind solar car",
+    members: [],
+  },
+  {
+    season: "Academic Year 2017–2018",
+    achievement: "Dual National Champions · ESVC Adventure Class 1st (84 Teams) & IASC Overall Champions (Merlin)",
+    groupPhoto: "/gallery/seasons/2017-18/photo-02.jpg",
+    groupPhotoAlt: "DJS Helios 2017–2018 championship crew with solar vehicle Merlin",
+    members: [],
+  },
+  {
+    season: "Academic Year 2016–2017",
+    achievement: "ESVC 2017 · 22nd of 137 Teams, Go Green Award & People's Choice Runner-Up (Version 01)",
+    groupPhoto: "/gallery/seasons/2016-17/photo-02.png",
+    groupPhotoAlt: "DJS Helios 2016–2017 founding team and Version 01 outside DJSCE Mumbai",
+    members: [],
   },
 ];
 
