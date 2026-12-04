@@ -6,13 +6,13 @@ import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 
 const HERO_MEDIA = [
   {
-    src: "/gallery/hero-track-mp4.mp4",
-    poster: "/gallery/hero-track.png",
-    label: "Solar electric vehicle track testing",
+    src: "/gallery/hero-track-reel-1080p.mp4",
+    poster: "/archive/esvc-red-track-4k.jpg",
+    label: "DJS Helios solar electric vehicle track testing",
   },
   {
     src: "/gallery/heritage-reel.mp4",
-    poster: "/archive/esvc-red-track-4k.jpg",
+    poster: "/gallery/seasons/2017-18/photo-03.jpg",
     label: "DJS Helios solar race car track heritage",
   },
   {
@@ -21,9 +21,9 @@ const HERO_MEDIA = [
     label: "DJS Helios national season builds and podiums",
   },
   {
-    src: "/gallery/workshop.mp4",
-    poster: "/archive/workshop-welding-2.jpg",
-    label: "DJS Helios student workshop fabrication",
+    src: "/gallery/workshop-reel-1080p.mp4",
+    poster: "/gallery/seasons/2025-26/team-track-01.jpeg",
+    label: "DJS Helios student paddock and fabrication",
   },
 ];
 
