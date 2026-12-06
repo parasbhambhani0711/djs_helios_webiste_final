@@ -102,6 +102,18 @@ export default function PartnersPage() {
             </div>
           </div>
 
+          <div className="mt-14 border border-[#F2B84B]/40 bg-[#F2B84B]/5 p-6 sm:p-8 text-left">
+            <span className="section-eyebrow text-[#F2B84B] block mb-2">
+              Non-Profit &amp; Returnable Support
+            </span>
+            <p className="text-[15px] leading-[1.7] text-zinc-200">
+              DJS Helios is a non-profit student engineering initiative. Any
+              loaned hardware, tools, or demo products can be returned after the
+              competition, and we provide full brand publicity across our solar
+              car livery, competition pits, digital media, and campus outreach.
+            </p>
+          </div>
+
           <div className="pt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
             {WHY_PARTNER.map((w, idx) => (
               <div

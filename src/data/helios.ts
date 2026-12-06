@@ -367,8 +367,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Electronics & Automation Head",
     division: "Electronics, Solar & Autonomous",
     focus: "Battery architecture, BMS, power distribution, and automation systems.",
-    photo: "/team/siya.jpg",
-    photoPosition: "object-[50%_18%]",
+    photo: "/team/siya.png",
+    photoPosition: "object-center",
   },
   {
     name: "Sameeksha Khadpe",
