@@ -26,6 +26,8 @@ export interface TeamMember {
   role: string;
   division: string;
   focus: string;
+  photo?: string;
+  photoPosition?: string;
 }
 
 export interface PastCohort {
@@ -347,6 +349,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Team Captain",
     division: "Leadership & Mechanical Engineering",
     focus: "Overall vehicle integration, race readiness, and cross-subsystem leadership.",
+    photo: "/team/ved.jpg",
+    photoPosition: "object-[50%_18%]",
   },
   {
     name: "Kavyal Vegad",
@@ -354,6 +358,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Vice Captain",
     division: "Leadership & Operations",
     focus: "Competition planning, manufacturing schedules, and workshop coordination.",
+    photo: "/team/kavyal.jpg",
+    photoPosition: "object-[50%_18%]",
   },
   {
     name: "Siya Rozani",
@@ -361,6 +367,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Electronics & Automation Head",
     division: "Electronics, Solar & Autonomous",
     focus: "Battery architecture, BMS, power distribution, and automation systems.",
+    photo: "/team/siya.jpg",
+    photoPosition: "object-[50%_18%]",
   },
   {
     name: "Sameeksha Khadpe",
@@ -368,6 +376,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Mechanical Head",
     division: "Mechanical Engineering & Chassis",
     focus: "Spaceframe design, structural simulations, and vehicle assembly quality.",
+    photo: "/team/sameeksha.jpg",
+    photoPosition: "object-[50%_18%]",
   },
   {
     name: "Shubham Bhise",
@@ -375,6 +385,8 @@ export const CURRENT_SQUAD: TeamMember[] = [
     role: "Mechanical Team Member",
     division: "Mechanical Engineering",
     focus: "Fabrication support, component machining, and trackside pit operations.",
+    photo: "/team/shubham.jpg",
+    photoPosition: "object-[65%_45%]",
   },
 ];
 

@@ -491,11 +491,18 @@ export default function Home() {
                   />
                 </div>
 
-                <div
-                  aria-hidden="true"
-                  className="h-28 w-28 sm:h-32 sm:w-32 rounded-full border-2 border-[#F2B84B]/70 group-hover:border-[#F2B84B] bg-zinc-950 flex items-center justify-center font-display text-[28px] font-bold text-white transition-colors"
-                >
-                  {member.initials}
+                <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full overflow-hidden border-2 border-[#F2B84B]/70 group-hover:border-[#F2B84B] bg-zinc-950 flex items-center justify-center font-display text-[28px] font-bold text-white transition-colors">
+                  {member.photo ? (
+                    <Image
+                      src={member.photo}
+                      alt={member.name}
+                      fill
+                      sizes="128px"
+                      className={`object-cover ${member.photoPosition ?? "object-top"}`}
+                    />
+                  ) : (
+                    member.initials
+                  )}
                 </div>
                 <span className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F2B84B]">
                   {member.role}

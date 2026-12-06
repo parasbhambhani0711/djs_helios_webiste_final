@@ -127,13 +127,20 @@ function TeamPageInner() {
                     <span className="font-display text-[12px] font-bold tracking-[0.16em] text-zinc-500 mb-3">
                       0{idx + 1}
                     </span>
-                    <div
-                      aria-hidden="true"
-                      className="h-36 w-36 rounded-full border-2 border-[#F2B84B]/80 bg-zinc-950 flex flex-col items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.1)]"
-                    >
-                      <span className="font-display text-[34px] font-bold text-white leading-none">
-                        {member.initials}
-                      </span>
+                    <div className="relative h-36 w-36 rounded-full overflow-hidden border-2 border-[#F2B84B]/80 bg-zinc-950 flex flex-col items-center justify-center shadow-[0_0_28px_rgba(250,204,21,0.1)]">
+                      {member.photo ? (
+                        <Image
+                          src={member.photo}
+                          alt={member.name}
+                          fill
+                          sizes="144px"
+                          className={`object-cover ${member.photoPosition ?? "object-top"}`}
+                        />
+                      ) : (
+                        <span className="font-display text-[34px] font-bold text-white leading-none">
+                          {member.initials}
+                        </span>
+                      )}
                     </div>
 
                     <span className="mt-5 section-eyebrow text-[#F2B84B]">
