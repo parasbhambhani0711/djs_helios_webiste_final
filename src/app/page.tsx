@@ -45,11 +45,15 @@ const HOME_GALLERY_SHOWCASE = [
 export default function Home() {
   const editionsTrackRef = useRef<HTMLDivElement | null>(null);
   const [activeClip, setActiveClip] = useState<(typeof PRESS_CLIPPINGS)[number] | null>(null);
+  const [clipZoomed, setClipZoomed] = useState(false);
 
   useEffect(() => {
     if (!activeClip) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveClip(null);
+      if (e.key === "Escape") {
+        setActiveClip(null);
+        setClipZoomed(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -534,23 +538,13 @@ export default function Home() {
         className="w-full py-24 lg:py-28 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div className="text-left">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                In The News
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
-                Media &amp; <span className="text-[#F2B84B]">Press Coverage</span>
-              </h2>
-            </div>
-
-            <Link
-              href="/legacy-achievements"
-              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300 shrink-0 self-start sm:self-end"
-            >
-              All Press Clippings
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
+          <div className="mb-12 text-left">
+            <span className="section-eyebrow text-zinc-400 block mb-1.5">
+              In The News
+            </span>
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              Media &amp; <span className="text-[#F2B84B]">Press Coverage</span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
@@ -558,7 +552,10 @@ export default function Home() {
               <button
                 key={clip.title}
                 type="button"
-                onClick={() => setActiveClip(clip)}
+                onClick={() => {
+                  setActiveClip(clip);
+                  setClipZoomed(false);
+                }}
                 aria-label={`View full press clipping: ${clip.title}`}
                 className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left cursor-pointer"
               >
@@ -568,7 +565,7 @@ export default function Home() {
                     alt={clip.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-center scale-110 transition-transform duration-500 group-hover:scale-125"
                   />
                 </div>
                 <div className="p-5">
@@ -590,28 +587,48 @@ export default function Home() {
           role="dialog"
           aria-modal="true"
           aria-label={activeClip.title}
-          onClick={() => setActiveClip(null)}
+          onClick={() => {
+            setActiveClip(null);
+            setClipZoomed(false);
+          }}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-4xl w-full bg-zinc-950 border border-white/20 p-4 sm:p-6"
           >
-            <button
-              type="button"
-              onClick={() => setActiveClip(null)}
-              aria-label="Close press clipping"
-              className="absolute top-3 right-3 z-10 h-9 w-9 flex items-center justify-center rounded-full bg-black/80 border border-white/20 text-white hover:border-[#F2B84B] hover:text-[#F2B84B] transition-colors cursor-pointer"
+            <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setClipZoomed((z) => !z)}
+                className="px-3 h-9 flex items-center justify-center rounded-full bg-black/80 border border-white/20 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:border-[#F2B84B] hover:text-[#F2B84B] transition-colors cursor-pointer"
+              >
+                {clipZoomed ? "Reset Zoom" : "Zoom In"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveClip(null);
+                  setClipZoomed(false);
+                }}
+                aria-label="Close press clipping"
+                className="h-9 w-9 flex items-center justify-center rounded-full bg-black/80 border border-white/20 text-white hover:border-[#F2B84B] hover:text-[#F2B84B] transition-colors cursor-pointer"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div
+              onClick={() => setClipZoomed((z) => !z)}
+              className="relative w-full h-[65vh] sm:h-[75vh] bg-black overflow-auto cursor-zoom-in"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <div className="relative w-full h-[65vh] sm:h-[75vh] bg-black">
               <Image
                 src={activeClip.image}
                 alt={activeClip.alt}
                 fill
                 sizes="90vw"
-                className="object-contain"
+                className={`object-contain transition-transform duration-300 ${
+                  clipZoomed ? "scale-150 cursor-zoom-out" : "scale-100"
+                }`}
               />
             </div>
             <div className="mt-4 text-left">
