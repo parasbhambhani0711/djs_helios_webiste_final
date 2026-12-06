@@ -247,8 +247,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
       "In-house SafeBlink, thermal cooling, and automated hazard electronics",
     ],
-    photo: "/gallery/seasons/2025-26/photo-25.jpeg",
-    photoAlt: "DJS Helios SEVC 2026 national trophies and awards",
+    photo: "/archive/esvc-red-track-4k.jpg",
+    photoAlt: "DJS Helios 2025–26 solar electric vehicle on track",
   },
   {
     edition: "2024–25 Edition",
@@ -262,8 +262,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "ESVC 2025: 6th Place overall across the national solar grid",
       "Double-wishbone front and swing-arm rear suspension tuned for endurance",
     ],
-    photo: "/gallery/seasons/2024-25/photo-09.png",
-    photoAlt: "DJS Helios 2024–25 squad holding national podium trophies at DJSCE",
+    photo: "/archive/esvc-25-car.jpg",
+    photoAlt: "DJS Helios 2024–25 solar electric car",
   },
   {
     edition: "2022–23 Edition",
@@ -292,8 +292,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Business Plan and 2nd Place in Acceleration",
       "Only national solar challenge held in 2020 prior to pandemic lockdown",
     ],
-    photo: "/gallery/seasons/2019-20/photo-14.png",
-    photoAlt: "DJS Helios squad holding NSVC 2020 Business Plan Runner-Up check and trophy",
+    photo: "/archive/cockpit-driver.jpg",
+    photoAlt: "DJS Helios 2019–20 solar electric vehicle cockpit",
   },
   {
     edition: "2018–19 Edition",
@@ -307,8 +307,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Acceleration and Pre-virtual evaluations",
       "7th overall finish out of 120 participating collegiate teams",
     ],
-    photo: "/gallery/seasons/2018-19/photo-02.png",
-    photoAlt: "DJS Helios 2018–19 squad and solar vehicle at ESVC 2019",
+    photo: "/archive/campus-solar-demo.jpg",
+    photoAlt: "DJS Helios 2018–19 solar vehicle on campus",
   },
   {
     edition: "2017–18 Edition",
@@ -322,8 +322,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "IASC (Merlin): Overall Champions (53 teams) — 1st Endurance (94+ km / 2h / 30% left) & Design; 2nd Solar Performance, Innovations & Business Plan; 3rd Acceleration & Auto-Cross",
       "First collegiate team ever to hold Champions of IASC 2018 and Champions of Asia 2018 together",
     ],
-    photo: "/gallery/seasons/2017-18/photo-08.png",
-    photoAlt: "DJS Helios 2017–18 championship squad holding overall trophies and winner check",
+    photo: "/archive/esvc-2018-arch-car.jpg",
+    photoAlt: "DJS Helios 2017–18 championship car Merlin at ESVC 2018",
   },
   {
     edition: "2016–17 Edition",
@@ -337,8 +337,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "Won the Go Green Award for completing all dynamic rounds of the event",
       "Runners Up in People's Choice Award with Mumbai's first student-built solar car",
     ],
-    photo: "/gallery/seasons/2016-17/photo-02.png",
-    photoAlt: "DJS Helios 2016–17 founding team and Version 01 at DJSCE Mumbai",
+    photo: "/archive/chassis-frame-dark.jpg",
+    photoAlt: "DJS Helios 2016–17 Version 01 solar car chassis",
   },
 ];
 
