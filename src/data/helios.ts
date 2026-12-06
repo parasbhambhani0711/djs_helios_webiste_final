@@ -292,8 +292,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Business Plan and 2nd Place in Acceleration",
       "Only national solar challenge held in 2020 prior to pandemic lockdown",
     ],
-    photo: "/archive/cockpit-driver.jpg",
-    photoAlt: "DJS Helios 2019–20 solar electric vehicle cockpit",
+    photo: "/gallery/seasons/2019-20/photo-10.png",
+    photoAlt: "DJS Helios Car #12 on track at NSVC 2020 (VNIT Nagpur)",
   },
   {
     edition: "2018–19 Edition",
@@ -307,8 +307,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Acceleration and Pre-virtual evaluations",
       "7th overall finish out of 120 participating collegiate teams",
     ],
-    photo: "/archive/campus-solar-demo.jpg",
-    photoAlt: "DJS Helios 2018–19 solar vehicle on campus",
+    photo: "/gallery/seasons/2018-19/photo-02.png",
+    photoAlt: "DJS Helios 2018–19 solar vehicle at ESVC 2019",
   },
   {
     edition: "2017–18 Edition",
@@ -337,8 +337,8 @@ export const EDITIONS: CompetitionEdition[] = [
       "Won the Go Green Award for completing all dynamic rounds of the event",
       "Runners Up in People's Choice Award with Mumbai's first student-built solar car",
     ],
-    photo: "/archive/chassis-frame-dark.jpg",
-    photoAlt: "DJS Helios 2016–17 Version 01 solar car chassis",
+    photo: "/gallery/seasons/2016-17/photo-04.png",
+    photoAlt: "DJS Helios 2016–17 Version 01 solar car on track at ESVC 2017",
   },
 ];
 

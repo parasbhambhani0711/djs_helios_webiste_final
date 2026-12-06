@@ -295,14 +295,31 @@ export default function PartnersPage() {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {status === "sending" ? "Sending..." : "Send Partnership Inquiry"}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {status === "sending" ? "Sending..." : "Send Partnership Inquiry"}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <a
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_META.email)}&su=${encodeURIComponent(`Partnership Inquiry (${form.category}) — ${form.organization || form.fullName || "Sponsor"}`)}&body=${encodeURIComponent(form.message || "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/25 hover:border-[#F2B84B] px-5 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-200 hover:text-[#F2B84B] transition-colors"
+                >
+                  Open in Gmail
+                </a>
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard?.writeText(SITE_META.email)}
+                  className="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 px-4 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                >
+                  Copy Email
+                </button>
+              </div>
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (

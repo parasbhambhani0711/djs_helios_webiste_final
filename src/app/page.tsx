@@ -559,13 +559,13 @@ export default function Home() {
                 aria-label={`View full press clipping: ${clip.title}`}
                 className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left cursor-pointer"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900 border-b border-white/10">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 border-b border-white/10 p-2">
                   <Image
                     src={clip.image}
                     alt={clip.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center scale-110 transition-transform duration-500 group-hover:scale-125"
+                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-5">
