@@ -15,6 +15,7 @@ import {
   DIVISIONS,
   EDITIONS,
   PARTNERS,
+  PRESS_CLIPPINGS,
   SITE_META,
   VISION_2027,
 } from "@/data/helios";
@@ -108,7 +109,7 @@ export default function Home() {
             <div className="flex flex-col">
               <div className="relative w-[92%] sm:w-[84%] ml-auto aspect-[16/10] overflow-hidden bg-zinc-950 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <Image
-                  src="/gallery/seasons/2025-26/team-track-02.jpeg"
+                  src="/archive/team-2025-26.jpg"
                   alt="DJS Helios 2025–26 competition squad behind Vehicle #11"
                   fill
                   sizes="(max-width: 1024px) 92vw, 48vw"
@@ -399,7 +400,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {DIVISIONS.map((div) => (
-              <article key={div.id} className="group text-left">
+              <article key={div.id} className="group text-left transition-transform duration-300 hover:-translate-y-1">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 mb-4 border-b border-white/15 group-hover:border-[#F2B84B] transition-colors">
                   <Image
                     src={div.image}
@@ -463,7 +464,7 @@ export default function Home() {
               fill
               quality={95}
               sizes="(max-width: 1160px) 100vw, 1160px"
-              className="object-cover object-[50%_38%] scale-110"
+              className="object-cover object-[50%_38%] scale-125"
             />
             <div
               aria-hidden="true"
@@ -511,6 +512,60 @@ export default function Home() {
                   {member.name}
                 </h3>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9.5 MEDIA & PRESS COVERAGE ABOVE SPONSORS */}
+      <section
+        id="media"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
+      >
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div className="text-left">
+              <span className="section-eyebrow text-zinc-400 block mb-1.5">
+                In The News
+              </span>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+                Media &amp; <span className="text-[#F2B84B]">Press Coverage</span>
+              </h2>
+            </div>
+
+            <Link
+              href="/legacy-achievements"
+              className="group inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] hover:text-white border-b border-[#F2B84B]/80 hover:border-white pb-1 transition-all duration-300 shrink-0 self-start sm:self-end"
+            >
+              All Press Clippings
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {PRESS_CLIPPINGS.slice(0, 3).map((clip) => (
+              <article
+                key={clip.title}
+                className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900 border-b border-white/10">
+                  <Image
+                    src={clip.image}
+                    alt={clip.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B]">
+                    {clip.outlet} · {clip.year}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-[17px] font-bold text-white leading-snug">
+                    {clip.title}
+                  </h3>
+                </div>
+              </article>
             ))}
           </div>
         </div>
