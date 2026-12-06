@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, X } from "lucide-react";
 import Hero from "./components/Hero";
 import CountUpStat from "./components/CountUpStat";
 import ScrollSectionNav from "./components/ScrollSectionNav";
@@ -31,6 +31,7 @@ const SCROLL_SECTIONS = [
   { id: "gallery", label: "Gallery" },
   { id: "departments", label: "Departments" },
   { id: "team", label: "Team" },
+  { id: "media", label: "News Coverage" },
   { id: "sponsors", label: "Sponsors" },
   { id: "connect", label: "Connect" },
 ];
@@ -43,6 +44,16 @@ const HOME_GALLERY_SHOWCASE = [
 
 export default function Home() {
   const editionsTrackRef = useRef<HTMLDivElement | null>(null);
+  const [activeClip, setActiveClip] = useState<(typeof PRESS_CLIPPINGS)[number] | null>(null);
+
+  useEffect(() => {
+    if (!activeClip) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveClip(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeClip]);
 
   const scrollEditions = (direction: "left" | "right") => {
     const el = editionsTrackRef.current;
@@ -544,9 +555,12 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {PRESS_CLIPPINGS.slice(0, 3).map((clip) => (
-              <article
+              <button
                 key={clip.title}
-                className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left"
+                type="button"
+                onClick={() => setActiveClip(clip)}
+                aria-label={`View full press clipping: ${clip.title}`}
+                className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left cursor-pointer"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900 border-b border-white/10">
                   <Image
@@ -565,11 +579,52 @@ export default function Home() {
                     {clip.title}
                   </h3>
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      {activeClip && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeClip.title}
+          onClick={() => setActiveClip(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full bg-zinc-950 border border-white/20 p-4 sm:p-6"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveClip(null)}
+              aria-label="Close press clipping"
+              className="absolute top-3 right-3 z-10 h-9 w-9 flex items-center justify-center rounded-full bg-black/80 border border-white/20 text-white hover:border-[#F2B84B] hover:text-[#F2B84B] transition-colors cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <div className="relative w-full h-[65vh] sm:h-[75vh] bg-black">
+              <Image
+                src={activeClip.image}
+                alt={activeClip.alt}
+                fill
+                sizes="90vw"
+                className="object-contain"
+              />
+            </div>
+            <div className="mt-4 text-left">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B]">
+                {activeClip.outlet} · {activeClip.year}
+              </span>
+              <h3 className="mt-1 font-display text-[18px] font-bold text-white">
+                {activeClip.title}
+              </h3>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 10. SPONSORS — TALLER SECTION + ZOOMED LOGOS & NAMES */}
       <section
