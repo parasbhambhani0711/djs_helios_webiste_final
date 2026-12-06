@@ -31,7 +31,7 @@ const SCROLL_SECTIONS = [
   { id: "gallery", label: "Gallery" },
   { id: "departments", label: "Departments" },
   { id: "team", label: "Team" },
-  { id: "media", label: "News Coverage" },
+  { id: "media", label: "News" },
   { id: "sponsors", label: "Sponsors" },
   { id: "connect", label: "Connect" },
 ];
