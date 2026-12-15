@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Mail } from "lucide-react";
 import { SITE_META } from "@/data/helios";
 
 const FOOTER_ROUTES = [
@@ -13,12 +14,43 @@ const FOOTER_ROUTES = [
   { label: "Contact", href: "/contact" },
 ];
 
+const linkedInHref =
+  SITE_META.socials.find((s) => s.name === "LinkedIn")?.href ??
+  "https://www.linkedin.com/company/djs-helios/posts/?feedView=all";
+
+const instagramHref =
+  SITE_META.socials.find((s) => s.name === "Instagram")?.href ??
+  "https://www.instagram.com/djs_helios/";
+
+const FOOTER_SOCIALS = [
+  {
+    name: "LinkedIn",
+    href: linkedInHref,
+    logo: "/socials/linkedin.png",
+  },
+  {
+    name: "Instagram",
+    href: instagramHref,
+    logo: "/socials/instagram.png",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/DJSHelios/",
+    logo: "/socials/facebook.png",
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/djs_helios",
+    logo: "/socials/x.png",
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-black text-zinc-400 border-t border-white/15">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-7 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
                 src="/helios-icon.png"
@@ -32,7 +64,7 @@ export default function Footer() {
                 <span className="text-[#F2B84B]">Helios</span>
               </span>
             </Link>
-            <p className="text-[14px] leading-relaxed text-zinc-400 max-w-md">
+            <p className="text-[14px] leading-relaxed text-zinc-400 max-w-sm">
               Official student-run solar electric vehicle team of{" "}
               {SITE_META.college}, {SITE_META.city}. Designing, fabricating, and
               racing zero-emission solar cars since {SITE_META.founded}.
@@ -55,7 +87,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <h2 className="section-eyebrow text-[#F2B84B]">
               Workshop &amp; Contact
             </h2>
@@ -65,22 +97,35 @@ export default function Footer() {
             <p>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="text-[14px] font-semibold text-white hover:text-[#F2B84B] transition-colors"
+                className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:text-[#F2B84B] transition-colors"
               >
-                {SITE_META.email}
+                <Mail
+                  className="h-4 w-4 text-[#F2B84B] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{SITE_META.email}</span>
               </a>
             </p>
-            <div className="flex flex-wrap gap-4 pt-1">
-              {SITE_META.socials.map((s) => (
+            <div className="grid grid-cols-2 gap-2.5 pt-1">
+              {FOOTER_SOCIALS.map((s) => (
                 <a
                   key={s.name}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`DJS Helios on ${s.name} (opens in new tab)`}
-                  className="text-[13px] font-medium text-zinc-300 hover:text-[#F2B84B] transition-colors"
+                  className="group flex items-center gap-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-[#F2B84B] px-3 py-2.5 text-[12.5px] font-semibold text-zinc-200 hover:text-[#F2B84B] transition-all duration-200 min-w-0"
                 >
-                  {s.name}
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white p-0.5 overflow-hidden">
+                    <Image
+                      src={s.logo}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                  <span className="truncate">{s.name}</span>
                 </a>
               ))}
             </div>

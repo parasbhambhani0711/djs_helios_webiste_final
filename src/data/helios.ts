@@ -507,7 +507,7 @@ export const PARTNERS: PartnerBrand[] = [
   { name: "NN Control", logo: "/sponsors/nn-control.png" },
   { name: "GOAT Autocare", logo: "/sponsors/autocare.png" },
   { name: "Forbro", logo: "/sponsors/forbro.png" },
-  { name: "Stokes Club", logo: "/sponsors/stokes-club.png" },
+  { name: "Ansys", logo: "/sponsors/ansys.png" },
   { name: "VMTC", logo: "/sponsors/vmtc.png" },
 ];
 
