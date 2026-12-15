@@ -69,7 +69,10 @@ export default function ContactPage() {
     role: "Sponsor / Corporate",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [errorMsg, setErrorMsg] = useState("");
   const [copied, setCopied] = useState(false);
 
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
@@ -86,17 +89,46 @@ export default function ContactPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    const subject = encodeURIComponent(
-      `DJS Helios Inquiry (${form.role}) — ${form.name}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nInquiry Type: ${form.role}\n\n${form.message}`
-    );
-    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
-    setStatus("sent");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact",
+          name: form.name,
+          email: form.email,
+          subject: form.role,
+          message: form.message,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data.error || "Unable to send your message right now."
+        );
+      }
+
+      setStatus("sent");
+      setForm({
+        name: "",
+        email: "",
+        role: "Sponsor / Corporate",
+        message: "",
+      });
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    }
   };
 
   return (
@@ -490,7 +522,13 @@ export default function ContactPage() {
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
                   <p className="text-[14px] font-medium text-[#F2B84B]">
-                    Opening your email app addressed to{" "}
+                    Message sent directly to our team leads. We will reply to
+                    your email shortly.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-[14px] font-medium text-red-400">
+                    {errorMsg} You can also reach us directly at{" "}
                     <a
                       href={`mailto:${SITE_META.email}`}
                       className="underline hover:text-white"

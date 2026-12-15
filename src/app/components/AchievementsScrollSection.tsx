@@ -11,10 +11,16 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Award, Check } from "lucide-react";
+import { ArrowRight, Trophy } from "lucide-react";
 import { EDITIONS } from "@/data/helios";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const CARD_CHAMFER =
+  "polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px)";
+
+const CURSOR_CHAMFER =
+  "polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)";
 
 export default function AchievementsScrollSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -26,13 +32,13 @@ export default function AchievementsScrollSection() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
+    stiffness: 210,
+    damping: 32,
     mass: 0.4,
   });
 
-  // Moves the circular node smoothly from top (0%) to bottom (100%) of the vertical spine
-  const dotTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+  // Moves the chamfered index box smoothly along the vertical spine
+  const cursorTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
   const lineScaleY = smoothProgress;
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -59,6 +65,7 @@ export default function AchievementsScrollSection() {
 
   const current = EDITIONS[activeIdx] ?? EDITIONS[0];
   const currentNum = String(activeIdx + 1).padStart(2, "0");
+  const totalNum = String(EDITIONS.length).padStart(2, "0");
 
   return (
     <section
@@ -70,13 +77,16 @@ export default function AchievementsScrollSection() {
       {/* Sticky Viewport Stage */}
       <div className="sticky top-16 h-[calc(100vh-4rem)] w-full flex flex-col justify-center overflow-hidden py-6 lg:py-10">
         <div className="max-w-[1160px] w-full mx-auto px-5 sm:px-7">
-          {/* Top Header Row */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 lg:mb-10">
+          {/* Unified Architectural Header Row */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 lg:mb-10">
             <div className="text-left">
-              <span className="section-eyebrow text-[#F2B84B] block mb-1">
-                Our Achievements
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(1.75rem,3.4vw,2.75rem)] text-white leading-[0.98]">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  Our Achievements
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(1.75rem,3.4vw,2.75rem)] text-white leading-[1.02]">
                 National <span className="text-[#F2B84B]">Track Record</span>
               </h2>
             </div>
@@ -93,25 +103,25 @@ export default function AchievementsScrollSection() {
             </Link>
           </div>
 
-          {/* 3-Part Stage: Photo (Left) | Scrolling Timeline Node (Center) | Content (Right) */}
-          <div className="grid grid-cols-[36px_1fr] md:grid-cols-[1fr_72px_1fr] gap-4 sm:gap-6 lg:gap-8 items-center">
-            {/* CENTER-ON-MOBILE / CENTER-COLUMN VERTICAL SPINE + TRAVELING CIRCULAR DOT */}
-            <div className="relative h-[360px] sm:h-[420px] md:h-[430px] flex justify-center order-1 md:order-2">
-              {/* Background Track Line */}
+          {/* 3-Part Stage: Chamfered Photo (Left) | Vertical Spine + Index Box (Center) | Race Record Card (Right) */}
+          <div className="grid grid-cols-[44px_1fr] md:grid-cols-[1fr_76px_1fr] gap-4 sm:gap-6 lg:gap-7 items-center">
+            {/* VERTICAL SPINE + CHAMFERED SLIDING INDEX BOX */}
+            <div className="relative h-[360px] sm:h-[420px] md:h-[430px] flex justify-center order-1 md:order-2 select-none">
+              {/* Hairline Steel Track */}
               <div
                 aria-hidden="true"
-                className="absolute top-5 bottom-5 w-[2px] bg-white/15 rounded-full"
+                className="absolute top-4 bottom-4 w-[1px] bg-white/20"
               />
 
-              {/* Scroll-Filled Solar Amber Progress Line */}
+              {/* Scroll-Filled Gold Progress Bar */}
               <motion.div
                 aria-hidden="true"
                 style={{ scaleY: lineScaleY }}
-                className="absolute top-5 bottom-5 w-[2px] origin-top bg-gradient-to-b from-[#F2B84B] via-[#F2B84B] to-[#145A46] rounded-full shadow-[0_0_12px_rgba(242,184,75,0.5)]"
+                className="absolute top-4 bottom-4 w-[2px] origin-top bg-[#F2B84B]"
               />
 
-              {/* Milestone Tick Dots Along Spine */}
-              <div className="absolute top-5 bottom-5 inset-x-0 flex flex-col justify-between items-center pointer-events-auto">
+              {/* Subtle Milestone Notches Along Spine */}
+              <div className="absolute top-4 bottom-4 inset-x-0 flex flex-col justify-between items-center pointer-events-auto">
                 {EDITIONS.map((item, idx) => {
                   const passed = idx <= activeIdx;
                   return (
@@ -121,91 +131,122 @@ export default function AchievementsScrollSection() {
                       onClick={() => jumpToEdition(idx)}
                       aria-label={`Jump to ${item.edition}`}
                       title={`${String(idx + 1).padStart(2, "0")} · ${item.edition}`}
-                      className={`h-2.5 w-2.5 rounded-full border transition-all duration-300 cursor-pointer ${
-                        passed
-                          ? "bg-[#F2B84B] border-[#F2B84B] scale-110"
-                          : "bg-black border-white/35 hover:border-[#F2B84B]"
-                      }`}
-                    />
+                      className="group py-1.5 px-2 flex items-center justify-center cursor-pointer"
+                    >
+                      <span
+                        className={`block h-1.5 w-1.5 transition-colors duration-200 ${
+                          passed
+                            ? "bg-[#F2B84B]"
+                            : "bg-zinc-700 group-hover:bg-[#F2B84B]"
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>
 
-              {/* Traveling Circular Node (01 -> 07) */}
-              <div className="absolute top-5 bottom-5 inset-x-0 pointer-events-none">
+              {/* Sliding Chamfered Index Box Only (01 -> 07) */}
+              <div className="absolute top-4 bottom-4 inset-x-0 pointer-events-none">
                 <motion.div
-                  style={{ top: dotTop }}
+                  style={{ top: cursorTop }}
                   className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
                 >
-                  <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-black border-2 border-[#F2B84B] ring-4 ring-black flex items-center justify-center text-[#F2B84B] font-display font-extrabold text-[13px] md:text-[15px] shadow-[0_0_24px_rgba(242,184,75,0.45)]">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={currentNum}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.18, ease: EASE }}
-                      >
-                        {currentNum}
-                      </motion.span>
-                    </AnimatePresence>
+                  <div
+                    style={{ clipPath: CURSOR_CHAMFER }}
+                    className="p-[1px] bg-[#F2B84B] shadow-[0_10px_24px_rgba(0,0,0,0.95)]"
+                  >
+                    <div
+                      style={{ clipPath: CURSOR_CHAMFER }}
+                      className="w-10 h-8 md:w-11 md:h-9 bg-zinc-950 flex items-center justify-center text-[#F2B84B] font-display font-extrabold text-[13px] md:text-[14px] tracking-[0.08em]"
+                    >
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={currentNum}
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -5 }}
+                          transition={{ duration: 0.16, ease: EASE }}
+                        >
+                          {currentNum}
+                        </motion.span>
+                      </AnimatePresence>
+                    </div>
                   </div>
                 </motion.div>
               </div>
             </div>
 
-            {/* MOBILE STACKED / DESKTOP LEFT & RIGHT CONTENT */}
+            {/* LEFT & RIGHT CONTENT */}
             <div className="contents">
-              {/* LEFT: Properly Fitted 4:3 Edition Photo */}
+              {/* LEFT: Chamfered 4:3 Edition Plate */}
               <div className="order-2 md:order-1 w-full">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.edition}
-                    initial={{ opacity: 0, y: 18, scale: 0.985 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -18, scale: 0.985 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    className="relative w-full aspect-[4/3] max-h-[230px] sm:max-h-[300px] md:max-h-[380px] rounded-2xl overflow-hidden border border-white/20 bg-zinc-950 shadow-[0_22px_55px_rgba(0,0,0,0.85)]"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.28, ease: EASE }}
+                    style={{ clipPath: CARD_CHAMFER }}
+                    className="p-[1px] bg-gradient-to-br from-white/30 via-white/12 to-[#F2B84B]/45 shadow-[0_24px_60px_rgba(0,0,0,0.9)]"
                   >
-                    <Image
-                      src={current.photo}
-                      alt={current.photoAlt}
-                      fill
-                      priority={activeIdx === 0}
-                      sizes="(max-width: 768px) 85vw, 45vw"
-                      className="object-cover object-center"
-                    />
                     <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15"
-                    />
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-full bg-black/85 border border-[#F2B84B]/40 text-[#F2B84B] font-display text-[11px] font-bold uppercase tracking-[0.12em] backdrop-blur-md">
-                        {currentNum} · {current.seasonTag}
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-300 bg-black/75 px-2.5 py-1 rounded-full backdrop-blur-md">
-                        {current.edition}
-                      </span>
+                      style={{ clipPath: CARD_CHAMFER }}
+                      className="relative w-full aspect-[4/3] max-h-[230px] sm:max-h-[300px] md:max-h-[385px] overflow-hidden bg-zinc-950"
+                    >
+                      <Image
+                        src={current.photo}
+                        alt={current.photoAlt}
+                        fill
+                        priority={activeIdx === 0}
+                        sizes="(max-width: 768px) 85vw, 45vw"
+                        className="object-cover object-center"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35"
+                      />
+
+                      {/* Top-Left Crisp Telemetry Tag */}
+                      <div className="absolute top-3.5 left-4 flex items-center gap-2 bg-black/85 border border-white/20 px-3 py-1">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 bg-[#F2B84B]"
+                        />
+                        <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-100">
+                          {current.seasonTag}
+                        </span>
+                      </div>
+
+                      {/* Bottom-Left Chamfered Gold Edition Plate */}
+                      <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                        <span className="btn-chamfer-sm inline-flex items-center gap-1.5 bg-[#F2B84B] px-3 py-1 font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-black">
+                          {current.edition}
+                        </span>
+                        <span className="bg-black/85 border border-white/15 px-2.5 py-1 font-display text-[11px] font-bold tracking-[0.14em] text-zinc-300">
+                          {currentNum} / {totalNum}
+                        </span>
+                      </div>
                     </div>
                   </motion.div>
                 </AnimatePresence>
 
                 {/* Mobile-only Compact Details Below Photo */}
-                <div className="mt-4 md:hidden text-left">
+                <div className="mt-3.5 md:hidden text-left">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={`${current.edition}-mobile`}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.25, ease: EASE }}
-                      className="p-4 rounded-xl bg-zinc-950/90 border border-white/15"
+                      transition={{ duration: 0.24, ease: EASE }}
+                      className="p-4 bg-zinc-950 border border-white/15 border-l-2 border-l-[#F2B84B]"
                     >
-                      <h3 className="font-display text-[17px] font-bold text-white leading-snug">
+                      <h3 className="font-display text-[16px] font-bold text-white leading-snug">
                         {current.competition}
                       </h3>
-                      <p className="mt-1.5 inline-flex items-start gap-1.5 text-[12.5px] font-semibold text-[#F2B84B]">
-                        <Award
+                      <p className="mt-1.5 inline-flex items-start gap-1.5 text-[12px] font-semibold text-[#F2B84B]">
+                        <Trophy
                           className="h-3.5 w-3.5 text-[#F2B84B] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
@@ -219,57 +260,70 @@ export default function AchievementsScrollSection() {
                 </div>
               </div>
 
-              {/* RIGHT (DESKTOP): Full Achievement Details Card */}
+              {/* RIGHT (DESKTOP): Chamfered Race-Record Specification Sheet */}
               <div className="hidden md:block order-3 w-full text-left">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.article
                     key={`${current.edition}-desktop`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    className="p-6 lg:p-7 rounded-2xl bg-zinc-950/90 border border-white/15 shadow-[0_22px_55px_rgba(0,0,0,0.8)] backdrop-blur-md"
+                    exit={{ opacity: 0, y: -18 }}
+                    transition={{ duration: 0.28, ease: EASE }}
+                    style={{ clipPath: CARD_CHAMFER }}
+                    className="p-[1px] bg-gradient-to-br from-[#F2B84B]/50 via-white/15 to-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="px-3 py-1 rounded-full bg-[#F2B84B]/15 border border-[#F2B84B]/40 text-[#F2B84B] text-[11px] font-display font-bold uppercase tracking-[0.12em]">
-                        {current.edition}
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                        Milestone {currentNum} of{" "}
-                        {String(EDITIONS.length).padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-[22px] lg:text-[25px] font-bold text-white leading-snug">
-                      {current.competition}
-                    </h3>
-
-                    <div className="mt-2.5 inline-flex items-start gap-2 text-[13.5px] font-semibold text-[#F2B84B]">
-                      <Award
-                        className="h-4 w-4 text-[#F2B84B] shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{current.highlight}</span>
-                    </div>
-
-                    <p className="mt-3 text-[14px] leading-[1.65] text-zinc-300">
-                      {current.summary}
-                    </p>
-
-                    <ul className="mt-4 pt-3.5 border-t border-white/10 space-y-2">
-                      {current.highlights.map((bullet, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-[13px] leading-snug text-zinc-200"
-                        >
-                          <Check
-                            className="h-3.5 w-3.5 text-[#F2B84B] shrink-0 mt-0.5"
+                    <div
+                      style={{ clipPath: CARD_CHAMFER }}
+                      className="bg-zinc-950 p-6 lg:p-7"
+                    >
+                      {/* Top Telemetry Header */}
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                        <span className="inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2B84B]">
+                          <span
                             aria-hidden="true"
+                            className="h-1.5 w-1.5 bg-[#F2B84B]"
                           />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          {current.edition}
+                        </span>
+                        <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+                          Record {currentNum} — {totalNum}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3.5 font-display text-[21px] lg:text-[24px] font-bold text-white leading-snug">
+                        {current.competition}
+                      </h3>
+
+                      {/* Highlight Callout Strip */}
+                      <div className="mt-3 border-l-2 border-[#F2B84B] bg-[#F2B84B]/[0.06] px-3.5 py-2 flex items-start gap-2.5">
+                        <Trophy
+                          className="h-4 w-4 text-[#F2B84B] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span className="text-[13px] font-semibold leading-snug text-[#F2B84B]">
+                          {current.highlight}
+                        </span>
+                      </div>
+
+                      <p className="mt-3.5 text-[13.5px] lg:text-[14px] leading-[1.65] text-zinc-300">
+                        {current.summary}
+                      </p>
+
+                      {/* Numbered Race-Log Highlights */}
+                      <ul className="mt-4 pt-3.5 border-t border-white/10 space-y-2">
+                        {current.highlights.map((bullet, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 text-[12.5px] lg:text-[13px] leading-snug text-zinc-200"
+                          >
+                            <span className="font-display text-[11px] font-extrabold text-[#F2B84B] mt-0.5 shrink-0">
+                              0{idx + 1}
+                            </span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </motion.article>
                 </AnimatePresence>
               </div>

@@ -107,6 +107,16 @@ export default function Home() {
   >(null);
   const [clipZoomed, setClipZoomed] = useState(false);
 
+  const visionDotIndex = VISION_2027.headline.indexOf(". ");
+  const visionPrimary =
+    visionDotIndex !== -1
+      ? VISION_2027.headline.slice(0, visionDotIndex + 1)
+      : VISION_2027.headline;
+  const visionAccent =
+    visionDotIndex !== -1
+      ? VISION_2027.headline.slice(visionDotIndex + 2)
+      : "";
+
   useEffect(() => {
     if (!activeClip) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -136,17 +146,12 @@ export default function Home() {
       {/* 1. ASYMMETRIC SOLAR VIDEO HERO */}
       <Hero />
 
-      {/* 2. ABOUT US — BOLD EDITORIAL HEADER + OVERLAPPING ARCHIVE PLATES */}
+      {/* 2. ABOUT US — CLEAN BLACK CANVAS + ARCHIVE PLATES */}
       <section
         id="about-us"
-        className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(242,184,75,0.09),transparent_58%)]"
-        />
-
-        <div className="relative max-w-[1200px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -154,14 +159,12 @@ export default function Home() {
             transition={{ duration: 0.65, ease: EASE }}
             className="lg:col-span-5 text-left"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F2B84B]/10 border border-[#F2B84B]/40 mb-4">
-              <span className="h-2 w-2 rounded-full bg-[#F2B84B]" />
-              <span className="font-display text-[13px] sm:text-[14px] font-extrabold uppercase tracking-[0.18em] text-[#F2B84B]">
-                About Us
-              </span>
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+              <span className="section-eyebrow text-[#F2B84B]">About Us</span>
             </div>
 
-            <h2 className="display-xl uppercase text-[clamp(2.25rem,4.2vw,3.45rem)] text-white leading-[1.03]">
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
               Mumbai&apos;s <span className="text-[#F2B84B]">Solar Racing</span>{" "}
               Pioneers.
             </h2>
@@ -180,7 +183,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mt-7 grid grid-cols-2 gap-3.5 pt-5 border-t border-white/10">
+            <div className="mt-7 grid grid-cols-2 gap-4 pt-5 border-t border-white/10">
               <div>
                 <span className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2B84B] block">
                   Est. {SITE_META.founded} · {SITE_META.city}
@@ -233,7 +236,7 @@ export default function Home() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/75 to-transparent"
                 />
-                <span className="absolute top-3.5 right-3.5 px-3 py-1 bg-black/80 backdrop-blur-md border border-white/20 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-200">
+                <span className="absolute top-3.5 right-3.5 px-3 py-1 bg-black/85 border border-white/20 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-200">
                   2025–26 Squad · Vehicle #11
                 </span>
               </motion.div>
@@ -280,10 +283,13 @@ export default function Home() {
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
           >
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                Our Fleet
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  Our Fleet
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
                 Solar <span className="text-[#F2B84B]">Editions</span>
               </h2>
             </div>
@@ -369,8 +375,8 @@ export default function Home() {
                         />
 
                         <div className="relative z-10 p-4 flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 px-3 py-1 bg-black/80 backdrop-blur-md border border-white/20 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-zinc-200">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#F2B84B]" />
+                          <span className="inline-flex items-center gap-2 px-3 py-1 bg-black/85 border border-white/20 text-[11px] font-display font-bold uppercase tracking-[0.14em] text-zinc-200">
+                            <span className="h-1.5 w-1.5 bg-[#F2B84B]" />
                             {car.seasonTag}
                           </span>
 
@@ -397,7 +403,7 @@ export default function Home() {
                         aria-hidden="true"
                       />
 
-                      <div className="p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-zinc-950 to-black">
+                      <div className="p-5 flex-1 flex flex-col justify-between bg-zinc-950">
                         <div>
                           <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-zinc-400 line-clamp-1">
                             {car.competition}
@@ -407,7 +413,7 @@ export default function Home() {
                             <h3 className="font-display text-[21px] font-bold text-white group-hover:text-[#F2B84B] transition-colors">
                               {car.edition}
                             </h3>
-                            <span className="h-7 w-7 rounded-full border border-white/20 group-hover:border-[#F2B84B] group-hover:bg-[#F2B84B] text-zinc-300 group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300">
+                            <span className="h-7 w-7 border border-white/20 group-hover:border-[#F2B84B] group-hover:bg-[#F2B84B] text-zinc-300 group-hover:text-black flex items-center justify-center shrink-0 transition-all duration-300">
                               <ArrowUpRight
                                 className="h-3.5 w-3.5"
                                 aria-hidden="true"
@@ -441,17 +447,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. VISION & SEVC 2027 — ASYMMETRICAL MISSION + NUMBERED TARGET LIST */}
+      {/* 4. VISION & SEVC 2027 — CLEAN BLACK CANVAS + NUMBERED TARGET LIST */}
       <section
         id="vision"
-        className="relative w-full py-24 lg:py-32 border-b border-white/15 overflow-hidden"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_35%,rgba(242,184,75,0.09),transparent_55%)]"
-        />
-
-        <div className="relative max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -459,18 +460,24 @@ export default function Home() {
             transition={{ duration: 0.65, ease: EASE }}
             className="lg:col-span-7 text-left"
           >
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#F2B84B]/10 border border-[#F2B84B]/35 mb-5">
-              <span className="h-2 w-2 rounded-full bg-[#F2B84B] animate-pulse" />
-              <span className="text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[#F2B84B]">
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+              <span className="section-eyebrow text-[#F2B84B]">
                 {VISION_2027.eyebrow}
               </span>
             </div>
 
-            <h2 className="display-xl uppercase text-[clamp(2.1rem,4.2vw,3.5rem)] text-white leading-[1.03]">
-              {VISION_2027.headline}
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
+              {visionPrimary}
+              {visionAccent && (
+                <>
+                  {" "}
+                  <span className="text-[#F2B84B]">{visionAccent}</span>
+                </>
+              )}
             </h2>
 
-            <p className="mt-6 text-[16.5px] leading-[1.8] text-zinc-300 max-w-[60ch]">
+            <p className="mt-6 text-[16px] leading-[1.8] text-zinc-300 max-w-[60ch]">
               {VISION_2027.summary}
             </p>
 
@@ -505,11 +512,11 @@ export default function Home() {
           >
             <div
               style={{ clipPath: CARD_CHAMFER }}
-              className="p-[1px] bg-gradient-to-br from-[#F2B84B]/70 via-white/15 to-[#145A46]/70 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+              className="p-[1px] bg-gradient-to-br from-[#F2B84B]/55 via-white/15 to-[#F2B84B]/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
             >
               <div
                 style={{ clipPath: CARD_CHAMFER }}
-                className="bg-zinc-950/95 backdrop-blur-md p-6 sm:p-7 text-left"
+                className="bg-zinc-950 p-6 sm:p-7 text-left"
               >
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                   <span className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[#F2B84B]">
@@ -571,7 +578,7 @@ export default function Home() {
       {/* 5. METRICS — UNIFIED CENTER-ALIGNED TELEMETRY BAR (SINCE 2015) */}
       <section
         id="metrics"
-        className="relative w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
+        className="w-full py-24 lg:py-28 border-b border-white/15"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <motion.div
@@ -582,18 +589,20 @@ export default function Home() {
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
           >
             <div className="text-left">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                DJS Helios Overview
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  DJS Helios Overview
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
                 Team <span className="text-[#F2B84B]">Metrics</span>
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#F2B84B]/35 bg-[#F2B84B]/[0.06] text-[11px] font-display font-bold uppercase tracking-[0.14em] text-zinc-200 self-start sm:self-end">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F2B84B]" />
+            <span className="text-[11.5px] font-display font-bold uppercase tracking-[0.14em] text-zinc-400 self-start sm:self-end border-l-2 border-[#F2B84B] pl-3">
               Recorded Since {SITE_META.founded} · {SITE_META.city}
-            </div>
+            </span>
           </motion.div>
 
           <motion.div
@@ -606,19 +615,14 @@ export default function Home() {
           >
             <div
               style={{ clipPath: CARD_CHAMFER }}
-              className="relative w-full bg-zinc-950/95 overflow-hidden"
+              className="w-full bg-zinc-950 overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(242,184,75,0.08),transparent_70%)]"
-              />
-
               <div
                 className="h-[1px] w-full solar-horizon-line"
                 aria-hidden="true"
               />
 
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
                 {COUNT_UP_STATS.map((stat, idx) => (
                   <motion.div
                     key={stat.label}
@@ -630,7 +634,7 @@ export default function Home() {
                       delay: idx * 0.08,
                       ease: EASE,
                     }}
-                    className="group relative py-9 px-5 flex flex-col items-center justify-center text-center transition-colors duration-300 hover:bg-[#F2B84B]/[0.04]"
+                    className="group py-9 px-5 flex flex-col items-center justify-center text-center transition-colors duration-300 hover:bg-white/[0.02]"
                   >
                     <span
                       aria-hidden="true"
@@ -675,10 +679,13 @@ export default function Home() {
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
           >
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                Engineering Departments
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  Engineering Departments
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
                 Six Vehicle <span className="text-[#F2B84B]">Divisions</span>
               </h2>
             </div>
@@ -730,7 +737,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. CURRENT TEAM — UNCROPPED SQUAD PHOTO & CLEAN MEMBER PORTRAITS */}
+      {/* 8. CURRENT TEAM — UNCROPPED SQUAD PHOTO & 3x2 MEMBER PORTRAITS */}
       <section
         id="team"
         className="w-full py-24 lg:py-28 border-b border-white/15"
@@ -744,10 +751,13 @@ export default function Home() {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
           >
             <div className="text-left max-w-2xl">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                Leadership &amp; Leads
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  Leadership &amp; Leads
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
                 Current <span className="text-[#F2B84B]">Team</span>
               </h2>
             </div>
@@ -803,8 +813,8 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Member Portraits (No Links) */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-7">
+          {/* Member Portraits (01–03 Top Row, 04–06 Bottom Row) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-7 gap-y-10">
             {CURRENT_SQUAD.map((member, idx) => (
               <motion.div
                 key={member.name}
@@ -843,7 +853,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. SPONSORS — SINGLE-LINE HEADING & LARGE CLEAR STUDIO-LIT PLATES */}
+      {/* 9. SPONSORS — CLEAN STUDIO-LIT PLATES WITHOUT BACKGROUND OVALS */}
       <section
         id="sponsors"
         className="w-full py-24 lg:py-28 border-b border-white/15 overflow-hidden"
@@ -857,10 +867,13 @@ export default function Home() {
             className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-4"
           >
             <div className="text-left min-w-0">
-              <span className="section-eyebrow text-zinc-400 block mb-1.5">
-                Our Partners &amp; Sponsors
-              </span>
-              <h2 className="display-xl uppercase text-[clamp(1.75rem,3.2vw,2.75rem)] lg:whitespace-nowrap text-white">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                <span className="section-eyebrow text-[#F2B84B]">
+                  Our Partners &amp; Sponsors
+                </span>
+              </div>
+              <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
                 Backed By{" "}
                 <span className="text-[#F2B84B]">Industry Leaders</span>
               </h2>
@@ -902,9 +915,8 @@ export default function Home() {
           >
             <div
               style={{ clipPath: CARD_CHAMFER }}
-              className="relative w-full bg-zinc-950/95 overflow-hidden"
+              className="relative w-full bg-zinc-950 overflow-hidden"
             >
-              {/* Top Solar Horizon Line */}
               <div
                 className="h-[1px] w-full solar-horizon-line"
                 aria-hidden="true"
@@ -920,7 +932,7 @@ export default function Home() {
                 className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-zinc-950 to-transparent z-10"
               />
 
-              {/* Rotating Dark Studio-Lit Carbon Plates */}
+              {/* Rotating Dark Studio Plates */}
               <div
                 aria-label="Rotating list of DJS Helios sponsors"
                 className="relative w-full overflow-hidden py-10 sm:py-12"
@@ -937,20 +949,14 @@ export default function Home() {
                       >
                         <div
                           style={{ clipPath: TILE_CHAMFER }}
-                          className="relative w-[210px] sm:w-[250px] h-[104px] sm:h-[116px] bg-gradient-to-b from-zinc-900 to-black px-6 py-4 flex items-center justify-center overflow-hidden"
+                          className="w-[210px] sm:w-[250px] h-[104px] sm:h-[116px] bg-[#161A23] px-6 py-4 flex items-center justify-center overflow-hidden"
                         >
-                          {/* Enhanced Studio Backlight so Dark & Bright Logos Stay Crisp */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.34)_0%,rgba(242,184,75,0.09)_50%,transparent_80%)] group-hover:opacity-100 opacity-95 transition-opacity"
-                          />
-
                           <Image
                             src={sponsor.logo}
                             alt={sponsor.name}
                             width={230}
                             height={88}
-                            className="relative z-10 max-h-[66px] sm:max-h-[76px] w-auto object-contain brightness-110 drop-shadow-[0_0_12px_rgba(255,255,255,0.55)] transition-transform duration-300 group-hover:scale-105"
+                            className="max-h-[66px] sm:max-h-[76px] w-auto object-contain brightness-110 drop-shadow-[0_0_1.5px_rgba(255,255,255,0.75)] transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
                       </div>
@@ -963,15 +969,17 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Bottom Solar Horizon Line */}
               <div
                 className="h-[1px] w-full solar-horizon-line"
                 aria-hidden="true"
               />
 
               {/* Cohesive Sponsorship Strip */}
-              <div className="px-6 sm:px-8 py-4 bg-black/70 flex items-center justify-start gap-2.5 text-left">
-                <span className="h-2 w-2 rounded-full bg-[#F2B84B] shrink-0" />
+              <div className="px-6 sm:px-8 py-4 bg-black flex items-center justify-start gap-3 text-left">
+                <span
+                  className="h-3.5 w-[2px] bg-[#F2B84B] shrink-0"
+                  aria-hidden="true"
+                />
                 <p className="text-[12.5px] sm:text-[13px] text-zinc-300">
                   Supporting clean-sheet solar EV engineering, telemetry, and
                   national endurance racing since {SITE_META.founded}.
@@ -982,8 +990,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 10. MEDIA & PRESS COVERAGE AT LAST */}
-      <section id="media" className="w-full py-24 lg:py-32">
+      {/* 10. MEDIA & PRESS COVERAGE */}
+      <section id="media" className="w-full py-24 lg:py-28">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
@@ -992,10 +1000,13 @@ export default function Home() {
             transition={{ duration: 0.6, ease: EASE }}
             className="mb-12 text-left"
           >
-            <span className="section-eyebrow text-zinc-400 block mb-1.5">
-              In The News
-            </span>
-            <h2 className="display-xl uppercase text-[clamp(2rem,3.8vw,3.1rem)] text-white">
+            <div className="flex items-center gap-3 mb-2.5">
+              <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+              <span className="section-eyebrow text-[#F2B84B]">
+                In The News
+              </span>
+            </div>
+            <h2 className="display-xl uppercase text-[clamp(2rem,3.6vw,3rem)] text-white leading-[1.05]">
               Media &amp; <span className="text-[#F2B84B]">Press Coverage</span>
             </h2>
           </motion.div>
@@ -1014,7 +1025,7 @@ export default function Home() {
                   setClipZoomed(false);
                 }}
                 aria-label={`View full press clipping: ${clip.title}`}
-                className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(242,184,75,0.12)] text-left cursor-pointer"
+                className="group border border-white/15 hover:border-[#F2B84B] bg-zinc-950 overflow-hidden transition-all duration-300 hover:-translate-y-1 text-left cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950 border-b border-white/10 p-2">
                   <Image

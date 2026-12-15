@@ -2,9 +2,70 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Check, ChevronDown, Copy } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
 import { PARTNERS, SITE_META } from "@/data/helios";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const VIEWPORT = { once: true, amount: 0.15 } as const;
+
+interface PartnerDetails {
+  displayName: string;
+  role: string;
+  contribution: string;
+}
+
+const PARTNER_DETAILS: Record<string, PartnerDetails> = {
+  waaree: {
+    displayName: "Waaree Energies",
+    role: "Official Solar PV Partner",
+    contribution:
+      "For enabling sustainable mobility through advanced solar panels for our vehicle development.",
+  },
+  "victron energy": {
+    displayName: "Victron Energy",
+    role: "Power & Energy Management Partner",
+    contribution:
+      "For supporting solar charge regulation, power monitoring, and reliable energy storage management across our electrical drivetrain.",
+  },
+  solidworks: {
+    displayName: "SolidWorks",
+    role: "3D CAD & Design Partner",
+    contribution:
+      "For providing the digital workspace for the design and development of our vehicle.",
+  },
+  "nn control": {
+    displayName: "NN Control",
+    role: "CNC Machining & Manufacturing",
+    contribution:
+      "For supporting electrical control hardware, precision switching components, and reliable vehicle integration.",
+  },
+  "goat autocare": {
+    displayName: "Goat Autocare",
+    role: "Build & Workspace Partner",
+    contribution:
+      "For supporting composite surface finishing, workshop detailing, and race-ready vehicle preparation.",
+  },
+  forbro: {
+    displayName: "Forbro Engineers",
+    role: "Precision Drive & Motion Partner",
+    contribution:
+      "For supporting precision mechanical hardware, motion components, and drivetrain fabrication.",
+  },
+  ansys: {
+    displayName: "Ansys",
+    role: "Simulation & Engineering Partner",
+    contribution:
+      "For providing advanced simulation software to optimize the car's aerodynamics, structural integrity, and thermal performance.",
+  },
+  vmtc: {
+    displayName: "VMTC",
+    role: "Machining & Fabrication Partner",
+    contribution:
+      "For precision CNC machining, custom metallic components, and chassis manufacturing support.",
+  },
+};
 
 const WHY_PARTNER = [
   {
@@ -49,76 +110,225 @@ export default function PartnersPage() {
     category: "Title Partner",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [errorMsg, setErrorMsg] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    const subject = encodeURIComponent(
-      `DJS Helios Partnership (${form.category}) — ${form.organization || form.fullName}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${form.fullName}\nOrganization: ${form.organization || "Not provided"}\nEmail: ${form.email}${form.phone ? `\nPhone: ${form.phone}` : ""}\nTier / Support Type: ${form.category}\n\n${form.message}`
-    );
-    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
-    setStatus("sent");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "partnership",
+          fullName: form.fullName,
+          organization: form.organization,
+          email: form.email,
+          phone: form.phone,
+          category: form.category,
+          message: form.message,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to send partnership inquiry.");
+      }
+
+      setStatus("sent");
+      setForm({
+        fullName: "",
+        organization: "",
+        email: "",
+        phone: "",
+        category: "Title Partner",
+        message: "",
+      });
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    }
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(SITE_META.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  const scrollToInquiry = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("inquiry");
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen overflow-x-hidden text-white">
       <SubpageHeader
         label="Partnerships"
         title="Put your name on a solar electric car that races."
         description={`DJS Helios is a student-run, non-profit solar electric vehicle team at ${SITE_META.college}. Partner support translates directly into vehicle hardware, testing, and our road to SEVC 2027.`}
       />
 
-      {/* Sponsors Clear Transparent Logos + Names Only */}
+      {/* Sponsors Grid + "Become Our Next Sponsor" Button Next to VMTC */}
       <section className="w-full border-b border-white/15">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7 py-20 lg:py-24">
-          <div className="pb-14 border-b border-white/15">
-            <span className="section-eyebrow text-[#F2B84B] block mb-8 text-left">
-              Our Sponsors
-            </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-12 gap-x-8">
-              {PARTNERS.map((p) => (
-                <div
-                  key={p.name}
-                  className="flex flex-col items-center justify-center text-center"
-                >
-                  <div className="h-20 flex items-center justify-center mb-4">
-                    <Image
-                      src={p.logo}
-                      alt={p.name}
-                      width={220}
-                      height={84}
-                      className="max-h-20 w-auto object-contain"
-                    />
-                  </div>
-                  <span className="font-display text-[17px] font-bold uppercase tracking-[0.12em] text-white">
-                    {p.name}
+          <div className="pb-16 border-b border-white/15">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10 text-left"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+                  <span className="section-eyebrow text-[#F2B84B]">
+                    Our Sponsors
                   </span>
                 </div>
-              ))}
+                <h2 className="display-xl uppercase text-[clamp(1.8rem,3.4vw,2.6rem)] text-white">
+                  Industry &amp; <span className="text-[#F2B84B]">Technical</span>{" "}
+                  Partners
+                </h2>
+              </div>
+              <span className="text-[12px] font-display font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                Supporting DJS Helios Since {SITE_META.founded}
+              </span>
+            </motion.div>
+
+            {/* Homogeneous Zinc-950 Sponsor Cards + CTA in the 9th Slot */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PARTNERS.map((p, idx) => {
+                const details = PARTNER_DETAILS[p.name.trim().toLowerCase()];
+                const title = details?.displayName ?? p.name;
+                const role = details?.role ?? "Official Technical Partner";
+                const contribution =
+                  details?.contribution ??
+                  "Supporting vehicle engineering, fabrication, and national solar endurance competition readiness.";
+
+                return (
+                  <motion.article
+                    key={p.name}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT}
+                    transition={{
+                      duration: 0.5,
+                      delay: (idx % 3) * 0.07,
+                      ease: EASE,
+                    }}
+                    className="group bg-zinc-950 border border-white/15 border-t-2 border-t-[#F2B84B]/80 hover:border-[#F2B84B] p-6 flex flex-col justify-between text-left transition-colors duration-300"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-display font-bold uppercase tracking-[0.16em] text-zinc-400 mb-3.5">
+                        <span className="text-[#F2B84B]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span>Partner</span>
+                      </div>
+
+                      {/* Pure Black Logo Stage Matching Site Canvas */}
+                      <div className="relative h-32 sm:h-36 w-full bg-black border border-white/10 group-hover:border-white/25 px-6 py-5 flex items-center justify-center overflow-hidden transition-colors duration-300">
+                        <Image
+                          src={p.logo}
+                          alt={title}
+                          width={220}
+                          height={88}
+                          className="max-h-20 w-auto object-contain brightness-110 drop-shadow-[0_0_1.5px_rgba(255,255,255,0.75)] transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <h3 className="mt-5 font-display text-[20px] font-bold text-white tracking-tight group-hover:text-[#F2B84B] transition-colors">
+                        {title}
+                      </h3>
+
+                      <p className="mt-2 border-l-2 border-[#F2B84B] pl-2.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#F2B84B]">
+                        {role}
+                      </p>
+
+                      <p className="mt-3.5 text-[14px] leading-[1.68] text-zinc-300">
+                        {contribution}
+                      </p>
+                    </div>
+                  </motion.article>
+                );
+              })}
+
+              {/* Standalone CTA Placed Directly Next to VMTC */}
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT}
+                transition={{
+                  duration: 0.5,
+                  delay: (PARTNERS.length % 3) * 0.07,
+                  ease: EASE,
+                }}
+                className="flex items-center justify-center py-8 lg:py-0"
+              >
+                <a
+                  href="#inquiry"
+                  onClick={scrollToInquiry}
+                  className="btn-chamfer group inline-flex items-center gap-3 bg-[#F2B84B] hover:bg-[#DFA232] active:scale-[0.98] px-8 py-4 text-[13px] font-bold uppercase tracking-[0.14em] text-black transition-all duration-200"
+                >
+                  <span>Become Our Next Sponsor</span>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              </motion.div>
             </div>
           </div>
 
-          <div className="mt-14 border border-[#F2B84B]/40 bg-[#F2B84B]/5 p-6 sm:p-8 text-left">
+          {/* Non-Profit & Returnable Support Editorial Callout */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="mt-14 bg-zinc-950 border border-white/15 border-l-4 border-l-[#F2B84B] p-6 sm:p-8 text-left"
+          >
             <span className="section-eyebrow text-[#F2B84B] block mb-2">
               Non-Profit &amp; Returnable Support
             </span>
-            <p className="text-[15px] leading-[1.7] text-zinc-200">
+            <p className="text-[15px] leading-[1.75] text-zinc-200">
               DJS Helios is a non-profit student engineering initiative. Any
               loaned hardware, tools, or demo products can be returned after the
               competition, and we provide full brand publicity across our solar
               car livery, competition pits, digital media, and campus outreach.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="pt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+          {/* Four Partnership Pillars */}
+          <div className="pt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
             {WHY_PARTNER.map((w, idx) => (
-              <div
+              <motion.div
                 key={w.title}
-                className="border-l-2 border-[#F2B84B] pl-6 text-left"
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT}
+                transition={{
+                  duration: 0.5,
+                  delay: (idx % 2) * 0.08,
+                  ease: EASE,
+                }}
+                className="bg-zinc-950 border border-white/15 border-l-2 border-l-[#F2B84B] p-6 sm:p-7 text-left"
               >
                 <span className="section-eyebrow text-[#F2B84B]">
                   0{idx + 1}
@@ -126,44 +336,135 @@ export default function PartnersPage() {
                 <h2 className="mt-2 font-display text-[22px] font-bold text-white">
                   {w.title}
                 </h2>
-                <p className="mt-2 text-[15px] leading-[1.7] text-zinc-300">
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-zinc-300">
                   {w.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ & Accessible Inquiry Form */}
-      <section id="inquiry" className="w-full py-20 lg:py-24">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-          <div className="lg:col-span-5 text-left">
-            <span className="section-eyebrow text-[#F2B84B] block mb-2">
-              Questions
-            </span>
-            <h2 className="font-display text-[30px] font-bold text-white mb-8">
+      {/* Section 1: Collapsible Frequently Asked Questions */}
+      <section className="w-full border-b border-white/15 py-20 lg:py-24">
+        <div className="max-w-[920px] mx-auto px-5 sm:px-7">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="text-left mb-10"
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+              <span className="section-eyebrow text-[#F2B84B]">Questions</span>
+            </div>
+            <h2 className="display-xl uppercase text-[clamp(1.75rem,3.2vw,2.45rem)] text-white">
               Frequently Asked Questions
             </h2>
-            <div className="divide-y divide-white/15 border-t border-white/15">
-              {FAQS.map((f) => (
-                <div key={f.q} className="py-6">
-                  <h3 className="text-[16px] font-bold text-white">{f.q}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-zinc-400">
-                    {f.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7 text-left">
-            <span className="section-eyebrow text-[#F2B84B] block mb-2">
-              Start a Conversation
-            </span>
-            <h2 className="font-display text-[30px] font-bold text-white mb-6">
+          <div className="space-y-4">
+            {FAQS.map((f, idx) => {
+              const isOpen = openFaq === idx;
+              const panelId = `faq-answer-${idx}`;
+              const buttonId = `faq-question-${idx}`;
+
+              return (
+                <motion.div
+                  key={f.q}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.06,
+                    ease: EASE,
+                  }}
+                  className={`bg-zinc-950 border transition-colors duration-200 ${
+                    isOpen
+                      ? "border-[#F2B84B]/70"
+                      : "border-white/15 hover:border-white/35"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    id={buttonId}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <span className="font-display text-[17px] sm:text-[18px] font-bold text-white leading-snug">
+                      {f.q}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-200 ${
+                        isOpen
+                          ? "border-[#F2B84B] bg-[#F2B84B] text-black"
+                          : "border-white/20 bg-black text-[#F2B84B]"
+                      }`}
+                    >
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-6 pt-3 border-t border-white/10 text-left">
+                          <p className="text-[15px] leading-[1.75] text-zinc-300">
+                            {f.a}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Dedicated Partnership Inquiry Form */}
+      <section id="inquiry" className="w-full py-20 lg:py-24 scroll-mt-24">
+        <div className="max-w-[920px] mx-auto px-5 sm:px-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="bg-zinc-950 border border-white/15 border-t-2 border-t-[#F2B84B] p-6 sm:p-10 text-left"
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+              <span className="section-eyebrow text-[#F2B84B]">
+                Start a Conversation
+              </span>
+            </div>
+            <h2 className="display-xl uppercase text-[clamp(1.75rem,3.2vw,2.45rem)] text-white mb-2">
               Partnership Inquiry
             </h2>
+            <p className="text-[15px] text-zinc-400 mb-8">
+              Share how your organization would like to support our SEVC 2027
+              solar race car and our team will connect with you directly.
+            </p>
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -184,7 +485,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
@@ -203,7 +504,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, organization: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -226,7 +527,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, email: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
                 <div>
@@ -245,7 +546,7 @@ export default function PartnersPage() {
                     onChange={(e) =>
                       setForm({ ...form, phone: e.target.value })
                     }
-                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
+                    className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white placeholder:text-zinc-600 text-[15px]"
                   />
                 </div>
               </div>
@@ -263,7 +564,7 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value })
                   }
-                  className="w-full py-2.5 bg-black border-0 border-b border-white/25 focus:border-[#F2B84B] text-white text-[15px]"
+                  className="w-full py-2.5 bg-zinc-950 border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white text-[15px]"
                 >
                   <option value="Title Partner">Financial Sponsorship</option>
                   <option value="Technical Partner">
@@ -291,17 +592,19 @@ export default function PartnersPage() {
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
-                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] text-white placeholder:text-zinc-600 text-[15px]"
+                  className="w-full py-2.5 bg-transparent border-0 border-b border-white/25 focus:border-[#F2B84B] focus:outline-none text-white placeholder:text-zinc-600 text-[15px]"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
+                  className="btn-chamfer inline-flex items-center gap-2 bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-black font-bold text-[12px] uppercase tracking-[0.12em] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  {status === "sending" ? "Sending..." : "Send Partnership Inquiry"}
+                  {status === "sending"
+                    ? "Sending..."
+                    : "Send Partnership Inquiry"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
@@ -314,17 +617,36 @@ export default function PartnersPage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => navigator.clipboard?.writeText(SITE_META.email)}
+                  onClick={handleCopyEmail}
                   className="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 px-4 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-zinc-400 hover:text-white transition-colors cursor-pointer"
                 >
-                  Copy Email
+                  {copied ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-[#F2B84B]"
+                        aria-hidden="true"
+                      />
+                      <span className="text-[#F2B84B]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
                 </button>
               </div>
 
               <div aria-live="polite" className="min-h-[24px]">
                 {status === "sent" && (
                   <p className="text-[14px] font-medium text-[#F2B84B]">
-                    Opening your email app addressed to{" "}
+                    Partnership inquiry sent. Our sponsorship leads will reach
+                    out shortly.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p className="text-[14px] font-medium text-red-400">
+                    {errorMsg} You can also email us directly at{" "}
                     <a
                       href={`mailto:${SITE_META.email}`}
                       className="underline hover:text-white"
@@ -336,7 +658,7 @@ export default function PartnersPage() {
                 )}
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

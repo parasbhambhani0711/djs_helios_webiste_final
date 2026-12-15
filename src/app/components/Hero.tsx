@@ -43,6 +43,9 @@ const HERO_TITLE_WORDS = [
   },
 ];
 
+const BTN_CHAMFER =
+  "polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)";
+
 const CROSSFADE_MS = 1000;
 
 export default function Hero() {
@@ -152,7 +155,7 @@ export default function Hero() {
         }
       `}</style>
 
-      {/* Sequential Auto-Playing Background Video Reels (Crisp & Undulled) */}
+      {/* Sequential Auto-Playing Background Video Reels */}
       {HERO_MEDIA.map((media, idx) => {
         const isActive = idx === mediaIdx;
         return (
@@ -177,27 +180,31 @@ export default function Hero() {
         );
       })}
 
-      {/* Light Edge & Bottom Transition Scrims (Keeps Video Vivid) */}
+      {/* Linear Top & Bottom Scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.36)_0%,rgba(0,0,0,0.14)_56%,rgba(0,0,0,0.58)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-black/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/95"
       />
 
-      {/* Centered Clean Designer Typography */}
+      {/* Centered Architectural Typography */}
       <div className="relative z-10 max-w-[960px] w-full mx-auto px-5 sm:px-7 text-center">
-        {/* Frosted Eyebrow Pill */}
+        {/* Clean Architectural Eyebrow */}
         <div
           style={{ animationDelay: "80ms" }}
-          className="helios-soft-rise mb-5 flex justify-center"
+          className="helios-soft-rise mb-5 flex items-center justify-center gap-3.5"
         >
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-[#F2B84B]/45 bg-black/65 backdrop-blur-md px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2B84B] shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F2B84B]" />
-            <span>Solar Electric Vehicle Team · Est. 2015</span>
+          <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
+          <p
+            style={{ textShadow: "0 2px 12px rgba(0,0,0,0.95)" }}
+            className="font-display text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.22em] text-[#F2B84B]"
+          >
+            Solar Electric Vehicle Team · Est. 2015
           </p>
+          <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
         </div>
 
         {/* Bottom-to-Top Floating Letter Title */}
@@ -230,80 +237,82 @@ export default function Hero() {
           ))}
         </h1>
 
-        {/* "Go Green Go Solar" Tagline */}
+        {/* Bold "GO GREEN · GO SOLAR" Motorsport Statement */}
         <div
           style={{ animationDelay: "1120ms" }}
-          className="helios-soft-rise mt-5 flex items-center justify-center gap-3 sm:gap-4"
+          className="helios-soft-rise mt-6 flex items-center justify-center gap-4 sm:gap-6"
         >
           <span
             aria-hidden="true"
-            className="hidden sm:block h-[1px] w-14 bg-gradient-to-r from-transparent to-emerald-400/80"
+            className="hidden sm:block h-[2px] w-14 md:w-20 bg-gradient-to-r from-transparent to-emerald-400"
           />
 
-          <p className="inline-flex items-center gap-2.5 sm:gap-3 rounded-full border border-white/25 bg-black/65 backdrop-blur-md px-5 py-2 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.22em] shadow-[0_10px_30px_rgba(0,0,0,0.75)]">
-            <span className="inline-flex items-center gap-1.5 text-emerald-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-              Go Green
+          <p
+            style={{
+              textShadow:
+                "0 4px 18px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,0.98)",
+            }}
+            className="font-display uppercase text-[15px] sm:text-[19px] md:text-[21px] font-extrabold tracking-[0.28em] leading-none flex items-center justify-center gap-3.5 sm:gap-5"
+          >
+            <span className="text-emerald-300">Go Green</span>
+            <span className="text-white/50 font-normal" aria-hidden="true">
+              ·
             </span>
-            <span className="text-white/40" aria-hidden="true">
-              •
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#F2B84B]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F2B84B] shadow-[0_0_8px_rgba(242,184,75,0.9)]" />
-              Go Solar
-            </span>
+            <span className="text-[#F2B84B]">Go Solar</span>
           </p>
 
           <span
             aria-hidden="true"
-            className="hidden sm:block h-[1px] w-14 bg-gradient-to-l from-transparent to-[#F2B84B]/80"
+            className="hidden sm:block h-[2px] w-14 md:w-20 bg-gradient-to-l from-transparent to-[#F2B84B]"
           />
         </div>
 
-        {/* High-Visibility Description */}
+        {/* Crisp Motorsport Sub-Tagline */}
         <p
           style={{
             textShadow:
               "0 2px 12px rgba(0,0,0,1), 0 0 26px rgba(0,0,0,0.95)",
             animationDelay: "1300ms",
           }}
-          className="helios-soft-rise mt-5 mx-auto max-w-[48ch] text-[15px] sm:text-[17px] font-medium leading-relaxed text-white"
+          className="helios-soft-rise mt-5 mx-auto max-w-[52ch] text-[15px] sm:text-[17px] font-medium leading-relaxed text-zinc-100"
         >
-          Student-built solar race cars at Dwarkadas J. Sanghvi College of
-          Engineering—from workshop welds to national titles.
+          Designing, fabricating, and racing championship solar electric
+          vehicles at Dwarkadas J. Sanghvi College of Engineering.
         </p>
 
-        {/* Tactile Pill CTAs Shifted Lower */}
+        {/* Chamfered Motorsport CTAs */}
         <div
           style={{ animationDelay: "1500ms" }}
-          className="helios-soft-rise mt-12 sm:mt-14 flex flex-wrap items-center justify-center gap-4"
+          className="helios-soft-rise mt-11 sm:mt-13 flex flex-wrap items-center justify-center gap-4"
         >
           <Link
             href="/partners"
-            className="group relative inline-flex items-center gap-3.5 overflow-hidden rounded-full bg-gradient-to-b from-[#F9CE73] to-[#E5A328] pl-6 pr-2.5 py-2.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0A0D12] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_10px_28px_-6px_rgba(242,184,75,0.42)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_14px_34px_-4px_rgba(242,184,75,0.62)] hover:brightness-105 active:scale-[0.98] transition-all duration-300"
+            style={{ clipPath: BTN_CHAMFER }}
+            className="group relative inline-flex items-center gap-3 overflow-hidden bg-[#F2B84B] hover:bg-[#DFA232] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.14em] text-black active:scale-[0.98] transition-all duration-200"
           >
-            {/* Subtle Diagonal Sheen on Hover */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
             />
             <span className="relative z-10">Partner With Us</span>
-            <span className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/15 text-[#0A0D12] group-hover:bg-[#0A0D12] group-hover:text-[#F2B84B] transition-colors duration-300">
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </span>
+            <ArrowRight
+              className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
 
           <Link
             href="/cars"
-            className="group inline-flex items-center gap-3.5 rounded-full border border-white/30 hover:border-[#F2B84B]/70 bg-black/60 hover:bg-black/75 backdrop-blur-md pl-6 pr-2.5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white hover:text-[#F8CC70] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_26px_-8px_rgba(0,0,0,0.75)] active:scale-[0.98] transition-all duration-300"
+            style={{ clipPath: BTN_CHAMFER }}
+            className="group inline-flex p-[1px] bg-white/35 hover:bg-[#F2B84B] active:scale-[0.98] transition-colors duration-200"
           >
-            <span>View Solar Cars</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[#F2B84B] group-hover:bg-[#F2B84B] group-hover:text-[#0A0D12] transition-colors duration-300">
+            <span
+              style={{ clipPath: BTN_CHAMFER }}
+              className="inline-flex items-center gap-3 bg-black/80 group-hover:bg-zinc-950 px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white group-hover:text-[#F2B84B] transition-colors duration-200"
+            >
+              <span>View Solar Cars</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                className="h-4 w-4 text-[#F2B84B] transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </span>

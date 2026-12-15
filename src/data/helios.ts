@@ -362,6 +362,15 @@ export const CURRENT_SQUAD: TeamMember[] = [
     photoPosition: "object-[50%_18%]",
   },
   {
+    name: "Bhavya Ramani",
+    initials: "BR",
+    role: "Team Manager",
+    division: "Team Management & Operations",
+    focus: "Sponsorship coordination, competition logistics, and cross-team operations.",
+    photo: "/team/bhavya.png",
+    photoPosition: "object-top",
+  },
+  {
     name: "Siya Rozani",
     initials: "SR",
     role: "Electronics & Automation Head",
