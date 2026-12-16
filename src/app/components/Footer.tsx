@@ -45,6 +45,10 @@ const FOOTER_SOCIALS = [
   },
 ];
 
+const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  SITE_META.email
+)}`;
+
 export default function Footer() {
   return (
     <footer className="bg-black text-zinc-400 border-t border-white/15">
@@ -96,7 +100,10 @@ export default function Footer() {
             </p>
             <p>
               <a
-                href={`mailto:${SITE_META.email}`}
+                href={gmailComposeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Compose an email to ${SITE_META.email} in Gmail (opens in new tab)`}
                 className="inline-flex items-center gap-2 text-[14px] font-semibold text-white hover:text-[#F2B84B] transition-colors"
               >
                 <Mail
@@ -106,29 +113,28 @@ export default function Footer() {
                 <span>{SITE_META.email}</span>
               </a>
             </p>
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] pt-1">
               {FOOTER_SOCIALS.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`DJS Helios on ${s.name} (opens in new tab)`}
-                  className="group flex items-center gap-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-[#F2B84B] px-3 py-2.5 text-[12.5px] font-semibold text-zinc-200 hover:text-[#F2B84B] transition-all duration-200 min-w-0"
-                >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white p-0.5 overflow-hidden">
+                <li key={s.name}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`DJS Helios on ${s.name} (opens in new tab)`}
+                    className="inline-flex items-center gap-2 text-zinc-300 hover:text-[#F2B84B] transition-colors"
+                  >
                     <Image
                       src={s.logo}
                       alt=""
-                      width={18}
-                      height={18}
-                      className="h-full w-full object-contain"
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 shrink-0 object-contain"
                     />
-                  </span>
-                  <span className="truncate">{s.name}</span>
-                </a>
+                    <span>{s.name}</span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
