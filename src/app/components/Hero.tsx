@@ -274,10 +274,10 @@ export default function Hero() {
               "0 2px 12px rgba(0,0,0,1), 0 0 26px rgba(0,0,0,0.95)",
             animationDelay: "1300ms",
           }}
-          className="helios-soft-rise mt-5 mx-auto max-w-[52ch] text-[15px] sm:text-[17px] font-medium leading-relaxed text-zinc-100"
+          className="helios-soft-rise mt-5 mx-auto max-w-none text-[15px] sm:text-[17px] font-medium leading-relaxed text-zinc-100 md:whitespace-nowrap"
         >
-          Designing, fabricating, and racing championship solar electric
-          vehicles at Dwarkadas J. Sanghvi College of Engineering.
+          Mumbai&rsquo;s pioneering student solar racing team — engineering
+          championship EVs from scratch.
         </p>
 
         {/* Chamfered Motorsport CTAs */}

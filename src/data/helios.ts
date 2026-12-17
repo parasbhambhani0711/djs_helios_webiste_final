@@ -103,11 +103,11 @@ export const COUNT_UP_STATS = [
 ] as const;
 
 export const VISION_2027 = {
-  eyebrow: "Current Season 2026–27 · SEVC 2027",
-  headline: "Built for Tomorrow's Grid. Competing Early 2027.",
+  eyebrow: "2026–27 Season | February–March 2027 · Coimbatore",
+  headline: "Building Towards Our Next Milestone.",
   summary:
-    "2026–27 is our active engineering season as we prepare to compete at the start of 2027 in the Solar Electric Vehicle Championship (SEVC 2027)—advancing solar canopy efficiency, custom battery cooling, and practical student clean-mobility engineering at Dwarkadas J. Sanghvi College of Engineering.",
-  targetEvent: "Solar Electric Vehicle Championship (SEVC) · Start of 2027",
+    "With the next season underway, DJS Helios is determined to carry its legacy forward as we prepare for SEVC 2027 in Coimbatore. A new challenge, a renewed drive and another opportunity to represent our engineering on the national stage.",
+  targetEvent: "Solar Electric Vehicle Championship 2027",
 } as const;
 
 export const STORY_CHAPTERS = [
@@ -239,20 +239,20 @@ export const EDITIONS: CompetitionEdition[] = [
     edition: "2025–26 Edition",
     seasonTag: "SEVC 2026",
     competition: "Solar Electric Vehicle Championship 2026",
-    highlight: "All India Rank 5 (BEV/SEV) · VAP Clearance & Top-Tier Braking",
+    highlight: "Overall 5th (BEV) · VAP Cleared · Best Team Spirit & Best Captain",
     summary:
-      "Built on a 1-inch 1.6 mm tubular chromoly spaceframe with double-wishbone front suspension and a customized 48-volt battery architecture—securing 5th place overall nationally in the Battery & Solar Electric Vehicle category.",
+      "Competed in the Battery Electric Vehicle (BEV) category at SEVC 2026—clearing Vehicle Acceptance Protocol (VAP) and earning 5th place overall alongside Best Team Spirit and Best Team Captain awards.",
     highlights: [
-      "All India Rank 5 in the Battery & Solar Electric Vehicle category",
-      "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
-      "In-house SafeBlink, thermal cooling, and automated hazard electronics",
+      "Overall 5th place in the Battery Electric Vehicle (BEV) category",
+      "Cleared Vehicle Acceptance Protocol (VAP)",
+      "Won Best Team Spirit and Best Team Captain awards",
     ],
     photo: "/gallery/seasons/2025-26/hero-track.png",
     photoAlt: "DJS Helios 2025–26 solar electric vehicle on track",
   },
   {
     edition: "2024–25 Edition",
-    seasonTag: "BSVC & ESVC",
+    seasonTag: "BSVC & ESVC 2025",
     competition: "Bharat Solar Vehicle Challenge & ESVC 2025",
     highlight: "5th Overall at BSVC (3rd Cost, 4th Design) · 6th Place at ESVC 2025",
     summary:
@@ -282,7 +282,7 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2019–20 Edition",
-    seasonTag: "NSVC 2020 · VNIT Nagpur",
+    seasonTag: "NSVC 2020",
     competition: "National Solar Vehicle Challenge 2020 (ESVC 2020 cancelled due to lockdown)",
     highlight: "1st in Pre-virtuals · 2nd in Business Plan & Acceleration",
     summary:
@@ -312,7 +312,7 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2017–18 Edition",
-    seasonTag: "Dual Champions · Merlin",
+    seasonTag: "ESVC & IASC 2018",
     competition: "ESVC 2018 (84 Teams) & Indo-Asian Solar Challenge 2018 (53 Teams)",
     highlight: "1st Overall Adventure Class (ESVC) & Overall Champions (IASC)",
     summary:
@@ -327,7 +327,7 @@ export const EDITIONS: CompetitionEdition[] = [
   },
   {
     edition: "2016–17 Edition",
-    seasonTag: "Version 01 · ESVC 2017",
+    seasonTag: "ESVC 2017",
     competition: "Pan-Asian Electric Solar Vehicle Championship 2017",
     highlight: "22nd of 137 Teams · Go Green Award & People's Choice Runner-Up",
     summary:
@@ -400,15 +400,14 @@ export const CURRENT_SQUAD: TeamMember[] = [
 ];
 
 export const CURRENT_JUNIORS_2026_27: { name: string; initials: string }[] = [
-  { name: "Arnav Kanabar", initials: "AK" },
+  { name: "Kushal Jain", initials: "KJ" },
+  { name: "Aarav Kanabar", initials: "AK" },
+  { name: "Pratham Bhavsar", initials: "PB" },
+  { name: "Trushti Girish Mehta", initials: "TM" },
+  { name: "Manthan Dave", initials: "MD" },
+  { name: "Siddh Raval", initials: "SR" },
   { name: "Adeep Poojary", initials: "AP" },
   { name: "Bhoomi Krunal Parmar", initials: "BP" },
-  { name: "Khushal Prasad Jain", initials: "KJ" },
-  { name: "Manthan Dave", initials: "MD" },
-  { name: "Om Sandeep Kashid", initials: "OK" },
-  { name: "Pratham Bhavsar", initials: "PB" },
-  { name: "Siddh Raval", initials: "SR" },
-  { name: "Trushti Girish Mehta", initials: "TM" },
   { name: "Paras Bhambhani", initials: "PB" },
 ];
 

@@ -9,7 +9,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  Target,
   Trophy,
   X,
 } from "lucide-react";
@@ -46,32 +45,9 @@ const SCROLL_SECTIONS = [
   { id: "media", label: "News" },
 ];
 
-const SEASON_TARGETS = [
-  {
-    status: "Active",
-    title: "High-Efficiency Solar Canopy & MPPT",
-    detail:
-      "Maximize real-time photovoltaic energy harvest for sustained endurance runs.",
-  },
-  {
-    status: "In Build",
-    title: "Custom Battery Thermal Cooling",
-    detail:
-      "Maintain stable pack temperatures under peak track discharge loads.",
-  },
-  {
-    status: "Design",
-    title: "Lightweight Spaceframe & Low-Drag Aero",
-    detail:
-      "Reduce chassis mass and aerodynamic resistance across highway speeds.",
-  },
-  {
-    status: "Race Goal",
-    title: "National Podium Finish · SEVC Early 2027",
-    detail:
-      "First-attempt scrutineering clearance and top-tier endurance classification.",
-  },
-];
+function editionAnchorId(edition: string): string {
+  return `edition-${edition.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
 
 function getRankBadge(highlight?: string): string | null {
   if (!highlight) return null;
@@ -345,7 +321,7 @@ export default function Home() {
                   className="w-[300px] sm:w-[345px] shrink-0 snap-start flex"
                 >
                   <Link
-                    href="/cars"
+                    href={`/cars#${editionAnchorId(car.edition)}`}
                     style={{ clipPath: CARD_CHAMFER }}
                     className="group flex flex-1 p-[1px] bg-gradient-to-br from-white/25 via-white/10 to-[#F2B84B]/35 hover:from-[#F2B84B] hover:via-[#F2B84B]/60 hover:to-[#F2B84B] transition-all duration-300 hover:-translate-y-1.5"
                   >
@@ -444,18 +420,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. VISION & SEVC 2027 — CLEAN BLACK CANVAS + NUMBERED TARGET LIST */}
+      {/* 4. VISION & SEVC 2027 — COMPOSED ARCHITECTURAL STATEMENT */}
       <section
         id="vision"
-        className="w-full py-24 lg:py-28 border-b border-white/15"
+        className="w-full py-20 lg:py-24 border-b border-white/15"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT}
             transition={{ duration: 0.65, ease: EASE }}
-            className="lg:col-span-7 text-left"
+            className="max-w-[820px] text-left"
           >
             <div className="flex items-center gap-3 mb-2.5">
               <span className="h-[2px] w-7 bg-[#F2B84B]" aria-hidden="true" />
@@ -474,7 +450,7 @@ export default function Home() {
               )}
             </h2>
 
-            <p className="mt-6 text-[16px] leading-[1.8] text-zinc-300 max-w-[60ch]">
+            <p className="mt-5 text-[16px] leading-[1.8] text-zinc-300 max-w-[66ch] border-l-2 border-[#F2B84B]/55 pl-4 sm:pl-5">
               {VISION_2027.summary}
             </p>
 
@@ -497,76 +473,6 @@ export default function Home() {
                   aria-hidden="true"
                 />
               </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT}
-            transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
-            className="lg:col-span-5"
-          >
-            <div
-              style={{ clipPath: CARD_CHAMFER }}
-              className="p-[1px] bg-gradient-to-br from-[#F2B84B]/55 via-white/15 to-[#F2B84B]/35 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
-            >
-              <div
-                style={{ clipPath: CARD_CHAMFER }}
-                className="bg-zinc-950 p-6 sm:p-7 text-left"
-              >
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[#F2B84B]">
-                    <Target className="h-3.5 w-3.5" aria-hidden="true" />
-                    2026–27 Target List
-                  </span>
-                  <span className="px-2.5 py-0.5 bg-[#F2B84B]/10 border border-[#F2B84B]/35 text-[10.5px] font-display font-bold uppercase tracking-[0.12em] text-[#F2B84B]">
-                    {SEASON_TARGETS.length} Objectives
-                  </span>
-                </div>
-
-                <div className="py-4">
-                  <p className="font-display text-[20px] sm:text-[22px] font-bold text-white leading-snug">
-                    {VISION_2027.targetEvent}
-                  </p>
-                  <p className="mt-1 text-[11.5px] uppercase tracking-[0.12em] text-zinc-400">
-                    {SITE_META.college} · {SITE_META.city}
-                  </p>
-                </div>
-
-                <div
-                  className="h-[1px] w-full solar-horizon-line mb-4"
-                  aria-hidden="true"
-                />
-
-                <ol className="divide-y divide-white/10">
-                  {SEASON_TARGETS.map((target, idx) => (
-                    <li
-                      key={target.title}
-                      className="group py-3.5 first:pt-1 last:pb-1 flex items-start gap-3 transition-colors"
-                    >
-                      <span className="font-display text-[15px] font-bold text-[#F2B84B] w-5 shrink-0 leading-snug">
-                        {idx + 1}.
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display text-[14.5px] font-bold text-white leading-snug group-hover:text-[#F2B84B] transition-colors">
-                            {target.title}
-                          </h3>
-                          <span className="px-2 py-0.5 bg-white/[0.04] border border-white/15 text-[10px] font-display font-semibold uppercase tracking-[0.12em] text-zinc-300 shrink-0 group-hover:border-[#F2B84B]/45 group-hover:text-[#F2B84B] transition-colors">
-                            {target.status}
-                          </span>
-                        </div>
-
-                        <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-400">
-                          {target.detail}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
             </div>
           </motion.div>
         </div>

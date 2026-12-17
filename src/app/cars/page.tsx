@@ -19,11 +19,9 @@ const VIEWPORT = { once: true, amount: 0.15 } as const;
 const CARD_CHAMFER =
   "polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)";
 
-const NEXT_BUILD_PILLARS = [
-  "Primary Chassis & Aero Livery",
-  "Solar Array & Battery R&D",
-  "SEVC 2027 National Grid Branding",
-];
+function editionAnchorId(edition: string): string {
+  return `edition-${edition.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
 
 function getRankBadge(highlight?: string): string | null {
   if (!highlight) return null;
@@ -119,11 +117,12 @@ export default function CarsPage() {
                 return (
                   <motion.article
                     key={item.edition}
+                    id={editionAnchorId(item.edition)}
                     initial={{ opacity: 0, y: 28 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT}
                     transition={{ duration: 0.6, ease: EASE }}
-                    className="relative lg:pl-16"
+                    className="relative lg:pl-16 scroll-mt-28"
                   >
                     {/* Timeline Version Node (Desktop) */}
                     <div
@@ -302,7 +301,7 @@ export default function CarsPage() {
                   </h2>
 
                   <p className="mt-2.5 font-display text-[13.5px] font-bold uppercase tracking-[0.12em] text-zinc-300">
-                    Continuing the Legacy — Partner With Us for Our 2027 Race Car
+                    {VISION_2027.eyebrow} — {VISION_2027.headline}
                   </p>
 
                   <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.8] text-zinc-300">
@@ -327,7 +326,7 @@ export default function CarsPage() {
                     href="/contact"
                     className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-zinc-300 hover:text-[#F2B84B] border-b border-white/25 hover:border-[#F2B84B] pb-0.5 transition-colors"
                   >
-                    Discuss Sponsorship Tiers
+                    Contact Us
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       aria-hidden="true"
@@ -336,23 +335,6 @@ export default function CarsPage() {
                 </div>
               </div>
 
-              {/* Clean Engineering Scope Footer Strip */}
-              <div className="border-t border-white/15 bg-black/50 px-7 sm:px-10 lg:px-12 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-                {NEXT_BUILD_PILLARS.map((pillar, i) => (
-                  <div
-                    key={pillar}
-                    className="flex items-center gap-2.5 text-[12px] font-medium text-zinc-300"
-                  >
-                    <span className="font-display font-bold text-[#F2B84B]">
-                      0{i + 1}
-                    </span>
-                    <span className="text-white/25" aria-hidden="true">
-                      /
-                    </span>
-                    <span>{pillar}</span>
-                  </div>
-                ))}
-              </div>
             </motion.div>
           </div>
         </div>

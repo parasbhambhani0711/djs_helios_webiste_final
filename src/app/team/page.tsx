@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award } from "lucide-react";
+import { Award } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
 import {
   CURRENT_JUNIORS_2026_27,
@@ -15,24 +15,6 @@ import {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.15 } as const;
-
-const SQUAD_LINKEDIN: Record<string, string> = {
-  "Ved Singh": "https://www.linkedin.com/in/ved-singh-341117371/",
-  "Kavyal Vegad": "https://www.linkedin.com/in/kavyal-vegad-923520301/",
-  "Bhavya Ramani": "https://www.linkedin.com/in/bhavya-ramani-2ab234331/",
-  "Siya Rozani": "https://www.linkedin.com/in/siya-rozani-9889592a1/",
-  "Sameeksha Khadpe": "https://www.linkedin.com/in/sameeksha-khadpe-2a7576370/",
-  "Shubham Bhise": "https://www.linkedin.com/in/shubhambhise17/",
-};
-
-const SQUAD_LINKEDIN_BY_INDEX = [
-  "https://www.linkedin.com/in/ved-singh-341117371/",
-  "https://www.linkedin.com/in/kavyal-vegad-923520301/",
-  "https://www.linkedin.com/in/bhavya-ramani-2ab234331/",
-  "https://www.linkedin.com/in/siya-rozani-9889592a1/",
-  "https://www.linkedin.com/in/sameeksha-khadpe-2a7576370/",
-  "https://www.linkedin.com/in/shubhambhise17/",
-];
 
 function TeamPageInner() {
   const router = useRouter();
@@ -46,15 +28,7 @@ function TeamPageInner() {
     });
   };
 
-  // Move 10th member (Paras Bhambhani) to 7th position and shift 7th, 8th, 9th right
-  const orderedJuniors = (() => {
-    const list = [...CURRENT_JUNIORS_2026_27];
-    if (list.length >= 10) {
-      const [tenth] = list.splice(9, 1);
-      list.splice(6, 0, tenth);
-    }
-    return list;
-  })();
+  const orderedJuniors = CURRENT_JUNIORS_2026_27;
 
   return (
     <div className="min-h-screen overflow-x-hidden text-white">
@@ -170,11 +144,7 @@ function TeamPageInner() {
               </motion.div>
 
               <div className="flex flex-wrap justify-center gap-x-8 gap-y-10">
-                {CURRENT_SQUAD.map((member, idx) => {
-                  const linkedinUrl =
-                    SQUAD_LINKEDIN[member.name] ?? SQUAD_LINKEDIN_BY_INDEX[idx];
-
-                  return (
+                {CURRENT_SQUAD.map((member, idx) => (
                     <motion.article
                       key={member.name}
                       initial={{ opacity: 0, y: 28 }}
@@ -233,49 +203,9 @@ function TeamPageInner() {
                         <h3 className="mt-1 font-display text-[22px] font-bold text-white tracking-tight">
                           {member.name}
                         </h3>
-                        <p className="mt-1.5 inline-block px-2.5 py-0.5 bg-white/[0.04] border border-white/10 text-[11.5px] font-medium text-zinc-300">
-                          {member.division}
-                        </p>
-                        <p className="mt-4 pt-4 border-t border-white/10 text-[13.5px] leading-[1.65] text-zinc-300 max-w-[34ch]">
-                          {member.focus}
-                        </p>
                       </div>
-
-                      {/* Docked Bottom LinkedIn Bar */}
-                      {linkedinUrl && (
-                        <a
-                          href={linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${member.name} on LinkedIn`}
-                          className="w-full border-t border-white/15 bg-black/60 hover:bg-[#F2B84B]/10 px-6 py-3.5 flex items-center justify-between text-[11.5px] font-display font-bold uppercase tracking-[0.14em] text-zinc-300 hover:text-[#F2B84B] transition-colors duration-200"
-                        >
-                          <span className="inline-flex items-center gap-2.5">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src="/socials/linkedin.svg"
-                              alt=""
-                              aria-hidden="true"
-                              onError={(e) => {
-                                const img = e.currentTarget;
-                                if (!img.dataset.fallback) {
-                                  img.dataset.fallback = "1";
-                                  img.src = "/socials/linkedin.png";
-                                }
-                              }}
-                              className="h-4 w-4 object-contain shrink-0"
-                            />
-                            <span>Connect on LinkedIn</span>
-                          </span>
-                          <ArrowUpRight
-                            className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#F2B84B] transition-colors"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      )}
                     </motion.article>
-                  );
-                })}
+                ))}
               </div>
             </div>
 
@@ -313,13 +243,13 @@ function TeamPageInner() {
                       delay: (idx % 5) * 0.06,
                       ease: EASE,
                     }}
-                    className="group bg-zinc-950 border border-white/15 border-l-2 border-l-[#F2B84B]/70 hover:border-[#F2B84B] hover:border-l-[#F2B84B] px-5 py-4 text-left transition-colors duration-200 flex flex-col justify-between min-h-[92px]"
+                    className="group bg-zinc-950 border border-white/15 border-l-2 border-l-[#F2B84B]/70 hover:border-[#F2B84B] hover:border-l-[#F2B84B] px-4 py-4 text-left transition-colors duration-200 flex flex-col justify-between min-h-[88px]"
                   >
                     <span className="font-display text-[11px] font-bold tracking-[0.14em] text-[#F2B84B] block mb-2">
                       {String(idx + 1).padStart(2, "0")} · JUNIOR
                     </span>
 
-                    <p className="font-display text-[16px] font-bold text-white leading-snug group-hover:text-[#F2B84B] transition-colors">
+                    <p className="font-display text-[14px] font-bold text-white leading-snug whitespace-nowrap group-hover:text-[#F2B84B] transition-colors">
                       {junior.name}
                     </p>
                   </motion.div>
