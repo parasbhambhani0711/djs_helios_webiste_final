@@ -247,7 +247,7 @@ export const EDITIONS: CompetitionEdition[] = [
       "Cleared Vehicle Acceptance Protocol and earned top-tier braking recognition",
       "In-house SafeBlink, thermal cooling, and automated hazard electronics",
     ],
-    photo: "/archive/esvc-red-track-4k.jpg",
+    photo: "/gallery/seasons/2025-26/hero-track.png",
     photoAlt: "DJS Helios 2025–26 solar electric vehicle on track",
   },
   {
@@ -362,15 +362,6 @@ export const CURRENT_SQUAD: TeamMember[] = [
     photoPosition: "object-[50%_18%]",
   },
   {
-    name: "Bhavya Ramani",
-    initials: "BR",
-    role: "Team Manager",
-    division: "Team Management & Operations",
-    focus: "Sponsorship coordination, competition logistics, and cross-team operations.",
-    photo: "/team/bhavya.png",
-    photoPosition: "object-top",
-  },
-  {
     name: "Siya Rozani",
     initials: "SR",
     role: "Electronics & Automation Head",
@@ -396,6 +387,15 @@ export const CURRENT_SQUAD: TeamMember[] = [
     focus: "Fabrication support, component machining, and trackside pit operations.",
     photo: "/team/shubham.jpg",
     photoPosition: "object-[65%_45%]",
+  },
+  {
+    name: "Bhavya Ramani",
+    initials: "BR",
+    role: "Team Manager",
+    division: "Team Management & Operations",
+    focus: "Sponsorship coordination, competition logistics, and cross-team operations.",
+    photo: "/team/bhavya.png",
+    photoPosition: "object-top",
   },
 ];
 

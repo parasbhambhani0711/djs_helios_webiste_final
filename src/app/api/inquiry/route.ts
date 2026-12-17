@@ -19,7 +19,8 @@ const COLLABORATION_LABELS: Record<string, string> = {
 export async function POST(req: Request) {
   try {
     const apiKey = process.env.RESEND_API_KEY;
-    const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL;
+    const receiverEmail =
+      process.env.CONTACT_RECEIVER_EMAIL || process.env.RESEND_TO_EMAIL;
     const fromEmail =
       process.env.RESEND_FROM_EMAIL || "DJS Helios <onboarding@resend.dev>";
 

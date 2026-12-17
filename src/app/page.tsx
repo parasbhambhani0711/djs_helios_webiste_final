@@ -34,9 +34,6 @@ const VIEWPORT = { once: true, amount: 0.15 } as const;
 const CARD_CHAMFER =
   "polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px)";
 
-const TILE_CHAMFER =
-  "polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)";
-
 const SCROLL_SECTIONS = [
   { id: "about-us", label: "About Us" },
   { id: "our-cars", label: "Our Cars" },
@@ -172,14 +169,14 @@ export default function Home() {
             <div className="mt-6 space-y-4 border-l-2 border-[#F2B84B]/55 pl-4 sm:pl-5">
               <p className="text-[15.5px] sm:text-[16px] leading-[1.75] text-zinc-200">
                 Founded in {SITE_META.founded} at {SITE_META.college}, DJS Helios
-                became the first student committee in {SITE_META.city} to design,
-                manufacture, and race a solar-powered electric vehicle from a
-                clean sheet.
+                is Mumbai&rsquo;s first student team to design, build, and race
+                a solar-powered electric vehicle from scratch.
               </p>
               <p className="text-[15.5px] sm:text-[16px] leading-[1.75] text-zinc-300">
                 From sweeping overall national titles in 2018 to podium finishes
-                in Coimbatore and SEVC 2026, every weld, circuit, and solar string
-                is built inside our workshop by undergraduates.
+                in Coimbatore and SEVC 2026, every chassis weld, circuit board,
+                and solar array is built in our workshop by undergraduate
+                students.
               </p>
             </div>
 
@@ -189,7 +186,7 @@ export default function Home() {
                   Est. {SITE_META.founded} · {SITE_META.city}
                 </span>
                 <span className="mt-0.5 text-[13px] font-medium text-zinc-300 block">
-                  First Collegiate Solar Team
+                  Mumbai&apos;s First Solar EV Team
                 </span>
               </div>
               <div>
@@ -197,7 +194,7 @@ export default function Home() {
                   100% In-House Build
                 </span>
                 <span className="mt-0.5 text-[13px] font-medium text-zinc-300 block">
-                  Clean-Sheet Undergraduate R&amp;D
+                  Student-Led Engineering
                 </span>
               </div>
             </div>
@@ -227,7 +224,7 @@ export default function Home() {
               >
                 <Image
                   src="/archive/team-2025-26.jpg"
-                  alt="DJS Helios 2025–26 competition squad behind Vehicle #11"
+                  alt="DJS Helios 2025–26 competition squad"
                   fill
                   sizes="(max-width: 1024px) 92vw, 48vw"
                   className="object-cover object-[50%_38%] transition-transform duration-700 group-hover:scale-105"
@@ -237,7 +234,7 @@ export default function Home() {
                   className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/75 to-transparent"
                 />
                 <span className="absolute top-3.5 right-3.5 px-3 py-1 bg-black/85 border border-white/20 font-display text-[10.5px] font-bold uppercase tracking-[0.14em] text-zinc-200">
-                  2025–26 Squad · Vehicle #11
+                  2025–26 Squad
                 </span>
               </motion.div>
 
@@ -792,7 +789,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT}
             transition={{ duration: 0.65, ease: EASE }}
-            className="mb-14 max-w-[1040px] mx-auto overflow-hidden bg-zinc-950 border border-white/15"
+            className="mb-12 max-w-[780px] mx-auto overflow-hidden bg-zinc-950 border border-white/15"
           >
             <Image
               src="/gallery/seasons/2026-27/photo-01.jpeg"
@@ -932,7 +929,7 @@ export default function Home() {
                 className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-zinc-950 to-transparent z-10"
               />
 
-              {/* Rotating Dark Studio Plates */}
+              {/* Rotating Transparent Logo Marquee */}
               <div
                 aria-label="Rotating list of DJS Helios sponsors"
                 className="relative w-full overflow-hidden py-10 sm:py-12"
@@ -941,24 +938,16 @@ export default function Home() {
                   {[...PARTNERS, ...PARTNERS].map((sponsor, idx) => (
                     <div
                       key={`${sponsor.name}-${idx}`}
-                      className="group flex flex-col items-center justify-center px-5 sm:px-7 border-r border-white/10 shrink-0"
+                      className="group flex flex-col items-center justify-center px-7 sm:px-10 border-r border-white/10 shrink-0"
                     >
-                      <div
-                        style={{ clipPath: TILE_CHAMFER }}
-                        className="p-[1px] bg-gradient-to-br from-white/25 via-white/12 to-[#F2B84B]/35 group-hover:from-[#F2B84B] group-hover:via-[#F2B84B]/60 group-hover:to-[#F2B84B] transition-all duration-300 group-hover:-translate-y-1 shadow-[0_14px_34px_rgba(0,0,0,0.85)]"
-                      >
-                        <div
-                          style={{ clipPath: TILE_CHAMFER }}
-                          className="w-[210px] sm:w-[250px] h-[104px] sm:h-[116px] bg-[#161A23] px-6 py-4 flex items-center justify-center overflow-hidden"
-                        >
-                          <Image
-                            src={sponsor.logo}
-                            alt={sponsor.name}
-                            width={230}
-                            height={88}
-                            className="max-h-[66px] sm:max-h-[76px] w-auto object-contain brightness-110 drop-shadow-[0_0_1.5px_rgba(255,255,255,0.75)] transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
+                      <div className="w-[190px] sm:w-[230px] h-[88px] sm:h-[100px] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
+                        <Image
+                          src={sponsor.logo}
+                          alt={sponsor.name}
+                          width={240}
+                          height={96}
+                          className="max-h-[76px] sm:max-h-[88px] w-auto object-contain contrast-110 brightness-115 saturate-110 drop-shadow-[0_0_2px_rgba(255,255,255,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:brightness-125 group-hover:drop-shadow-[0_4px_16px_rgba(242,184,75,0.28)]"
+                        />
                       </div>
 
                       <span className="mt-3.5 font-display text-[14px] sm:text-[15.5px] font-bold uppercase tracking-[0.12em] text-white group-hover:text-[#F2B84B] transition-colors">

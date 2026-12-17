@@ -242,14 +242,14 @@ export default function PartnersPage() {
                         <span>Partner</span>
                       </div>
 
-                      {/* Pure Black Logo Stage Matching Site Canvas */}
-                      <div className="relative h-32 sm:h-36 w-full bg-black border border-white/10 group-hover:border-white/25 px-6 py-5 flex items-center justify-center overflow-hidden transition-colors duration-300">
+                      {/* Transparent Logo Stage */}
+                      <div className="relative h-32 sm:h-36 w-full px-4 py-3 flex items-center justify-center overflow-hidden">
                         <Image
                           src={p.logo}
                           alt={title}
-                          width={220}
-                          height={88}
-                          className="max-h-20 w-auto object-contain brightness-110 drop-shadow-[0_0_1.5px_rgba(255,255,255,0.75)] transition-transform duration-300 group-hover:scale-105"
+                          width={240}
+                          height={96}
+                          className="max-h-24 w-auto object-contain contrast-110 brightness-115 saturate-110 drop-shadow-[0_0_2px_rgba(255,255,255,0.45)] transition-all duration-300 group-hover:scale-110 group-hover:brightness-125 group-hover:drop-shadow-[0_4px_16px_rgba(242,184,75,0.28)]"
                         />
                       </div>
 
