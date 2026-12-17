@@ -379,7 +379,7 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2025-26",
     yearLabel: "2025–26",
     type: "image",
-    src: "/departments/chassis.png",
+    src: "/departments/chassis-new.png",
     title: "Spaceframe CAD Validation",
     caption: "Tubular chromoly chassis Computer-Aided Design simulation model.",
     category: "Workshop & Build",

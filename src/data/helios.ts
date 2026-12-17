@@ -154,8 +154,8 @@ export const DIVISIONS: SubsystemDivision[] = [
       "AISI 4130 chromoly tube notching, jigging, and Tungsten Inert Gas welding",
       "Driver safety packaging and bodywork integration for maximum solar capture",
     ],
-    image: "/archive/chassis-frame-dark.jpg",
-    imageAlt: "Tubular chromoly spaceframe CAD geometry for the DJS Helios chassis",
+    image: "/departments/chassis-new.png",
+    imageAlt: "DJS Helios tubular chromoly chassis render",
   },
   {
     id: "ssb",
