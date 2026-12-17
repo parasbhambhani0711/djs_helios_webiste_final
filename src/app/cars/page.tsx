@@ -60,6 +60,7 @@ export default function CarsPage() {
         label="Vehicle Archive · Version 01 to Latest"
         title="Every DJS Helios solar electric edition, 2017 to 2026."
         description="Follow our clean-sheet engineering progression from our debut 2017 prototype through seven competitive generations—leading directly into our 2027 build."
+        backHref="/#our-cars"
       />
 
       {/* Chronological Fleet Showcase (Version 01 -> Latest) */}

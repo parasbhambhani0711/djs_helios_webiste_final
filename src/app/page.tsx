@@ -303,7 +303,7 @@ export default function Home() {
 
           <div
             ref={editionsTrackRef}
-            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory touch-pan-x py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain overscroll-y-auto snap-x snap-mandatory touch-auto pt-3 pb-8 -mb-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
             {EDITIONS.map((car, idx) => {
               const rankBadge = getRankBadge(car.highlight);

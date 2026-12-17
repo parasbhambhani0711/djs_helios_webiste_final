@@ -35,6 +35,7 @@ export default function AboutPage() {
         label="The DJS Helios Story"
         title="Eleven years of building Mumbai's solar race cars by hand."
         description={`Founded in ${SITE_META.founded} at ${SITE_META.college}, ${SITE_META.city}, DJS Helios is an undergraduate engineering committee turning sunlight into endurance racing hardware.`}
+        backHref="/#about-us"
       />
 
       {/* Editorial Opening Manifesto */}

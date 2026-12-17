@@ -16,6 +16,12 @@ import {
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.15 } as const;
 
+function stripMiddleName(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 2) return parts.join(" ");
+  return `${parts[0]} ${parts[parts.length - 1]}`;
+}
+
 function TeamPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -28,14 +34,20 @@ function TeamPageInner() {
     });
   };
 
-  const orderedJuniors = CURRENT_JUNIORS_2026_27;
+  const orderedJuniors = CURRENT_JUNIORS_2026_27.map((junior) => ({
+    ...junior,
+    displayName: stripMiddleName(junior.name),
+  })).sort((a, b) =>
+    a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" })
+  );
 
   return (
     <div className="min-h-screen overflow-x-hidden text-white">
       <SubpageHeader
-        label="Team & Past Squads"
+        label="The Team"
         title="The students building DJS Helios."
         description={`${SITE_META.college}, ${SITE_META.city}.`}
+        backHref="/#team"
       />
 
       <section
@@ -124,7 +136,7 @@ function TeamPageInner() {
               </div>
             </motion.div>
 
-            {/* Current Season Leadership & Heads (Balanced 3 × 2 Centered Layout) */}
+            {/* Leads & Heads (Balanced 3 × 2 Centered Layout) */}
             <div>
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
@@ -133,127 +145,157 @@ function TeamPageInner() {
                 transition={{ duration: 0.6, ease: EASE }}
                 className="text-left mb-12"
               >
-                <h2 className="display-xl text-[32px] text-white mb-2">
-                  Current Season Leadership &amp; Heads (2026–27)
+                <span className="section-eyebrow text-[#F2B84B] block mb-1.5">
+                  2026–27 Season
+                </span>
+                <h2 className="display-xl text-[30px] sm:text-[34px] text-white mb-2">
+                  Leads &amp; Heads
                 </h2>
-                <p className="text-[14px] text-zinc-400">
-                  Active 2026–27 leadership preparing for competition at the
-                  start of 2027; prior cohorts (2022–26) are archived in Past
-                  Cohorts.
+                <p className="text-[14.5px] text-zinc-400 max-w-2xl">
+                  Running the 2026–27 build toward early 2027 competition.
+                  Earlier squads (2022–26) are archived under Past Cohorts.
                 </p>
               </motion.div>
 
               <div className="flex flex-wrap justify-center gap-x-8 gap-y-10">
                 {CURRENT_SQUAD.map((member, idx) => (
-                    <motion.article
-                      key={member.name}
-                      initial={{ opacity: 0, y: 28 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={VIEWPORT}
-                      transition={{
-                        duration: 0.55,
-                        delay: idx * 0.08,
-                        ease: EASE,
-                      }}
-                      className="group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-zinc-950 border border-white/15 hover:border-[#F2B84B]/70 flex flex-col justify-between transition-colors duration-300"
-                    >
-                      {/* Top Solid Gold Accent Bar */}
-                      <div
-                        aria-hidden="true"
-                        className="h-[2px] w-full bg-[#F2B84B]/75 group-hover:bg-[#F2B84B] transition-colors duration-300"
-                      />
+                  <motion.article
+                    key={member.name}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT}
+                    transition={{
+                      duration: 0.55,
+                      delay: idx * 0.08,
+                      ease: EASE,
+                    }}
+                    className="group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.4rem)] bg-zinc-950 border border-white/15 hover:border-[#F2B84B]/70 flex flex-col justify-between transition-colors duration-300"
+                  >
+                    {/* Top Solid Gold Accent Bar */}
+                    <div
+                      aria-hidden="true"
+                      className="h-[2px] w-full bg-[#F2B84B]/75 group-hover:bg-[#F2B84B] transition-colors duration-300"
+                    />
 
-                      {/* Card Body */}
-                      <div className="px-6 pt-6 pb-7 flex flex-col items-center text-center flex-1">
-                        {/* Clean Index + Hairline Header */}
-                        <div className="w-full flex items-center gap-3 mb-5">
-                          <span className="font-display text-[12px] font-bold tracking-[0.16em] text-[#F2B84B]">
-                            0{idx + 1}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="h-px flex-1 bg-white/12 group-hover:bg-[#F2B84B]/30 transition-colors"
-                          />
-                        </div>
-
-                        {/* Precision Double-Ring Portrait Frame */}
-                        <div className="p-1.5 rounded-full border border-white/15 group-hover:border-[#F2B84B]/60 transition-colors duration-300">
-                          <div className="relative h-32 w-32 sm:h-36 sm:w-36 rounded-full overflow-hidden border-2 border-[#F2B84B]/85 group-hover:border-[#F2B84B] bg-black flex items-center justify-center transition-colors duration-300">
-                            {member.photo ? (
-                              <Image
-                                src={member.photo}
-                                alt={member.name}
-                                fill
-                                sizes="144px"
-                                className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
-                                  member.photoPosition ?? "object-top"
-                                }`}
-                              />
-                            ) : (
-                              <span className="font-display text-[32px] font-bold text-white leading-none">
-                                {member.initials}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <span className="mt-5 section-eyebrow text-[#F2B84B]">
-                          {member.role}
+                    {/* Card Body */}
+                    <div className="px-6 pt-6 pb-7 flex flex-col items-center text-center flex-1">
+                      {/* Clean Index + Hairline Header */}
+                      <div className="w-full flex items-center gap-3 mb-5">
+                        <span className="font-display text-[12px] font-bold tracking-[0.16em] text-[#F2B84B] tabular-nums">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="mt-1 font-display text-[22px] font-bold text-white tracking-tight">
-                          {member.name}
-                        </h3>
+                        <span
+                          aria-hidden="true"
+                          className="h-px flex-1 bg-white/12 group-hover:bg-[#F2B84B]/30 transition-colors"
+                        />
                       </div>
-                    </motion.article>
+
+                      {/* Precision Double-Ring Portrait Frame */}
+                      <div className="p-1.5 rounded-full border border-white/15 group-hover:border-[#F2B84B]/60 transition-colors duration-300">
+                        <div className="relative h-32 w-32 sm:h-36 sm:w-36 rounded-full overflow-hidden border-2 border-[#F2B84B]/85 group-hover:border-[#F2B84B] bg-black flex items-center justify-center transition-colors duration-300">
+                          {member.photo ? (
+                            <Image
+                              src={member.photo}
+                              alt={member.name}
+                              fill
+                              sizes="144px"
+                              className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
+                                member.photoPosition ?? "object-top"
+                              }`}
+                            />
+                          ) : (
+                            <span className="font-display text-[32px] font-bold text-white leading-none">
+                              {member.initials}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <span className="mt-5 section-eyebrow text-[#F2B84B]">
+                        {member.role}
+                      </span>
+                      <h3 className="mt-1 font-display text-[22px] font-bold text-white tracking-tight">
+                        {member.name}
+                      </h3>
+                    </div>
+                  </motion.article>
                 ))}
               </div>
             </div>
 
-            {/* Junior Team Members (2026–27) — Clean Matte Cards Without Circles */}
+            {/* Junior Crew (Balanced 3 × 3 Alphabetical Grid) */}
             <div className="border-t border-white/15 pt-16">
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT}
                 transition={{ duration: 0.6, ease: EASE }}
-                className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 text-left"
+                className="mb-10 text-left"
               >
-                <div>
-                  <span className="section-eyebrow text-[#F2B84B] block mb-1.5">
-                    2026–27 Cohort · {orderedJuniors.length} Members
-                  </span>
-                  <h2 className="display-xl text-[28px] sm:text-[32px] text-white">
-                    Junior Team Members (2026–27)
-                  </h2>
-                </div>
-                <span className="text-[12px] font-display font-semibold uppercase tracking-[0.14em] text-zinc-400">
-                  Core Engineering &amp; Operations Roster
+                <span className="section-eyebrow text-[#F2B84B] block mb-1.5">
+                  2026–27 Squad
                 </span>
+                <h2 className="display-xl text-[30px] sm:text-[34px] text-white">
+                  Junior Crew
+                </h2>
+                <p className="mt-1.5 text-[14.5px] text-zinc-400">
+                  Hands on the build, testing, and trackside prep this season.
+                </p>
               </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                {orderedJuniors.map((junior, idx) => (
-                  <motion.div
-                    key={junior.name}
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT}
-                    transition={{
-                      duration: 0.45,
-                      delay: (idx % 5) * 0.06,
-                      ease: EASE,
-                    }}
-                    className="group bg-zinc-950 border border-white/15 border-l-2 border-l-[#F2B84B]/70 hover:border-[#F2B84B] hover:border-l-[#F2B84B] px-4 py-4 text-left transition-colors duration-200 flex flex-col justify-between min-h-[88px]"
-                  >
-                    <span className="font-display text-[11px] font-bold tracking-[0.14em] text-[#F2B84B] block mb-2">
-                      {String(idx + 1).padStart(2, "0")} · JUNIOR
-                    </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                {orderedJuniors.map((junior, idx) => {
+                  const isOddLastOnSm =
+                    orderedJuniors.length % 2 === 1 &&
+                    idx === orderedJuniors.length - 1;
 
-                    <p className="font-display text-[14px] font-bold text-white leading-snug whitespace-nowrap group-hover:text-[#F2B84B] transition-colors">
-                      {junior.name}
-                    </p>
-                  </motion.div>
-                ))}
+                  return (
+                    <motion.article
+                      key={junior.name}
+                      initial={{ opacity: 0, y: 22 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={VIEWPORT}
+                      transition={{
+                        duration: 0.45,
+                        delay: (idx % 3) * 0.06,
+                        ease: EASE,
+                      }}
+                      className={`group bg-zinc-950 border border-white/15 hover:border-[#F2B84B]/70 flex flex-col justify-between text-left transition-colors duration-300 ${
+                        isOddLastOnSm ? "sm:col-span-2 md:col-span-1" : ""
+                      }`}
+                    >
+                      {/* Top Gold Accent Bar Matching Leads Cards */}
+                      <div
+                        aria-hidden="true"
+                        className="h-[2px] w-full bg-[#F2B84B]/65 group-hover:bg-[#F2B84B] transition-colors duration-300"
+                      />
+
+                      <div className="p-5 sm:p-6">
+                        <div className="flex items-center gap-3 mb-5">
+                          <span className="font-display text-[11.5px] font-bold tracking-[0.16em] text-[#F2B84B] tabular-nums">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="h-px flex-1 bg-white/12 group-hover:bg-[#F2B84B]/30 transition-colors"
+                          />
+                          <span className="font-display text-[10.5px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
+                            2026–27
+                          </span>
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="font-display text-[19px] font-bold text-white leading-snug tracking-tight group-hover:text-[#F2B84B] transition-colors">
+                            {junior.displayName}
+                          </h3>
+                          <p className="mt-1 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                            Junior Member
+                          </p>
+                        </div>
+                      </div>
+                    </motion.article>
+                  );
+                })}
               </div>
             </div>
           </div>

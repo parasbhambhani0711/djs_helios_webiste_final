@@ -19,7 +19,13 @@ export interface GalleryMediaItem {
   poster?: string;
   title: string;
   caption: string;
-  category: "Track & Testing" | "Workshop & Build" | "Competitions & Awards" | "Press & Media";
+  category:
+    | "Track & Testing"
+    | "Workshop & Build"
+    | "Competitions & Awards"
+    | "Press & Media";
+  rotate?: 90 | -90 | 180;
+  enhance?: boolean;
 }
 
 export const GALLERY_YEAR_GROUPS: {
@@ -32,66 +38,76 @@ export const GALLERY_YEAR_GROUPS: {
     key: "all",
     label: "All Seasons (2016–2027)",
     shortLabel: "All Seasons",
-    description: "Verified track runs, workshop fabrication, technical clearances, and national competition milestones.",
+    description:
+      "Verified track runs, workshop fabrication, technical clearances, and national competition milestones.",
   },
   {
     key: "2026-27",
     label: "2026–27 · Current Season",
     shortLabel: "26–27",
-    description: "Active 2026–27 season testing, chassis integration, and preparation for competition at the start of 2027.",
+    description:
+      "Active 2026–27 season testing, chassis integration, and preparation for competition at the start of 2027.",
   },
   {
     key: "2025-26",
     label: "2025–26 · SEVC 2026",
     shortLabel: "25–26",
-    description: "SEVC 2026 All India Rank 5 (BEV/SEV) campaign, workshop welding, pit operations, and trophies.",
+    description:
+      "SEVC 2026 All India Rank 5 (BEV/SEV) campaign, workshop welding, pit operations, and trophies.",
   },
   {
     key: "2024-25",
     label: "2024–25 · BSVC & ESVC",
     shortLabel: "24–25",
-    description: "Bharat Solar Vehicle Challenge (5th Overall, 3rd Cost, 4th Design) and ESVC 2025 (6th Place).",
+    description:
+      "Bharat Solar Vehicle Challenge (5th Overall, 3rd Cost, 4th Design) and ESVC 2025 (6th Place).",
   },
   {
     key: "2023-24",
     label: "2023–24",
     shortLabel: "23–24",
-    description: "Design, chassis iteration, and fabrication season leading into BSVC.",
+    description:
+      "Design, chassis iteration, and fabrication season leading into BSVC.",
   },
   {
     key: "2022-23",
     label: "2022–23 · ESVC",
     shortLabel: "22–23",
-    description: "Electric Solar Vehicle Championship 2022–23: 8th overall, 4th Design prelims, 6th Innovation, 9th B-Plan & Cost, Go Green – Future Award.",
+    description:
+      "Electric Solar Vehicle Championship 2022–23: 8th overall, 4th Design prelims, 6th Innovation, 9th B-Plan & Cost, Go Green – Future Award.",
   },
   {
     key: "2019-20",
     label: "2019–20 · NSVC 2020",
     shortLabel: "19–20",
-    description: "National Solar Vehicle Challenge 2020 at VNIT Nagpur: 1st in Pre-virtuals, 2nd in Business Plan & Acceleration (ESVC 2020 cancelled due to lockdown).",
+    description:
+      "National Solar Vehicle Challenge 2020 at VNIT Nagpur: 1st in Pre-virtuals, 2nd in Business Plan & Acceleration (ESVC 2020 cancelled due to lockdown).",
   },
   {
     key: "2018-19",
     label: "2018–19 · ESVC 2019",
     shortLabel: "18–19",
-    description: "1st place in Cost Event and Business Report, and 2nd place in Acceleration and Pre-virtuals at ESVC 2019.",
+    description:
+      "1st place in Cost Event and Business Report, and 2nd place in Acceleration and Pre-virtuals at ESVC 2019.",
   },
   {
     key: "2017-18",
     label: "2017–18 · ESVC & IASC",
     shortLabel: "17–18",
-    description: "Dual National Champions (ESVC Adventure Class 1st of 84 teams & IASC Overall Champions with car Merlin across 53 teams).",
+    description:
+      "Dual National Champions (ESVC Adventure Class 1st of 84 teams & IASC Overall Champions with car Merlin across 53 teams).",
   },
   {
     key: "2016-17",
     label: "2016–17 · ESVC 2017",
     shortLabel: "16–17",
-    description: "Maiden Version 01 campaign: 22nd of 137 teams at pan-Asian ESVC, Go Green Award & Runners Up in People's Choice.",
+    description:
+      "Maiden Version 01 campaign: 22nd of 137 teams at pan-Asian ESVC, Go Green Award & Runners Up in People's Choice.",
   },
 ];
 
 export const GALLERY_ITEMS: GalleryMediaItem[] = [
-  // 2026-27 Current Season & 2025-26
+  // 2026-27 Current Season
   {
     id: "27-current-squad-01",
     yearKey: "2026-27",
@@ -99,7 +115,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Active Squad at DJSCE",
-    caption: "Current 2026–27 engineering team outside Dwarkadas J. Sanghvi College of Engineering, preparing for early 2027 competition.",
+    caption:
+      "Current 2026–27 engineering team outside Dwarkadas J. Sanghvi College of Engineering, preparing for early 2027 competition.",
     category: "Competitions & Awards",
   },
   {
@@ -118,7 +135,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-01.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 01",
     caption: "Current-season vehicle testing and workshop run.",
     category: "Track & Testing",
@@ -129,7 +145,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-02.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 02",
     caption: "Dynamic validation ahead of the 2027 season opener.",
     category: "Track & Testing",
@@ -140,7 +155,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-03.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 03",
     caption: "On-track vehicle runs during 2026–27 testing.",
     category: "Track & Testing",
@@ -151,7 +165,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-04.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 04",
     caption: "Drivetrain and suspension shakedown.",
     category: "Track & Testing",
@@ -162,7 +175,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-05.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 05",
     caption: "Track acceleration and braking test.",
     category: "Track & Testing",
@@ -173,18 +185,18 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2026–27",
     type: "video",
     src: "/gallery/seasons/2026-27/video-06.mp4",
-    poster: "/gallery/seasons/2026-27/photo-01.jpeg",
     title: "2026–27 Testing & Build Clip 06",
     caption: "Solar electric vehicle endurance preparation for early 2027.",
     category: "Track & Testing",
   },
+
+  // 2025-26
   {
     id: "26-sevc-run-vid-04",
     yearKey: "2025-26",
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-04.mp4",
-    poster: "/gallery/seasons/2025-26/team-track-01.jpeg",
     title: "2025–26 Track Run Clip 04",
     caption: "On-track vehicle runs from the 2025–26 campaign.",
     category: "Track & Testing",
@@ -195,7 +207,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-05.mp4",
-    poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
     title: "2025–26 Track Run Clip 05",
     caption: "Dynamic paddock and track preparation.",
     category: "Track & Testing",
@@ -206,7 +217,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-06.mp4",
-    poster: "/gallery/seasons/2025-26/photo-02.png",
     title: "2025–26 Track Run Clip 06",
     caption: "SEVC dynamic run footage.",
     category: "Track & Testing",
@@ -217,7 +227,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-07.mp4",
-    poster: "/gallery/seasons/2025-26/photo-25.jpeg",
     title: "2025–26 Track Run Clip 07",
     caption: "Vehicle testing and pit operations.",
     category: "Track & Testing",
@@ -228,9 +237,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/hero-track-mp4.mp4",
-    poster: "/gallery/hero-track.png",
     title: "Solar Electric Track Testing",
-    caption: "Dynamic test laps validating solar-battery propulsion and handling response.",
+    caption:
+      "Dynamic test laps validating solar-battery propulsion and handling response.",
     category: "Track & Testing",
   },
   {
@@ -239,9 +248,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/workshop.mp4",
-    poster: "/archive/workshop-welding-2.jpg",
     title: "Inside the DJS Helios Workshop",
-    caption: "In-house machining, fabrication, and electrical integration at Dwarkadas J. Sanghvi College of Engineering.",
+    caption:
+      "In-house machining, fabrication, and electrical integration at Dwarkadas J. Sanghvi College of Engineering.",
     category: "Workshop & Build",
   },
   {
@@ -251,7 +260,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/hall-of-fame/timeline/2026.jpg",
     title: "SEVC 2026 Track Edition",
-    caption: "Car #11 at SEVC 2026—earning All India Rank 5 in the BEV/SEV category.",
+    caption:
+      "Car #11 at SEVC 2026—earning All India Rank 5 in the BEV/SEV category.",
     category: "Competitions & Awards",
   },
   {
@@ -261,7 +271,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/team-2025-26.jpg",
     title: "Season 2025–26 Squad",
-    caption: "DJS Helios 2025–26 squad outside Dwarkadas J. Sanghvi College of Engineering.",
+    caption:
+      "DJS Helios 2025–26 squad outside Dwarkadas J. Sanghvi College of Engineering.",
     category: "Competitions & Awards",
   },
   {
@@ -281,7 +292,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/cockpit-driver.jpg",
     title: "Cockpit Harness & Safety Check",
-    caption: "Driver harness, suit, and cockpit safety inspection before rollout.",
+    caption:
+      "Driver harness, suit, and cockpit safety inspection before rollout.",
     category: "Track & Testing",
   },
   {
@@ -291,7 +303,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/workshop-welding-sparks.jpg",
     title: "Chromoly Roll Cage Fabrication",
-    caption: "Precision grinding and welding on the 1-inch tubular chromoly spaceframe.",
+    caption:
+      "Precision grinding and welding on the 1-inch tubular chromoly spaceframe.",
     category: "Workshop & Build",
   },
   {
@@ -301,7 +314,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/workshop-welding-2.jpg",
     title: "Spaceframe Welding Bay",
-    caption: "Hands-on chassis fabrication by undergraduate mechanical engineers.",
+    caption:
+      "Hands-on chassis fabrication by undergraduate mechanical engineers.",
     category: "Workshop & Build",
   },
   {
@@ -311,7 +325,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/workshop-briefing.jpg",
     title: "Workshop Engineering Briefing",
-    caption: "Subsystem leads reviewing fabrication progress and testing schedule.",
+    caption:
+      "Subsystem leads reviewing fabrication progress and testing schedule.",
     category: "Workshop & Build",
   },
   {
@@ -319,30 +334,10 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2025-26",
     yearLabel: "2025–26",
     type: "image",
-    src: "/gallery/hero-track.png",
+    src: "/gallery/seasons/2025-26/hero-track.png",
     title: "Trackside Solar Profile",
     caption: "Solar electric vehicle testing on track.",
     category: "Track & Testing",
-  },
-  {
-    id: "26-chassis-cad-dark",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/archive/chassis-frame-dark.jpg",
-    title: "Tubular Chromoly Spaceframe CAD",
-    caption: "1-inch 1.6 mm chromoly spaceframe structure designed for impact and torsional rigidity.",
-    category: "Workshop & Build",
-  },
-  {
-    id: "26-vehicle-studio-render",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/archive/chassis-render-dark.jpg",
-    title: "SEVC 2026 Digital Vehicle Model",
-    caption: "Full bodywork and suspension assembly studio visualization.",
-    category: "Workshop & Build",
   },
   {
     id: "26-steering-brakes-real",
@@ -351,7 +346,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/steering-brakes-real.jpg",
     title: "Dual-Circuit Braking & Steering Rack",
-    caption: "Master brake cylinders and precision steering assembly mounted on chassis.",
+    caption:
+      "Master brake cylinders and precision steering assembly mounted on chassis.",
     category: "Workshop & Build",
   },
   {
@@ -365,43 +361,14 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     category: "Workshop & Build",
   },
   {
-    id: "26-battery-48v",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/archive/electronics-battery-48v.jpg",
-    title: "Customized 48V Lithium Battery Pack",
-    caption: "Custom 48-volt traction energy pack feeding the powertrain.",
-    category: "Workshop & Build",
-  },
-  {
-    id: "26-chassis-cad",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/departments/chassis-new.png",
-    title: "Spaceframe CAD Validation",
-    caption: "Tubular chromoly chassis Computer-Aided Design simulation model.",
-    category: "Workshop & Build",
-  },
-  {
-    id: "26-ssb-setup",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/departments/ssb.jpg",
-    title: "Double-Wishbone Suspension Assembly",
-    caption: "Coilover damper, wishbone A-arms, and steering knuckle integration.",
-    category: "Workshop & Build",
-  },
-  {
     id: "26-team-track-01",
     yearKey: "2025-26",
     yearLabel: "2025–26",
     type: "image",
     src: "/gallery/seasons/2025-26/team-track-01.jpeg",
     title: "Paddock Chassis & Bodywork Assembly",
-    caption: "Team members fabricating and wiring the SEVC 2026 solar electric car in the paddock.",
+    caption:
+      "Team members fabricating and wiring the SEVC 2026 solar electric car in the paddock.",
     category: "Workshop & Build",
   },
   {
@@ -411,7 +378,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2025-26/team-track-02.jpeg",
     title: "SEVC 2026 Pit Crew & Vehicle #11",
-    caption: "DJS Helios 2025–26 competition crew standing behind Vehicle #11 in the technical bay.",
+    caption:
+      "DJS Helios 2025–26 competition crew standing behind Vehicle #11 in the technical bay.",
     category: "Competitions & Awards",
   },
   {
@@ -421,28 +389,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2025-26/photo-02.png",
     title: "SEVC 2026 Dynamic Pit & Scrutineering",
-    caption: "Driver preparation, scrutineering clearance sticker, and pit operations at SEVC 2026.",
+    caption:
+      "Driver preparation, scrutineering clearance sticker, and pit operations at SEVC 2026.",
     category: "Track & Testing",
-  },
-  {
-    id: "26-sevc-trophies-adiyogi",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/gallery/seasons/2025-26/photo-25.jpeg",
-    title: "SEVC 2026 National Awards & Trophies",
-    caption: "Trophies earned at Solar Electric Vehicle Championship 2026—including Virtual Round Winner and Trending Team.",
-    category: "Competitions & Awards",
-  },
-  {
-    id: "26-chassis-cad-slide",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/gallery/seasons/2025-26/photo-11.png",
-    title: "Tubular Chromoly Spaceframe Engineering",
-    caption: "1-inch 1.6 mm chromoly steel chassis CAD specification presented at SEVC virtuals.",
-    category: "Workshop & Build",
   },
   {
     id: "26-sevc-run-vid-01",
@@ -450,7 +399,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-01.mp4",
-    poster: "/gallery/seasons/2025-26/team-track-01.jpeg",
     title: "2025–26 Track Run Clip 01",
     caption: "Live testing footage from the 2025–26 competition build.",
     category: "Track & Testing",
@@ -461,7 +409,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-02.mp4",
-    poster: "/gallery/seasons/2025-26/team-track-02.jpeg",
     title: "2025–26 Track Run Clip 02",
     caption: "Dynamic handling validation on track.",
     category: "Track & Testing",
@@ -472,7 +419,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2025–26",
     type: "video",
     src: "/gallery/seasons/2025-26/video-03.mp4",
-    poster: "/gallery/seasons/2025-26/photo-02.png",
     title: "2025–26 Workshop & Testing Clip 03",
     caption: "Vehicle shakedown and subsystem checks.",
     category: "Track & Testing",
@@ -492,20 +438,10 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2025-26",
     yearLabel: "2025–26",
     type: "image",
-    src: "/gallery/seasons/2025-26/photo-38.png",
+    src: "/gallery/seasons/2025-26/photo-38-n.png",
     title: "2025–26 Trackside Moments",
     caption: "Pit preparation during national evaluations.",
     category: "Competitions & Awards",
-  },
-  {
-    id: "26-powertrain-gears",
-    yearKey: "2025-26",
-    yearLabel: "2025–26",
-    type: "image",
-    src: "/departments/powertrain.jpg",
-    title: "Drivetrain Gear Assembly",
-    caption: "Precision mechanical gearset and reduction assembly.",
-    category: "Workshop & Build",
   },
 
   // 2024-25
@@ -516,7 +452,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/esvc-25-car.jpg",
     title: "ESVC 2025 Competition Car",
-    caption: "Car ESVC-25-E-04 prepared on the starting grid for dynamic evaluations (6th Place).",
+    caption:
+      "Car ESVC-25-E-04 prepared on the starting grid for dynamic evaluations (6th Place).",
     category: "Competitions & Awards",
   },
   {
@@ -526,7 +463,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/hall-of-fame/timeline/2024&2025.jpg",
     title: "2024–25 Podium Car & Trophies",
-    caption: "Secured 5th Overall at BSVC 2024 (3rd Cost, 4th Design) and 6th Place at ESVC 2025.",
+    caption:
+      "Secured 5th Overall at BSVC 2024 (3rd Cost, 4th Design) and 6th Place at ESVC 2025.",
     category: "Competitions & Awards",
   },
   {
@@ -536,7 +474,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/bsvc-2024-banner-squad.jpg",
     title: "Coimbatore Squad With Team Banner",
-    caption: "DJS Helios squad posing behind the solar car at Kumaraguru, Coimbatore.",
+    caption:
+      "DJS Helios squad posing behind the solar car at Kumaraguru, Coimbatore.",
     category: "Competitions & Awards",
   },
   {
@@ -546,7 +485,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/trophies-2024-25.jpg",
     title: "National Podium Silverware",
-    caption: "All India Cost and Design awards from the 2024–25 competition season.",
+    caption:
+      "All India Cost and Design awards from the 2024–25 competition season.",
     category: "Competitions & Awards",
   },
   {
@@ -556,7 +496,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/team-red-jackets-2025.jpg",
     title: "Team Trackside Formation",
-    caption: "DJS Helios pit crew in racing team jackets beside the solar vehicle.",
+    caption:
+      "DJS Helios pit crew in racing team jackets beside the solar vehicle.",
     category: "Competitions & Awards",
   },
   {
@@ -566,7 +507,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/bsvc-2024-travel-squad.jpg",
     title: "On the Road to Nationals",
-    caption: "Contingent departing Mumbai with competition hardware for national trials.",
+    caption:
+      "Contingent departing Mumbai with competition hardware for national trials.",
     category: "Competitions & Awards",
   },
   {
@@ -576,18 +518,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/cleared-sticker.jpeg",
     title: "Technical Scrutineering Cleared",
-    caption: "Official technical inspection pass clearance following mechanical and electrical audits.",
+    caption:
+      "Official technical inspection pass clearance following mechanical and electrical audits.",
     category: "Competitions & Awards",
-  },
-  {
-    id: "25-pit-prep",
-    yearKey: "2024-25",
-    yearLabel: "2024–25",
-    type: "image",
-    src: "/gallery/proof-3.jpeg",
-    title: "Pit Lane Preparation",
-    caption: "Final battery checks and tyre inspection moments before entering the dynamic track.",
-    category: "Track & Testing",
   },
   {
     id: "25-sponsor-banner",
@@ -596,7 +529,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/sponsor-banner.jpeg",
     title: "Trackside Partner Backdrop",
-    caption: "Showcasing technical and industry sponsors inside the competition paddock.",
+    caption:
+      "Showcasing technical and industry sponsors inside the competition paddock.",
     category: "Competitions & Awards",
   },
   {
@@ -624,20 +558,10 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2024-25",
     yearLabel: "2024–25",
     type: "image",
-    src: "/gallery/seasons/2024-25/photo-10.png",
+    src: "/gallery/seasons/2024-25/photo-10-n.png",
     title: "2024–25 Trackside Support",
     caption: "DJS Helios engineering crew at national event.",
     category: "Track & Testing",
-  },
-  {
-    id: "25-press",
-    yearKey: "2024-25",
-    yearLabel: "2024–25",
-    type: "image",
-    src: "/hall-of-fame/media/news5.png",
-    title: "2024 Podium Media Highlight",
-    caption: "Press recognition for All India Cost and Design Evaluation podium finishes.",
-    category: "Press & Media",
   },
 
   // 2023-24
@@ -700,7 +624,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/proof-2.jpeg",
     title: "Post-Pandemic Return to Track",
-    caption: "Electric Solar Vehicle Championship 3000 comeback finishing 8th overall.",
+    caption:
+      "Electric Solar Vehicle Championship 3000 comeback finishing 8th overall.",
     category: "Track & Testing",
   },
   {
@@ -710,18 +635,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/archive/campus-solar-demo.jpg",
     title: "Campus Solar Array Showcase",
-    caption: "Demonstrating rooftop photovoltaic array charging on the college campus.",
+    caption:
+      "Demonstrating rooftop photovoltaic array charging on the college campus.",
     category: "Track & Testing",
-  },
-  {
-    id: "23-press",
-    yearKey: "2022-23",
-    yearLabel: "2022–23",
-    type: "image",
-    src: "/hall-of-fame/media/news4.png",
-    title: "Go Green – Future Award Coverage",
-    caption: "Published coverage celebrating innovation and sustainable solar vehicle design.",
-    category: "Press & Media",
   },
 
   // 2019-20 (NSVC 2020 at VNIT Nagpur — exact user-uploaded season assets)
@@ -732,7 +648,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2019-20/photo-01.png",
     title: "NSVC 2020 Contingent",
-    caption: "DJS Helios contingent at VNIT Nagpur for the National Solar Vehicle Challenge 2020.",
+    caption:
+      "DJS Helios contingent at VNIT Nagpur for the National Solar Vehicle Challenge 2020.",
     category: "Competitions & Awards",
   },
   {
@@ -752,7 +669,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2019-20/photo-03.png",
     title: "NSVC 2020 Technical Readiness",
-    caption: "Mechanical and electrical team checking vehicle readiness before events.",
+    caption:
+      "Mechanical and electrical team checking vehicle readiness before events.",
     category: "Workshop & Build",
   },
   {
@@ -820,9 +738,10 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2019-20",
     yearLabel: "2019–20",
     type: "image",
-    src: "/gallery/seasons/2019-20/photo-10.png",
+    src: "/gallery/seasons/2019-20/photo-10-n.png",
     title: "Car #12 on Track at NSVC 2020",
-    caption: "Rolling out Car #12 (NSVC MH 20 112) at VNIT Nagpur — 2nd in Acceleration.",
+    caption:
+      "Rolling out Car #12 (NSVC MH 20 112) at VNIT Nagpur — 2nd in Acceleration.",
     category: "Track & Testing",
   },
   {
@@ -862,7 +781,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2019-20/photo-14.png",
     title: "NSVC 2020 Business Plan Runner-Up",
-    caption: "Celebrating 1st in Pre-virtuals and 2nd in Business Plan & Acceleration at NSVC 2020.",
+    caption:
+      "Celebrating 1st in Pre-virtuals and 2nd in Business Plan & Acceleration at NSVC 2020.",
     category: "Competitions & Awards",
   },
 
@@ -874,7 +794,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2018-19/photo-01.png",
     title: "2018–19 Design, Cost & Business Plan Prep",
-    caption: "Team preparing Cost Event, Business Report, and Pre-virtual submissions for ESVC 2019.",
+    caption:
+      "Team preparing Cost Event, Business Report, and Pre-virtual submissions for ESVC 2019.",
     category: "Workshop & Build",
   },
   {
@@ -884,7 +805,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2018-19/photo-02.png",
     title: "ESVC 2019 Squad & Car",
-    caption: "DJS Helios team in 2019 — 1st in Cost Event & Business Report, 2nd in Acceleration & Pre-virtuals.",
+    caption:
+      "DJS Helios team in 2019 — 1st in Cost Event & Business Report, 2nd in Acceleration & Pre-virtuals.",
     category: "Competitions & Awards",
   },
 
@@ -906,7 +828,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-02.jpg",
     title: "Merlin on Track — 2017–18 Season",
-    caption: "Championship solar vehicle Merlin with DJS Helios crew during 2018 competitions.",
+    caption:
+      "Championship solar vehicle Merlin with DJS Helios crew during 2018 competitions.",
     category: "Track & Testing",
   },
   {
@@ -916,7 +839,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-03.jpg",
     title: "Merlin Solar Array & Paddock Check",
-    caption: "Solar array and drivetrain inspection during the 2018 championship run.",
+    caption:
+      "Solar array and drivetrain inspection during the 2018 championship run.",
     category: "Track & Testing",
   },
   {
@@ -926,7 +850,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-04.jpg",
     title: "IASC 2018 Highway Endurance",
-    caption: "Merlin ran over 94 km in 2 hours on a highway with 30% battery remaining to win Overall Champions.",
+    caption:
+      "Merlin ran over 94 km in 2 hours on a highway with 30% battery remaining to win Overall Champions.",
     category: "Track & Testing",
   },
   {
@@ -936,7 +861,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-05.jpg",
     title: "2018 Dynamic Pit Operations",
-    caption: "Crew supporting Merlin between Endurance, Design, and Acceleration heats.",
+    caption:
+      "Crew supporting Merlin between Endurance, Design, and Acceleration heats.",
     category: "Competitions & Awards",
   },
   {
@@ -946,7 +872,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-06.jpg",
     title: "2018 Dual Championship Celebration",
-    caption: "First team ever to hold both IASC 2018 and ESVC 2018 titles simultaneously.",
+    caption:
+      "First team ever to hold both IASC 2018 and ESVC 2018 titles simultaneously.",
     category: "Competitions & Awards",
   },
   {
@@ -956,7 +883,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-07.png",
     title: "2018 Championship Podium Sweep",
-    caption: "Sweeping Acceleration, Hill Climb, Business Plan & Cost Report, Endurance, and Design.",
+    caption:
+      "Sweeping Acceleration, Hill Climb, Business Plan & Cost Report, Endurance, and Design.",
     category: "Competitions & Awards",
   },
   {
@@ -966,7 +894,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2017-18/photo-08.png",
     title: "2018 Trophies & Winner Check",
-    caption: "DJS Helios 2017–18 squad displaying national championship silverware.",
+    caption:
+      "DJS Helios 2017–18 squad displaying national championship silverware.",
     category: "Competitions & Awards",
   },
   {
@@ -984,9 +913,10 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2017-18",
     yearLabel: "2017–18",
     type: "image",
-    src: "/gallery/seasons/2017-18/photo-10.png",
+    src: "/gallery/seasons/2017-18/photo-10-n.png",
     title: "2017–18 Track Testing",
-    caption: "Merlin dynamic validation during the 2017–18 championship season.",
+    caption:
+      "Merlin dynamic validation during the 2017–18 championship season.",
     category: "Track & Testing",
   },
   {
@@ -1005,7 +935,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2017–18",
     type: "video",
     src: "/gallery/seasons/2017-18/video-01.mp4",
-    poster: "/gallery/seasons/2017-18/photo-02.jpg",
     title: "2017–18 Dynamic Test Clip",
     caption: "On-track testing footage from the 2017–18 season.",
     category: "Track & Testing",
@@ -1016,7 +945,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2017–18",
     type: "video",
     src: "/gallery/seasons/2017-18/video-02.mp4",
-    poster: "/gallery/seasons/2017-18/photo-04.jpg",
     title: "2017–18 Workshop & Build Clip",
     caption: "Evening workshop preparation for 2017–18 championship builds.",
     category: "Workshop & Build",
@@ -1027,7 +955,6 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearLabel: "2017–18",
     type: "video",
     src: "/gallery/seasons/2017-18/video-03.mp4",
-    poster: "/gallery/seasons/2017-18/photo-03.jpg",
     title: "2018 Trackside Acceleration Run",
     caption: "Track acceleration and handling clip from the 2018 campaign.",
     category: "Track & Testing",
@@ -1041,8 +968,11 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-01.png",
     title: "2016–17 Founding Prototype Build",
-    caption: "Early fabrication of Mumbai's first student-built solar electric car, Version 01.",
+    caption:
+      "Early fabrication of Mumbai's first student-built solar electric car, Version 01.",
     category: "Workshop & Build",
+    rotate: -90,
+    enhance: true,
   },
   {
     id: "17-v1-02",
@@ -1051,7 +981,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-02.png",
     title: "2016–17 Team & Version 01 at DJSCE",
-    caption: "DJS Helios founders and team outside Dwarkadas J. Sanghvi College of Engineering.",
+    caption:
+      "DJS Helios founders and team outside Dwarkadas J. Sanghvi College of Engineering.",
     category: "Competitions & Awards",
   },
   {
@@ -1071,7 +1002,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-04.png",
     title: "ESVC 2017 On-Track Debut",
-    caption: "Ranked 22nd out of 137 teams in the pan-Asian Electric Solar Vehicle Championship.",
+    caption:
+      "Ranked 22nd out of 137 teams in the pan-Asian Electric Solar Vehicle Championship.",
     category: "Track & Testing",
   },
   {
@@ -1091,7 +1023,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-06.png",
     title: "ESVC 2017 Go Green Award",
-    caption: "Winning the Go Green Award and finishing Runners Up in People's Choice Award.",
+    caption:
+      "Winning the Go Green Award and finishing Runners Up in People's Choice Award.",
     category: "Competitions & Awards",
   },
   {
@@ -1101,7 +1034,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-07.png",
     title: "2016–17 Paddock & Scrutineering",
-    caption: "Team members supporting Version 01 through national technical scrutiny.",
+    caption:
+      "Team members supporting Version 01 through national technical scrutiny.",
     category: "Competitions & Awards",
   },
   {
@@ -1111,7 +1045,8 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     type: "image",
     src: "/gallery/seasons/2016-17/photo-08.png",
     title: "2016–17 Workshop Fabrication",
-    caption: "Student chassis and solar integration during the 2016–17 season.",
+    caption:
+      "Student chassis and solar integration during the 2016–17 season.",
     category: "Workshop & Build",
   },
   {
@@ -1129,19 +1064,9 @@ export const GALLERY_ITEMS: GalleryMediaItem[] = [
     yearKey: "2016-17",
     yearLabel: "2016–17",
     type: "image",
-    src: "/gallery/seasons/2016-17/photo-10.png",
+    src: "/gallery/seasons/2016-17/photo-10-n.png",
     title: "2016–17 Season Milestone",
     caption: "Honors from the inaugural 2016–17 ESVC campaign.",
     category: "Competitions & Awards",
-  },
-  {
-    id: "17-media-collage",
-    yearKey: "2016-17",
-    yearLabel: "2016–17",
-    type: "image",
-    src: "/gallery/seasons/media-coverage.png",
-    title: "Regional & National Press Coverage",
-    caption: "Newspaper and print features highlighting DJS Helios's inaugural solar car and accolades.",
-    category: "Press & Media",
   },
 ];

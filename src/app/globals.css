@@ -8,7 +8,212 @@
   --helios-gold-hover: #dfa232;
   --helios-text: #ffffff;
   --helios-muted: #a1a1aa;
+
+  /* Live Theme Variables (default: Current Helios Gold) */
+  --helios-accent: #f2b84b;
+  --helios-accent-hover: #dfa232;
+  --helios-accent-2: #f2b84b;
+  --helios-accent-3: #f2b84b;
+  --helios-accent-rgb: 242, 184, 75;
+  --helios-accent-rgb-space: 242 184 75;
+  --helios-accent-hover-rgb: 223, 162, 50;
+  --helios-accent-hover-rgb-space: 223 162 50;
+  --helios-btn-bg: #f2b84b;
+  --helios-btn-gradient: none;
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 242, 184, 75;
+
   color-scheme: dark;
+}
+
+/* ---------- SOLID + BLACK VARIANTS ---------- */
+
+:root[data-theme="helios-gold"] {
+  --helios-accent: #f2b84b;
+  --helios-accent-hover: #dfa232;
+  --helios-accent-2: #f2b84b;
+  --helios-accent-3: #f2b84b;
+  --helios-accent-rgb: 242, 184, 75;
+  --helios-accent-rgb-space: 242 184 75;
+  --helios-accent-hover-rgb: 223, 162, 50;
+  --helios-accent-hover-rgb-space: 223 162 50;
+  --helios-btn-bg: #f2b84b;
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 242, 184, 75;
+}
+
+:root[data-theme="solar-yellow"] {
+  --helios-accent: #f5b700;
+  --helios-accent-hover: #d99f00;
+  --helios-accent-2: #fbbf24;
+  --helios-accent-3: #fde047;
+  --helios-accent-rgb: 245, 183, 0;
+  --helios-accent-rgb-space: 245 183 0;
+  --helios-accent-hover-rgb: 217, 159, 0;
+  --helios-accent-hover-rgb-space: 217 159 0;
+  --helios-btn-bg: #f5b700;
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 251, 191, 36;
+}
+
+:root[data-theme="solar-orange"] {
+  --helios-accent: #ff6b00;
+  --helios-accent-hover: #ea580c;
+  --helios-accent-2: #fb923c;
+  --helios-accent-3: #ea580c;
+  --helios-accent-rgb: 255, 107, 0;
+  --helios-accent-rgb-space: 255 107 0;
+  --helios-accent-hover-rgb: 234, 88, 12;
+  --helios-accent-hover-rgb-space: 234 88 12;
+  --helios-btn-bg: #ff6b00;
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 234, 88, 12;
+}
+
+:root[data-theme="ev-green"] {
+  --helios-accent: #10b981;
+  --helios-accent-hover: #059669;
+  --helios-accent-2: #34d399;
+  --helios-accent-3: #059669;
+  --helios-accent-rgb: 16, 185, 129;
+  --helios-accent-rgb-space: 16 185 129;
+  --helios-accent-hover-rgb: 5, 150, 105;
+  --helios-accent-hover-rgb-space: 5 150 105;
+  --helios-btn-bg: #10b981;
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 5, 150, 105;
+}
+
+:root[data-theme="track-red"] {
+  --helios-accent: #ef4444;
+  --helios-accent-hover: #b91c1c;
+  --helios-accent-2: #f87171;
+  --helios-accent-3: #dc2626;
+  --helios-accent-rgb: 239, 68, 68;
+  --helios-accent-rgb-space: 239 68 68;
+  --helios-accent-hover-rgb: 185, 28, 28;
+  --helios-accent-hover-rgb-space: 185 28 28;
+  --helios-btn-bg: #dc2626;
+  --helios-on-accent: #ffffff;
+  --helios-glow-2-rgb: 220, 38, 38;
+}
+
+/* ---------- MIXED + BLACK VARIANTS ---------- */
+
+:root[data-theme="light-yellow-orange"] {
+  --helios-accent: #fde047;
+  --helios-accent-hover: #f59e0b;
+  --helios-accent-2: #ff6b00;
+  --helios-accent-3: #d97706;
+  --helios-accent-rgb: 253, 224, 71;
+  --helios-accent-rgb-space: 253 224 71;
+  --helios-accent-hover-rgb: 245, 158, 11;
+  --helios-accent-hover-rgb-space: 245 158 11;
+  --helios-btn-bg: #fde047;
+  --helios-btn-gradient: linear-gradient(95deg, #fde047 0%, #f59e0b 52%, #ff6b00 100%);
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 255, 107, 0;
+}
+
+:root[data-theme="yellow-green"] {
+  --helios-accent: #f5b700;
+  --helios-accent-hover: #d99f00;
+  --helios-accent-2: #10b981;
+  --helios-accent-3: #10b981;
+  --helios-accent-rgb: 245, 183, 0;
+  --helios-accent-rgb-space: 245 183 0;
+  --helios-accent-hover-rgb: 217, 159, 0;
+  --helios-accent-hover-rgb-space: 217 159 0;
+  --helios-btn-bg: #f5b700;
+  --helios-btn-gradient: linear-gradient(95deg, #f5b700 0%, #84cc16 55%, #10b981 100%);
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 16, 185, 129;
+}
+
+:root[data-theme="orange-green"] {
+  --helios-accent: #ff6b00;
+  --helios-accent-hover: #ea580c;
+  --helios-accent-2: #00c853;
+  --helios-accent-3: #00c853;
+  --helios-accent-rgb: 255, 107, 0;
+  --helios-accent-rgb-space: 255 107 0;
+  --helios-accent-hover-rgb: 234, 88, 12;
+  --helios-accent-hover-rgb-space: 234 88 12;
+  --helios-btn-bg: #ff6b00;
+  --helios-btn-gradient: linear-gradient(95deg, #ff6b00 0%, #facc15 50%, #00c853 100%);
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 0, 200, 83;
+}
+
+:root[data-theme="full-spectrum"] {
+  --helios-accent: #fbbf24;
+  --helios-accent-hover: #f59e0b;
+  --helios-accent-2: #10b981;
+  --helios-accent-3: #ff6b00;
+  --helios-accent-rgb: 251, 191, 36;
+  --helios-accent-rgb-space: 251 191 36;
+  --helios-accent-hover-rgb: 245, 158, 11;
+  --helios-accent-hover-rgb-space: 245 158 11;
+  --helios-btn-bg: #fbbf24;
+  --helios-btn-gradient: linear-gradient(95deg, #fbbf24 0%, #ff6b00 50%, #10b981 100%);
+  --helios-on-accent: #000000;
+  --helios-glow-2-rgb: 16, 185, 129;
+}
+
+/* Keep primary red buttons readable with white text & icon */
+:root[data-theme="track-red"] [class~="bg-[#F2B84B]"],
+:root[data-theme="track-red"] [class~="hover:bg-[#F2B84B]"]:hover,
+:root[data-theme="track-red"] .group:hover [class~="group-hover:bg-[#F2B84B]"] {
+  background-color: var(--helios-btn-bg) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="track-red"] [class~="hover:bg-[#DFA232]"]:hover {
+  background-color: var(--helios-accent-hover) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="track-red"] [class~="bg-[#F2B84B]"] svg,
+:root[data-theme="track-red"] [class~="hover:bg-[#F2B84B]"]:hover svg,
+:root[data-theme="track-red"] .group:hover [class~="group-hover:bg-[#F2B84B]"] svg {
+  color: #ffffff !important;
+}
+
+/* Give mixed themes a real dual/tri-color presence on eyebrows & CTAs */
+:root[data-theme="light-yellow-orange"] .section-eyebrow,
+:root[data-theme="yellow-green"] .section-eyebrow,
+:root[data-theme="orange-green"] .section-eyebrow,
+:root[data-theme="full-spectrum"] .section-eyebrow {
+  color: var(--helios-accent-2) !important;
+}
+
+:root[data-theme="light-yellow-orange"] .btn-chamfer,
+:root[data-theme="yellow-green"] .btn-chamfer,
+:root[data-theme="orange-green"] .btn-chamfer,
+:root[data-theme="full-spectrum"] .btn-chamfer,
+:root[data-theme="light-yellow-orange"] [class~="bg-[#F2B84B]"][class~="px-7"],
+:root[data-theme="yellow-green"] [class~="bg-[#F2B84B]"][class~="px-7"],
+:root[data-theme="orange-green"] [class~="bg-[#F2B84B]"][class~="px-7"],
+:root[data-theme="full-spectrum"] [class~="bg-[#F2B84B]"][class~="px-7"] {
+  background-image: var(--helios-btn-gradient);
+  color: var(--helios-on-accent);
+}
+
+:root[data-theme="light-yellow-orange"] .btn-chamfer:hover,
+:root[data-theme="yellow-green"] .btn-chamfer:hover,
+:root[data-theme="orange-green"] .btn-chamfer:hover,
+:root[data-theme="full-spectrum"] .btn-chamfer:hover,
+:root[data-theme="light-yellow-orange"] [class~="bg-[#F2B84B]"][class~="px-7"]:hover,
+:root[data-theme="yellow-green"] [class~="bg-[#F2B84B]"][class~="px-7"]:hover,
+:root[data-theme="orange-green"] [class~="bg-[#F2B84B]"][class~="px-7"]:hover,
+:root[data-theme="full-spectrum"] [class~="bg-[#F2B84B]"][class~="px-7"]:hover {
+  filter: brightness(0.92);
+}
+
+@layer base {
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 @layer utilities {
@@ -31,7 +236,8 @@
   .ambient-solar-glow {
     background: radial-gradient(
       ellipse 72% 55% at 50% 45%,
-      rgba(242, 184, 75, 0.08) 0%,
+      rgba(var(--helios-accent-rgb), 0.08) 0%,
+      rgba(var(--helios-glow-2-rgb), 0.04) 40%,
       transparent 74%
     );
   }
@@ -58,9 +264,11 @@
   .solar-horizon-line {
     background: linear-gradient(
       90deg,
-      rgba(242, 184, 75, 0) 0%,
-      rgba(242, 184, 75, 0.85) 50%,
-      rgba(242, 184, 75, 0) 100%
+      rgba(var(--helios-accent-rgb), 0) 0%,
+      var(--helios-accent) 28%,
+      var(--helios-accent-3) 50%,
+      var(--helios-accent-2) 72%,
+      rgba(var(--helios-accent-rgb), 0) 100%
     );
   }
 }
@@ -85,8 +293,8 @@ body {
 }
 
 ::selection {
-  background-color: #f2b84b;
-  color: #000000;
+  background-color: var(--helios-accent);
+  color: var(--helios-on-accent);
 }
 
 a:focus-visible,
@@ -94,7 +302,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #f2b84b;
+  outline: 2px solid var(--helios-accent);
   outline-offset: 3px;
 }
 
@@ -104,11 +312,11 @@ textarea:focus-visible {
   left: 16px;
   z-index: 120;
   background-color: #000000;
-  color: #f2b84b;
+  color: var(--helios-accent);
   padding: 10px 18px;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 2px solid #f2b84b;
+  border: 2px solid var(--helios-accent);
   transition: top 0.15s ease;
 }
 
@@ -169,5 +377,5 @@ textarea:focus-visible {
   background: #27272a;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f2b84b;
+  background: var(--helios-accent);
 }

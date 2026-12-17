@@ -4,16 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const HERO_MEDIA = [
+interface HeroMediaItem {
+  src: string;
+  poster?: string;
+  label: string;
+  objectPos: string;
+}
+
+const HERO_MEDIA: HeroMediaItem[] = [
   {
     src: "/gallery/hero-track-mp4.mp4",
-    poster: "/archive/esvc-red-track-4k.jpg",
+    poster: "/gallery/hero-track-poster.jpg",
     label: "DJS Helios solar electric vehicle racing on track",
     objectPos: "object-center",
   },
   {
     src: "/gallery/campus-car-run.mp4",
-    poster: "/gallery/hero-track.png",
     label: "DJS Helios solar car dynamic run",
     objectPos: "object-[50%_20%]",
   },
@@ -52,13 +58,21 @@ export default function Hero() {
   const [mediaIdx, setMediaIdx] = useState(0);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const transitioningRef = useRef(false);
+  const prevMediaIdxRef = useRef<number | null>(null);
 
   useEffect(() => {
     transitioningRef.current = false;
     const activeVideo = videoRefs.current[mediaIdx];
     if (!activeVideo) return;
 
-    activeVideo.currentTime = 0;
+    const isSlideChange =
+      prevMediaIdxRef.current !== null && prevMediaIdxRef.current !== mediaIdx;
+    prevMediaIdxRef.current = mediaIdx;
+
+    if (isSlideChange && activeVideo.readyState >= 1) {
+      activeVideo.currentTime = 0;
+    }
+
     activeVideo.play().catch(() => {
       // Safely ignore if browser autoplay is temporarily deferred
     });
@@ -67,7 +81,9 @@ export default function Hero() {
       videoRefs.current.forEach((video, idx) => {
         if (video && idx !== mediaIdx) {
           video.pause();
-          video.currentTime = 0;
+          if (video.readyState >= 1) {
+            video.currentTime = 0;
+          }
         }
       });
     }, CROSSFADE_MS + 100);
@@ -166,6 +182,7 @@ export default function Hero() {
             }}
             src={media.src}
             poster={media.poster}
+            autoPlay={idx === 0}
             muted
             playsInline
             preload="auto"

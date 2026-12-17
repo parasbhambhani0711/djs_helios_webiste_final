@@ -129,7 +129,7 @@ export const STORY_CHAPTERS = [
     era: "2018 – 2020",
     title: "ESVC 2019 Cost Titles & NSVC 2020 Nagpur",
     body: "At ESVC 2019, DJS Helios placed 1st in Cost Event & Business Report and 2nd in Acceleration and Pre-virtuals (7th of 120 teams). In early 2020 at VNIT Nagpur for the National Solar Vehicle Challenge (NSVC 2020—the sole competition held that year before ESVC 2020 was cancelled due to lockdown), the squad secured 1st in Pre-virtuals, 2nd in Business Plan, and 2nd in Acceleration.",
-    photo: "/gallery/seasons/2019-20/photo-10.png",
+    photo: "/gallery/seasons/2019-20/photo-10-n.png",
     photoAlt: "DJS Helios Car #12 on track at NSVC 2020 in VNIT Nagpur",
   },
   {
@@ -292,7 +292,7 @@ export const EDITIONS: CompetitionEdition[] = [
       "2nd Place in Business Plan and 2nd Place in Acceleration",
       "Only national solar challenge held in 2020 prior to pandemic lockdown",
     ],
-    photo: "/gallery/seasons/2019-20/photo-10.png",
+    photo: "/gallery/seasons/2019-20/photo-10-n.png",
     photoAlt: "DJS Helios Car #12 on track at NSVC 2020 (VNIT Nagpur)",
   },
   {

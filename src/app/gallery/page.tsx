@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Expand, Play } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
 import {
   GALLERY_ITEMS,
@@ -13,6 +20,187 @@ import {
 } from "@/data/gallery";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// In-memory cache of captured video initial-frame JPEG data URLs
+const frameCache = new Map<string, string>();
+const frameSubscribers = new Map<string, Set<() => void>>();
+const captureQueue: string[] = [];
+const queuedSet = new Set<string>();
+let activeCaptures = 0;
+const MAX_CONCURRENT_CAPTURES = 2;
+
+function saveVideoFrame(src: string, dataUrl: string) {
+  frameCache.set(src, dataUrl);
+  const subs = frameSubscribers.get(src);
+  if (subs) {
+    for (const cb of subs) {
+      cb();
+    }
+    frameSubscribers.delete(src);
+  }
+}
+
+function drawVideoFrameToDataUrl(video: HTMLVideoElement): string | null {
+  if (!video.videoWidth || !video.videoHeight) return null;
+  try {
+    const maxDim = 240;
+    const scale = Math.min(
+      1,
+      maxDim / Math.max(video.videoWidth, video.videoHeight)
+    );
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+    return dataUrl.length > 32 ? dataUrl : null;
+  } catch {
+    return null;
+  }
+}
+
+function captureFromLiveVideo(video: HTMLVideoElement, src: string) {
+  if (frameCache.has(src)) return;
+  const dataUrl = drawVideoFrameToDataUrl(video);
+  if (dataUrl) {
+    saveVideoFrame(src, dataUrl);
+  }
+}
+
+function drainCaptureQueue() {
+  while (
+    activeCaptures < MAX_CONCURRENT_CAPTURES &&
+    captureQueue.length > 0
+  ) {
+    const src = captureQueue.shift();
+    if (!src) continue;
+    queuedSet.delete(src);
+
+    if (frameCache.has(src) || !frameSubscribers.has(src)) continue;
+
+    activeCaptures += 1;
+    const video = document.createElement("video");
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+
+    let finished = false;
+    let fallbackUrl: string | null = null;
+    const timers: { seek?: number; overall?: number } = {};
+
+    const finish = (finalUrl: string | null) => {
+      if (finished) return;
+      finished = true;
+      if (timers.seek !== undefined) window.clearTimeout(timers.seek);
+      if (timers.overall !== undefined) window.clearTimeout(timers.overall);
+      video.removeEventListener("loadeddata", onLoadedData);
+      video.removeEventListener("seeked", onSeeked);
+      video.removeEventListener("error", onError);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      if (finalUrl && !frameCache.has(src)) {
+        saveVideoFrame(src, finalUrl);
+      }
+      activeCaptures -= 1;
+      drainCaptureQueue();
+    };
+
+    const onSeeked = () => {
+      const url = drawVideoFrameToDataUrl(video);
+      finish(url ?? fallbackUrl);
+    };
+
+    const onLoadedData = () => {
+      if (frameCache.has(src)) {
+        finish(null);
+        return;
+      }
+      fallbackUrl = drawVideoFrameToDataUrl(video);
+      const dur = video.duration;
+      if (Number.isFinite(dur) && dur > 0.3) {
+        timers.seek = window.setTimeout(() => finish(fallbackUrl), 1200);
+        try {
+          video.currentTime = Math.min(0.15, dur * 0.05);
+          return;
+        } catch {
+          // Fall through to frame-0 snapshot
+        }
+      }
+      finish(fallbackUrl);
+    };
+
+    const onError = () => {
+      finish(fallbackUrl);
+    };
+
+    video.addEventListener("loadeddata", onLoadedData);
+    video.addEventListener("seeked", onSeeked);
+    video.addEventListener("error", onError);
+    timers.overall = window.setTimeout(() => finish(fallbackUrl), 8000);
+    video.src = src;
+    video.load();
+  }
+}
+
+function subscribeVideoFrame(src: string, onStoreChange: () => void) {
+  if (frameCache.has(src)) {
+    return () => {};
+  }
+
+  let subs = frameSubscribers.get(src);
+  if (!subs) {
+    subs = new Set();
+    frameSubscribers.set(src, subs);
+  }
+  subs.add(onStoreChange);
+
+  if (!queuedSet.has(src)) {
+    queuedSet.add(src);
+    captureQueue.push(src);
+    drainCaptureQueue();
+  }
+
+  return () => {
+    const current = frameSubscribers.get(src);
+    if (current) {
+      current.delete(onStoreChange);
+      if (current.size === 0) {
+        frameSubscribers.delete(src);
+      }
+    }
+  };
+}
+
+function VideoFrameThumb({
+  src,
+  className,
+}: {
+  src: string;
+  className: string;
+}) {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => subscribeVideoFrame(src, onStoreChange),
+    [src]
+  );
+
+  const frameUrl = useSyncExternalStore(
+    subscribe,
+    () => frameCache.get(src) ?? null,
+    () => null
+  );
+
+  if (!frameUrl) {
+    return <span aria-hidden="true" className="block h-full w-full bg-zinc-900" />;
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={frameUrl} alt="" className={className} />
+  );
+}
 
 function getGridContainerClass(total: number): string {
   if (total === 1) {
@@ -46,11 +234,37 @@ function getTileSpanClass(index: number, total: number): string {
     lgSpan = "lg:col-span-2 lg:row-span-2";
   } else if (rem3 === 2 && index === total - 1) {
     lgSpan = "lg:col-span-2 lg:row-span-1";
-  } else if (rem3 === 1 && (index === total - 2 || index === total - 1)) {
+  } else if (rem3 === 1 && (index === total - 3 || index === total - 1)) {
     lgSpan = "lg:col-span-2 lg:row-span-1";
   }
 
   return `aspect-[16/10] sm:aspect-auto sm:h-full ${smSpan} ${lgSpan}`;
+}
+
+function isWideLgTile(index: number, total: number): boolean {
+  if (total < 3 || total === 4) return false;
+  const rem3 = total % 3;
+  if (index === 0) return true;
+  if (rem3 === 2 && index === total - 1) return true;
+  if (rem3 === 1 && (index === total - 3 || index === total - 1)) return true;
+  return false;
+}
+
+function getRotateWrapperClass(rotate?: GalleryMediaItem["rotate"]): string {
+  if (rotate === 90) {
+    return "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] rotate-90";
+  }
+  if (rotate === -90) {
+    return "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] -rotate-90";
+  }
+  if (rotate === 180) {
+    return "relative h-full w-full rotate-180";
+  }
+  return "relative h-full w-full";
+}
+
+function getEnhanceClass(enhance?: boolean): string {
+  return enhance ? "contrast-[1.08] saturate-[1.08] brightness-[1.03]" : "";
 }
 
 export default function GalleryPage() {
@@ -59,6 +273,7 @@ export default function GalleryPage() {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const gallerySectionRef = useRef<HTMLElement | null>(null);
+  const thumbRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const visibleItems = useMemo(
     () =>
@@ -76,10 +291,34 @@ export default function GalleryPage() {
     [selectedYear]
   );
 
+  // Allow video poster images only if unique and not reused from a photo entry
+  const uniqueVideoPosters = useMemo(() => {
+    const imageSrcs = new Set<string>();
+    const posterCounts = new Map<string, number>();
+
+    for (const item of GALLERY_ITEMS) {
+      if (item.type === "image") {
+        imageSrcs.add(item.src);
+      } else if (item.poster) {
+        posterCounts.set(item.poster, (posterCounts.get(item.poster) ?? 0) + 1);
+      }
+    }
+
+    const valid = new Set<string>();
+    for (const [poster, count] of posterCounts) {
+      if (count === 1 && !imageSrcs.has(poster)) {
+        valid.add(poster);
+      }
+    }
+    return valid;
+  }, []);
+
   const activeItem: GalleryMediaItem | null =
     activeIndex !== null && visibleItems[activeIndex]
       ? visibleItems[activeIndex]
       : null;
+
+  const isModalOpen = activeIndex !== null && activeItem !== null;
 
   const handleSelectYear = (yearKey: GalleryYearKey) => {
     if (yearKey === selectedYear) return;
@@ -102,23 +341,35 @@ export default function GalleryPage() {
     setActiveIndex(idx);
   };
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setActiveIndex(null);
     requestAnimationFrame(() => {
       triggerRef.current?.focus();
     });
-  };
+  }, []);
 
+  // Lock page scroll and focus close button only when opening/closing the modal
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isModalOpen) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isModalOpen]);
+
+  // Keyboard navigation while lightbox is open
+  useEffect(() => {
+    if (!isModalOpen) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         closeModal();
+      } else if (visibleItems.length === 0) {
+        return;
       } else if (e.key === "ArrowRight") {
         setActiveIndex((prev) =>
           prev === null ? null : (prev + 1) % visibleItems.length
@@ -133,18 +384,25 @@ export default function GalleryPage() {
     };
 
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [activeIndex, visibleItems.length]);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isModalOpen, visibleItems.length, closeModal]);
+
+  // Keep active thumbnail scrolled into view inside the bottom strip
+  useEffect(() => {
+    if (!activeItem) return;
+    thumbRefs.current[activeItem.id]?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "center",
+    });
+  }, [activeItem]);
 
   return (
     <div className="min-h-screen text-white">
       <SubpageHeader
         label="Year-Wise Archive"
         title="Gallery across every DJS Helios season."
-        description="Track runs, workshop fabrication, technical inspection clearances, podium finishes, and news coverage arranged chronologically from 2017–18 through 2026–27."
+        description="Track runs, workshop fabrication, technical inspection clearances, and podium finishes arranged chronologically from 2016–17 through 2026–27."
       />
 
       {/* Minimal Editorial Season Bar */}
@@ -153,56 +411,49 @@ export default function GalleryPage() {
         className="sticky top-20 z-30 w-full bg-black/85 backdrop-blur-md border-y border-white/10"
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
-          <div className="flex items-center justify-between gap-6">
-            <div
-              role="tablist"
-              aria-label="Academic season tabs"
-              className="flex items-center gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mb-px"
-            >
-              {GALLERY_YEAR_GROUPS.map((group) => {
-                const selected = selectedYear === group.key;
-                const isAll = group.key === "all";
+          <div
+            role="tablist"
+            aria-label="Academic season tabs"
+            className="flex items-center gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mb-px"
+          >
+            {GALLERY_YEAR_GROUPS.map((group) => {
+              const selected = selectedYear === group.key;
+              const isAll = group.key === "all";
 
-                return (
-                  <div key={group.key} className="flex items-center shrink-0">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => handleSelectYear(group.key)}
-                      className={`relative px-2.5 sm:px-3 py-4 whitespace-nowrap font-display text-[12px] font-semibold uppercase tracking-[0.1em] tabular-nums transition-colors duration-200 cursor-pointer ${
-                        selected
-                          ? "text-white"
-                          : "text-zinc-500 hover:text-zinc-200"
-                      }`}
-                    >
-                      <span>{group.shortLabel}</span>
+              return (
+                <div key={group.key} className="flex items-center shrink-0">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => handleSelectYear(group.key)}
+                    className={`relative px-2.5 sm:px-3 py-4 whitespace-nowrap font-display text-[12px] font-semibold uppercase tracking-[0.1em] tabular-nums transition-colors duration-200 cursor-pointer ${
+                      selected
+                        ? "text-white"
+                        : "text-zinc-500 hover:text-zinc-200"
+                    }`}
+                  >
+                    <span>{group.shortLabel}</span>
 
-                      {selected && (
-                        <motion.span
-                          layoutId="gallery-season-underline"
-                          transition={{ duration: 0.25, ease: EASE }}
-                          aria-hidden="true"
-                          className="absolute inset-x-2.5 sm:inset-x-3 bottom-0 h-[2px] bg-[#F2B84B]"
-                        />
-                      )}
-                    </button>
-
-                    {isAll && (
-                      <span
+                    {selected && (
+                      <motion.span
+                        layoutId="gallery-season-underline"
+                        transition={{ duration: 0.25, ease: EASE }}
                         aria-hidden="true"
-                        className="mx-1.5 sm:mx-2 h-3.5 w-px bg-white/15 shrink-0"
+                        className="absolute inset-x-2.5 sm:inset-x-3 bottom-0 h-[2px] bg-[#F2B84B]"
                       />
                     )}
-                  </div>
-                );
-              })}
-            </div>
+                  </button>
 
-            <span className="hidden lg:inline-block shrink-0 font-display text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500 tabular-nums">
-              {visibleItems.length}{" "}
-              {visibleItems.length === 1 ? "Entry" : "Entries"}
-            </span>
+                  {isAll && (
+                    <span
+                      aria-hidden="true"
+                      className="mx-1.5 sm:mx-2 h-3.5 w-px bg-white/15 shrink-0"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -227,74 +478,99 @@ export default function GalleryPage() {
 
                 return (
                   <div key={group.key} className="space-y-8">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/15 pb-5">
-                      <div className="text-left">
-                        <span className="section-eyebrow text-[#F2B84B] block mb-1">
-                          Academic Season
-                        </span>
-                        <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
-                          {group.label}
-                        </h2>
-                        <p className="mt-1.5 text-[15px] text-zinc-400 max-w-2xl">
-                          {group.description}
-                        </p>
-                      </div>
-                      <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F2B84B] shrink-0">
-                        {seasonItems.length}{" "}
-                        {seasonItems.length === 1 ? "Entry" : "Entries"}
+                    <div className="border-b border-white/15 pb-5 text-left">
+                      <span className="section-eyebrow text-[#F2B84B] block mb-1">
+                        Academic Season
                       </span>
+                      <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-white">
+                        {group.label}
+                      </h2>
+                      <p className="mt-1.5 text-[15px] text-zinc-400 max-w-2xl">
+                        {group.description}
+                      </p>
                     </div>
 
                     <div className={getGridContainerClass(seasonItems.length)}>
-                      {seasonItems.map((item, idx) => (
-                        <article
-                          key={item.id}
-                          className={`group text-left ${getTileSpanClass(
-                            idx,
-                            seasonItems.length
-                          )}`}
-                        >
-                          <button
-                            type="button"
-                            onClick={(e) => openModal(item.id, e.currentTarget)}
-                            aria-label={`Open ${item.title} (${item.yearLabel}) in enlarged viewer`}
-                            className="relative w-full h-full bg-zinc-950 overflow-hidden cursor-pointer block border border-white/10 hover:border-[#F2B84B]/80 transition-colors"
-                          >
-                            {item.type === "video" ? (
-                              <video
-                                src={item.src}
-                                poster={item.poster}
-                                muted
-                                loop
-                                playsInline
-                                autoPlay
-                                aria-label={item.title}
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <Image
-                                src={item.src}
-                                alt={`${item.title} — ${item.caption}`}
-                                fill
-                                sizes={
-                                  idx === 0 && seasonItems.length >= 3
-                                    ? "(max-width: 1024px) 100vw, 66vw"
-                                    : "(max-width: 768px) 100vw, 33vw"
-                                }
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                              />
-                            )}
+                      {seasonItems.map((item, idx) => {
+                        const isSideways =
+                          item.rotate === 90 || item.rotate === -90;
+                        const mediaFitClass = isSideways
+                          ? "object-contain"
+                          : "object-cover";
 
-                            {/* Compact Enlarge Trigger */}
-                            <span
-                              aria-hidden="true"
-                              className="absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-black/75 backdrop-blur-sm border border-white/15 text-zinc-200 opacity-85 group-hover:opacity-100 group-hover:bg-[#F2B84B] group-hover:border-[#F2B84B] group-hover:text-black transition-all duration-200"
+                        return (
+                          <article
+                            key={item.id}
+                            className={`group text-left ${getTileSpanClass(
+                              idx,
+                              seasonItems.length
+                            )}`}
+                          >
+                            <button
+                              type="button"
+                              onClick={(e) => openModal(item.id, e.currentTarget)}
+                              aria-label={`Open ${item.title} (${item.yearLabel}) in enlarged viewer`}
+                              className="relative w-full h-full bg-zinc-950 overflow-hidden cursor-pointer block border border-white/10 hover:border-[#F2B84B]/80 transition-colors"
                             >
-                              <Expand className="h-3.5 w-3.5" />
-                            </span>
-                          </button>
-                        </article>
-                      ))}
+                              <div
+                                className={
+                                  item.rotate
+                                    ? "absolute inset-0 overflow-hidden bg-black [container-type:size]"
+                                    : "relative w-full h-full"
+                                }
+                              >
+                                <div
+                                  className={getRotateWrapperClass(item.rotate)}
+                                >
+                                  {item.type === "video" ? (
+                                    <video
+                                      src={item.src}
+                                      poster={item.poster}
+                                      muted
+                                      loop
+                                      playsInline
+                                      autoPlay
+                                      preload="metadata"
+                                      onLoadedData={(e) =>
+                                        captureFromLiveVideo(
+                                          e.currentTarget,
+                                          item.src
+                                        )
+                                      }
+                                      aria-label={item.title}
+                                      className={`h-full w-full ${mediaFitClass} transition-transform duration-500 group-hover:scale-105 ${getEnhanceClass(
+                                        item.enhance
+                                      )}`}
+                                    />
+                                  ) : (
+                                    <Image
+                                      src={item.src}
+                                      alt={`${item.title} — ${item.caption}`}
+                                      fill
+                                      sizes={
+                                        isWideLgTile(idx, seasonItems.length)
+                                          ? "(max-width: 1024px) 100vw, 66vw"
+                                          : "(max-width: 768px) 100vw, 33vw"
+                                      }
+                                      className={`${mediaFitClass} transition-transform duration-500 group-hover:scale-105 ${getEnhanceClass(
+                                        item.enhance
+                                      )}`}
+                                    />
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Compact Enlarge Trigger */}
+                              <span
+                                aria-hidden="true"
+                                className="absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md bg-black/75 backdrop-blur-sm border border-white/15 text-zinc-200 opacity-85 group-hover:opacity-100 group-hover:bg-[#F2B84B] group-hover:border-[#F2B84B] group-hover:text-black transition-all duration-200"
+                              >
+                                <Expand className="h-3.5 w-3.5" />
+                              </span>
+                            </button>
+                          </article>
+                        );
+                      })}
                     </div>
                   </div>
                 );
@@ -306,7 +582,7 @@ export default function GalleryPage() {
 
       {/* Enlarged Lightbox Viewer */}
       <AnimatePresence>
-        {activeItem && activeIndex !== null && (
+        {isModalOpen && activeItem && activeIndex !== null && (
           <motion.div
             key="gallery-lightbox-backdrop"
             role="dialog"
@@ -347,22 +623,15 @@ export default function GalleryPage() {
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className="hidden sm:inline-block rounded-full bg-white/[0.05] border border-white/10 px-3 py-1 font-display text-[11px] font-bold tracking-[0.12em] text-zinc-300">
-                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                    {String(visibleItems.length).padStart(2, "0")}
-                  </span>
-
-                  <button
-                    ref={closeButtonRef}
-                    type="button"
-                    onClick={closeModal}
-                    aria-label="Close media viewer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.05] border border-white/15 text-zinc-200 hover:border-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-all cursor-pointer"
-                  >
-                    <X className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closeModal}
+                  aria-label="Close media viewer"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.05] border border-white/15 text-zinc-200 hover:border-[#F2B84B] hover:bg-[#F2B84B] hover:text-black transition-all cursor-pointer"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
 
               {/* Media Viewport with Floating Prev / Next Controls */}
@@ -376,24 +645,45 @@ export default function GalleryPage() {
                     transition={{ duration: 0.22, ease: EASE }}
                     className="relative w-full h-full flex items-center justify-center"
                   >
-                    {activeItem.type === "video" ? (
-                      <video
-                        src={activeItem.src}
-                        poster={activeItem.poster}
-                        controls
-                        autoPlay
-                        playsInline
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <Image
-                        src={activeItem.src}
-                        alt={activeItem.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 1024px"
-                        className="object-contain"
-                      />
-                    )}
+                    <div
+                      className={
+                        activeItem.rotate
+                          ? "absolute inset-0 overflow-hidden bg-black [container-type:size]"
+                          : "relative w-full h-full"
+                      }
+                    >
+                      <div className={getRotateWrapperClass(activeItem.rotate)}>
+                        {activeItem.type === "video" ? (
+                          <video
+                            src={activeItem.src}
+                            poster={activeItem.poster}
+                            controls
+                            autoPlay
+                            playsInline
+                            preload="auto"
+                            onLoadedData={(e) =>
+                              captureFromLiveVideo(
+                                e.currentTarget,
+                                activeItem.src
+                              )
+                            }
+                            className={`h-full w-full object-contain ${getEnhanceClass(
+                              activeItem.enhance
+                            )}`}
+                          />
+                        ) : (
+                          <Image
+                            src={activeItem.src}
+                            alt={activeItem.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 1024px"
+                            className={`object-contain ${getEnhanceClass(
+                              activeItem.enhance
+                            )}`}
+                          />
+                        )}
+                      </div>
+                    </div>
                   </motion.div>
                 </AnimatePresence>
 
@@ -427,53 +717,85 @@ export default function GalleryPage() {
                 )}
               </div>
 
-              {/* Footer Caption & Quick Thumbnail Strip */}
+              {/* Footer Caption & Quick Thumbnail Strip (Static Images & Cached Initial Video Frames) */}
               <div className="px-5 sm:px-6 py-4 bg-white/[0.02] border-t border-white/10 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <p className="text-[13.5px] sm:text-[14px] text-zinc-300 text-left leading-relaxed">
-                    {activeItem.caption}
-                  </p>
-                  <span className="sm:hidden text-[11px] font-display font-bold tracking-[0.12em] text-[#F2B84B] text-left">
-                    {activeIndex + 1} / {visibleItems.length}
-                  </span>
-                </div>
+                <p className="text-[13.5px] sm:text-[14px] text-zinc-300 text-left leading-relaxed">
+                  {activeItem.caption}
+                </p>
 
                 {visibleItems.length > 1 && (
                   <div className="flex items-center gap-2 overflow-x-auto pt-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {visibleItems.map((thumb, idx) => {
                       const isCurrent = idx === activeIndex;
-                      const thumbSrc =
-                        thumb.type === "video"
-                          ? thumb.poster || thumb.src
-                          : thumb.src;
+                      const isThumbSideways =
+                        thumb.rotate === 90 || thumb.rotate === -90;
+                      const thumbFitClass = isThumbSideways
+                        ? "object-contain"
+                        : "object-cover";
+                      const uniquePoster =
+                        thumb.type === "video" &&
+                        thumb.poster &&
+                        uniqueVideoPosters.has(thumb.poster)
+                          ? thumb.poster
+                          : null;
+                      const thumbImageSrc =
+                        thumb.type === "image" ? thumb.src : uniquePoster;
 
                       return (
                         <button
                           key={thumb.id}
+                          ref={(el) => {
+                            thumbRefs.current[thumb.id] = el;
+                          }}
                           type="button"
+                          title={thumb.title}
                           onClick={() => setActiveIndex(idx)}
                           aria-label={`Jump to ${thumb.title}`}
-                          className={`relative h-11 w-16 shrink-0 rounded-md overflow-hidden border transition-all cursor-pointer ${
+                          aria-current={isCurrent ? "true" : undefined}
+                          className={`relative h-11 w-16 shrink-0 rounded-md overflow-hidden border transition-all cursor-pointer bg-zinc-900 ${
                             isCurrent
                               ? "border-[#F2B84B] ring-2 ring-[#F2B84B]/40 opacity-100"
-                              : "border-white/15 opacity-50 hover:opacity-85"
+                              : "border-white/15 opacity-55 hover:opacity-90"
                           }`}
                         >
-                          {thumb.type === "video" && !thumb.poster ? (
-                            <video
-                              src={thumb.src}
-                              muted
-                              playsInline
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <Image
-                              src={thumbSrc}
-                              alt=""
-                              fill
-                              sizes="64px"
-                              className="object-cover"
-                            />
+                          <div
+                            className={
+                              thumb.rotate
+                                ? "absolute inset-0 overflow-hidden bg-black [container-type:size]"
+                                : "relative h-full w-full"
+                            }
+                          >
+                            <div
+                              className={getRotateWrapperClass(thumb.rotate)}
+                            >
+                              {thumbImageSrc ? (
+                                <Image
+                                  src={thumbImageSrc}
+                                  alt=""
+                                  fill
+                                  sizes="64px"
+                                  className={`${thumbFitClass} ${getEnhanceClass(
+                                    thumb.enhance
+                                  )}`}
+                                />
+                              ) : (
+                                <VideoFrameThumb
+                                  src={thumb.src}
+                                  className={`h-full w-full ${thumbFitClass} ${getEnhanceClass(
+                                    thumb.enhance
+                                  )}`}
+                                />
+                              )}
+                            </div>
+                          </div>
+
+                          {thumb.type === "video" && (
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25"
+                            >
+                              <Play className="h-3.5 w-3.5 fill-white text-white drop-shadow" />
+                            </span>
                           )}
                         </button>
                       );

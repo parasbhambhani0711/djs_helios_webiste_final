@@ -1,40 +1,143 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
 import { ArrowRight, Check, Newspaper } from "lucide-react";
 import SubpageHeader from "../components/SubpageHeader";
-import CountUpStat from "../components/CountUpStat";
 import { COUNT_UP_STATS, PRESS_CLIPPINGS } from "@/data/helios";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const VIEWPORT = { once: true, amount: 0.15 } as const;
 
+const METRICS_OUTER_CLIP = {
+  clipPath: "polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px)",
+} as const;
+
+const METRICS_INNER_CLIP = {
+  clipPath: "polygon(21.5px 0, 100% 0, 100% 100%, 0 100%, 0 21.5px)",
+} as const;
+
+interface MetricCardProps {
+  target: number;
+  suffix: string;
+  label: string;
+  detail: string;
+  accent?: boolean;
+}
+
+function MetricCard({
+  target,
+  suffix,
+  label,
+  detail,
+  accent = false,
+}: MetricCardProps) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const valueRef = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.35 });
+
+  useEffect(() => {
+    if (!isInView || !valueRef.current) return;
+    const node = valueRef.current;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      node.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const controls = animate(0, target, {
+      duration: 1.15,
+      ease: EASE,
+      onUpdate(latest) {
+        node.textContent = `${Math.round(latest)}${suffix}`;
+      },
+      onComplete() {
+        node.textContent = `${target}${suffix}`;
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, target, suffix]);
+
+  return (
+    <div
+      ref={cardRef}
+      className="bg-[#070709] px-6 py-10 sm:px-7 sm:py-12 flex flex-col items-center text-center"
+    >
+      <span
+        aria-hidden="true"
+        className="mb-5 block h-[2px] w-5 bg-[#F2B84B]/80"
+      />
+      <span
+        ref={valueRef}
+        className={`font-display text-[clamp(2.25rem,3.6vw,3.1rem)] font-bold leading-none tracking-tight tabular-nums ${
+          accent ? "text-[#F2B84B]" : "text-white"
+        }`}
+      >
+        {target}
+        {suffix}
+      </span>
+      <h3 className="mt-4 font-display text-[14.5px] sm:text-[15.5px] font-bold text-[#F2B84B] leading-snug max-w-[200px]">
+        {label}
+      </h3>
+      <p className="mt-2.5 text-[12.5px] sm:text-[13px] leading-[1.6] text-zinc-400 max-w-[220px]">
+        {detail}
+      </p>
+    </div>
+  );
+}
+
 const AWARD_PHOTOS = [
   {
-    src: "/gallery/trophy-1.jpeg",
-    title: "2018 Overall Championship Trophy",
-    caption: "National solar electric vehicle overall championship hardware.",
-    alt: "DJS Helios 2018 overall national solar championship trophy",
+    src: "/legacy/1.jpeg",
+    title: "SEVC 2026 — National Competition Stage",
+    caption:
+      "Representing DJSCE at the Solar Electric Vehicle Championship, taking our student-built solar car onto the national racing grid.",
+    alt: "SEVC 2026 event banner for DJS Helios",
   },
   {
-    src: "/gallery/trophy-2.jpeg",
-    title: "Endurance & Acceleration Trophies",
-    caption: "Podium awards earned across dynamic and technical rounds.",
-    alt: "Collection of DJS Helios national podium trophies",
+    src: "/legacy/2.png",
+    title: "The Line Up — Pre-Run Grid Check",
+    caption:
+      "Driver strapped in and crew aligned around the vehicle for final pre-run checks before rolling out onto the dynamic circuit.",
+    alt: "DJS Helios crew and driver lined up around the solar electric vehicle on track",
   },
   {
-    src: "/gallery/cleared-sticker.jpeg",
+    src: "/legacy/3.png",
+    title: "Endurance — Trackside Celebration",
+    caption:
+      "The full race crew celebrating around the car after pushing through the endurance event on the national stage.",
+    alt: "DJS Helios team members celebrating beside their solar car after the endurance round",
+  },
+  {
+    src: "/legacy/4.png",
+    title: "Sunset Lap — Dynamic Track Run",
+    caption:
+      "On-track testing and final dynamic laps as the solar car runs through the circuit during golden hour.",
+    alt: "Split-frame view of the DJS Helios solar electric vehicle running sunset laps on track",
+  },
+  {
+    src: "/legacy/5.jpeg",
     title: "Technical Scrutineering Clearance",
-    caption: "Official track inspection approval mounted on the chassis.",
-    alt: "Technical inspection clearance sticker mounted on chassis",
+    caption:
+      "Official scrutineering approval sticker confirming the vehicle passed safety, electrical, and technical inspection for track runs.",
+    alt: "Cleared technical inspection sticker mounted on the DJS Helios solar car",
   },
   {
-    src: "/gallery/proof-3.jpeg",
-    title: "Pit Lane Preparation",
-    caption: "Final pre-run checks and telemetry alignment in the paddock.",
-    alt: "Students preparing solar electric vehicle in pit lane",
+    src: "/legacy/6-new.png",
+    title: "Podium Honors & Special Awards",
+    caption:
+      "Team members holding trophies awarded for standout engineering, execution, and on-track performance.",
+    alt: "DJS Helios team members holding trophies won at competition",
+  },
+  {
+    src: "/legacy/7.png",
+    title: "Championship Trophy Collection",
+    caption:
+      "Hardware earned across national solar electric vehicle competitions — from overall championship titles to dynamic and technical awards.",
+    alt: "Collection of DJS Helios championship and podium trophies displayed on a table",
   },
 ];
 
@@ -174,7 +277,7 @@ function resolveClippingImage(story: MediaStory, usedIndices: Set<number>) {
   }
 
   return {
-    src: PRESS_CLIPPINGS[0]?.image ?? "/gallery/proof-3.jpeg",
+    src: PRESS_CLIPPINGS[0]?.image ?? "/legacy/7.png",
     alt: story.headline,
   };
 }
@@ -196,24 +299,70 @@ export default function LegacyAchievementsPage() {
         label="Results & Heritage"
         title="Every achievement earned on track and in front of judges."
         description="From completing every dynamic round on national debut in 2017 to holding both the Electric Solar Vehicle Championship and Indo-Asian Solar Challenge overall titles simultaneously in 2018."
+        backHref="/#achievements"
       />
 
-      {/* Open Count-Up Milestones (Exact Match with Home Page) */}
-      <section className="w-full border-b border-white/15 py-16 lg:py-20">
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
-          {COUNT_UP_STATS.map((stat) => (
-            <CountUpStat
-              key={stat.label}
-              target={stat.target}
-              suffix={stat.suffix}
-              label={stat.label}
-              detail={stat.detail}
-            />
-          ))}
+      {/* Team Metrics (Matches Home Page Overview Section) */}
+      <section className="w-full border-b border-white/15 py-16 lg:py-24">
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="mb-10 text-left"
+          >
+            <div className="flex items-center gap-3 mb-2.5">
+              <span
+                aria-hidden="true"
+                className="h-px w-6 bg-[#F2B84B] shrink-0"
+              />
+              <span className="font-display text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] text-[#F2B84B]">
+                DJS Helios Overview
+              </span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <h2 className="font-display text-[clamp(2rem,4vw,3rem)] font-bold uppercase tracking-tight leading-none">
+                <span className="text-white">Team </span>
+                <span className="text-[#F2B84B]">Metrics</span>
+              </h2>
+
+              <div className="flex items-center gap-3 font-display text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.18em] text-zinc-400">
+                <span aria-hidden="true" className="h-5 w-px bg-white/30" />
+                <span>Recorded Since 2015 · Mumbai</span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT}
+            transition={{ duration: 0.6, delay: 0.06, ease: EASE }}
+            className="p-px bg-gradient-to-br from-[#F2B84B]/65 via-white/15 to-white/12"
+            style={METRICS_OUTER_CLIP}
+          >
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10"
+              style={METRICS_INNER_CLIP}
+            >
+              {COUNT_UP_STATS.map((stat, idx) => (
+                <MetricCard
+                  key={stat.label}
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                  detail={stat.detail}
+                  accent={idx === 0}
+                />
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Trophy & Inspection Documentation — Wide 2x2 Showcase */}
+      {/* Trophy & Track Documentation — Stacked 1 → 7 Uncropped Showcase */}
       <section className="w-full border-b border-white/15 py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-7">
           <motion.div
@@ -243,7 +392,7 @@ export default function LegacyAchievementsPage() {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-8">
             {AWARD_PHOTOS.map((photo, idx) => (
               <motion.figure
                 key={photo.src}
@@ -252,33 +401,42 @@ export default function LegacyAchievementsPage() {
                 viewport={VIEWPORT}
                 transition={{
                   duration: 0.55,
-                  delay: (idx % 2) * 0.08,
                   ease: EASE,
                 }}
-                className="group bg-zinc-950 border border-white/15 hover:border-[#F2B84B]/70 overflow-hidden text-left flex flex-col transition-colors duration-300"
+                className="group bg-zinc-950 border border-white/15 hover:border-[#F2B84B]/70 overflow-hidden text-left grid grid-cols-1 lg:grid-cols-12 transition-colors duration-300"
               >
-                <div className="relative aspect-[16/10] w-full bg-black overflow-hidden">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
+                {/* Full Uncropped Image Viewport */}
+                <div className="lg:col-span-7 h-[340px] sm:h-[440px] lg:h-[520px] w-full bg-[#050608] border-b lg:border-b-0 lg:border-r border-white/15 p-3 sm:p-5 overflow-hidden">
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </div>
 
-                <figcaption className="border-t border-white/15 border-l-4 border-l-[#F2B84B] p-5 sm:p-6 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-[19px] sm:text-[21px] font-bold text-white leading-snug group-hover:text-[#F2B84B] transition-colors">
-                      {photo.title}
-                    </h3>
-                    <p className="mt-1.5 text-[14px] leading-relaxed text-zinc-400">
-                      {photo.caption}
-                    </p>
+                {/* Enlarged Editorial Title & Caption */}
+                <figcaption className="lg:col-span-5 border-l-4 border-l-[#F2B84B] lg:border-l-0 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="font-display text-[13px] font-bold tracking-[0.18em] text-[#F2B84B] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="h-[2px] w-8 bg-[#F2B84B]/70"
+                    />
                   </div>
-                  <span className="font-display text-[12px] font-bold tracking-[0.16em] text-[#F2B84B] shrink-0 pt-1">
-                    0{idx + 1}
-                  </span>
+
+                  <h3 className="font-display text-[24px] sm:text-[28px] lg:text-[32px] font-bold text-white leading-[1.18] tracking-tight group-hover:text-[#F2B84B] transition-colors">
+                    {photo.title}
+                  </h3>
+
+                  <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-zinc-400">
+                    {photo.caption}
+                  </p>
                 </figcaption>
               </motion.figure>
             ))}

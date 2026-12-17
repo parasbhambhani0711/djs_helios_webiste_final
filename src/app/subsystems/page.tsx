@@ -23,6 +23,7 @@ export default function SubsystemsPage() {
         label="Engineering Subsystems"
         title="Six divisions building one solar electric vehicle."
         description="Chassis, SSB, Powertrain, Electronics, Autonomous, and Marketing & PR operate collaboratively inside Dwarkadas J. Sanghvi College of Engineering."
+        backHref="/#departments"
       />
 
       {/* Quick Anchor Index Strip */}

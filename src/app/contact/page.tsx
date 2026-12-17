@@ -137,6 +137,7 @@ export default function ContactPage() {
         label="Contact"
         title="Reach the DJS Helios workshop."
         description={`For sponsorship discussions, technical collaborations, or student inquiries at ${SITE_META.college}, ${SITE_META.city}.`}
+        backHref="/#sponsors"
       />
 
       <section className="relative z-10 w-full py-16 lg:py-24">
